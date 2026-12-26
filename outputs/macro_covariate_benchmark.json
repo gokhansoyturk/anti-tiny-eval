@@ -1,0 +1,755 @@
+{
+  "metadata": {
+    "horizon": 5,
+    "targets": [
+      "HG=F",
+      "CL=F",
+      "SPY"
+    ],
+    "exogenous_universe": [
+      "EURUSD=X",
+      "TLT",
+      "GC=F",
+      "SPY",
+      "CL=F",
+      "HG=F"
+    ],
+    "models": [
+      "LGBM_MAE",
+      "LGBM_Pinball",
+      "LGBM_CZAR",
+      "TwoPillar_Conditional"
+    ],
+    "n_trials_per_asset": 8,
+    "min_train": 750,
+    "step": 125,
+    "runtime_sec": 77.98
+  },
+  "mutant_audit": {
+    "target_ticker": "HG=F",
+    "cut_date": "2013-10-11",
+    "n_checked_oos": 141,
+    "n_features": 34,
+    "max_feature_diff": 0.0,
+    "wf_model_diffs": {
+      "LGBM_MAE": 0.0,
+      "TwoPillar_Conditional": 0.0
+    },
+    "passed": true
+  },
+  "rows": [
+    {
+      "ticker": "HG=F",
+      "model": "LGBM_MAE",
+      "feature_set": "OHLCV",
+      "n_features": 16,
+      "n_oos": 3437,
+      "mae_vs_zero": 0.995722,
+      "crps_skill": -0.013291,
+      "brier_skill": null,
+      "dv_cap_share": 0.075837,
+      "dv_tiny_share": 0.924163,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.046178,
+      "net_sh4": 0.362023,
+      "net_sh8": 0.29227,
+      "p2_pass": true,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [],
+        "P3_capture": [
+          "MZBeta=0.336 outside [0.35, 2.20]"
+        ],
+        "P4_utility": [
+          "DSR=0.463 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "HG=F",
+      "model": "LGBM_Pinball",
+      "feature_set": "OHLCV",
+      "n_features": 16,
+      "n_oos": 3437,
+      "mae_vs_zero": 0.995393,
+      "crps_skill": 0.001141,
+      "brier_skill": null,
+      "dv_cap_share": 0.068,
+      "dv_tiny_share": 0.932,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.040458,
+      "net_sh4": 0.356036,
+      "net_sh8": 0.290879,
+      "p2_pass": true,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [],
+        "P3_capture": [],
+        "P4_utility": [
+          "DSR=0.449 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "HG=F",
+      "model": "LGBM_CZAR",
+      "feature_set": "OHLCV",
+      "n_features": 16,
+      "n_oos": 3437,
+      "mae_vs_zero": 1.000152,
+      "crps_skill": -0.017556,
+      "brier_skill": null,
+      "dv_cap_share": 0.082306,
+      "dv_tiny_share": 0.917694,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.05374,
+      "net_sh4": 0.311477,
+      "net_sh8": 0.242145,
+      "p2_pass": true,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [],
+        "P3_capture": [
+          "MZBeta=0.275 outside [0.35, 2.20]"
+        ],
+        "P4_utility": [
+          "DSR=0.385 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "HG=F",
+      "model": "TwoPillar_Conditional",
+      "feature_set": "OHLCV",
+      "n_features": 16,
+      "n_oos": 3437,
+      "mae_vs_zero": 1.294664,
+      "crps_skill": -0.020566,
+      "brier_skill": 0.002725,
+      "dv_cap_share": 0.52891,
+      "dv_tiny_share": 0.470741,
+      "dv_over_share": 0.000349,
+      "auc_cap": 0.309323,
+      "net_sh4": 0.16843,
+      "net_sh8": 0.106605,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0206 < -0.02"
+        ],
+        "P3_capture": [],
+        "P4_utility": [
+          "DSR=0.215 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "HG=F",
+      "model": "LGBM_MAE",
+      "feature_set": "OHLCV+Macro",
+      "n_features": 34,
+      "n_oos": 3437,
+      "mae_vs_zero": 1.003836,
+      "crps_skill": -0.019032,
+      "brier_skill": null,
+      "dv_cap_share": 0.077212,
+      "dv_tiny_share": 0.922788,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.044731,
+      "net_sh4": 0.092749,
+      "net_sh8": 0.029614,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "NoProperSkill cw_p=0.2153 >= 0.15, crps_skill=-0.019031977544443857"
+        ],
+        "P3_capture": [
+          "MZBeta=0.152 outside [0.35, 2.20]"
+        ],
+        "P4_utility": [
+          "MeanNetSharpe=0.093 < 0.15",
+          "DSR=0.150 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "HG=F",
+      "model": "LGBM_Pinball",
+      "feature_set": "OHLCV+Macro",
+      "n_features": 34,
+      "n_oos": 3437,
+      "mae_vs_zero": 1.006003,
+      "crps_skill": -0.00016,
+      "brier_skill": null,
+      "dv_cap_share": 0.062631,
+      "dv_tiny_share": 0.937369,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.036308,
+      "net_sh4": -0.083736,
+      "net_sh8": -0.146482,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "Corr=0.0002 <= 0.02",
+          "NoProperSkill cw_p=0.4956 >= 0.15, crps_skill=-0.00016011957047834535"
+        ],
+        "P3_capture": [
+          "ZeroSkillShrinkage Corr=0.0002 <= 0.02",
+          "MZBeta=0.001 outside [0.35, 2.20]"
+        ],
+        "P4_utility": [
+          "MeanNetSharpe=-0.084 < 0.15",
+          "MinOffsetSharpe=-0.305 <= -0.25",
+          "DSR=0.049 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "HG=F",
+      "model": "LGBM_CZAR",
+      "feature_set": "OHLCV+Macro",
+      "n_features": 34,
+      "n_oos": 3437,
+      "mae_vs_zero": 1.006517,
+      "crps_skill": -0.025477,
+      "brier_skill": null,
+      "dv_cap_share": 0.08827,
+      "dv_tiny_share": 0.91173,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.053094,
+      "net_sh4": 0.036477,
+      "net_sh8": -0.029441,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0255 < -0.02",
+          "Corr=0.0160 <= 0.02",
+          "NoProperSkill cw_p=0.3228 >= 0.15, crps_skill=-0.0254772211752603"
+        ],
+        "P3_capture": [
+          "ZeroSkillShrinkage Corr=0.0160 <= 0.02",
+          "MZBeta=0.091 outside [0.35, 2.20]"
+        ],
+        "P4_utility": [
+          "MeanNetSharpe=0.036 < 0.15",
+          "DSR=0.106 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "HG=F",
+      "model": "TwoPillar_Conditional",
+      "feature_set": "OHLCV+Macro",
+      "n_features": 34,
+      "n_oos": 3437,
+      "mae_vs_zero": 1.334393,
+      "crps_skill": -0.040344,
+      "brier_skill": -0.025142,
+      "dv_cap_share": 0.5385,
+      "dv_tiny_share": 0.457621,
+      "dv_over_share": 0.00388,
+      "auc_cap": 0.295487,
+      "net_sh4": 0.065576,
+      "net_sh8": -0.001226,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0403 < -0.02",
+          "BrierSkill=-0.0251 <= 0.0"
+        ],
+        "P3_capture": [],
+        "P4_utility": [
+          "MeanNetSharpe=0.066 < 0.15",
+          "MinOffsetSharpe=-0.296 <= -0.25",
+          "TwoHalfICSignBreak h1=-0.008, h2=0.085",
+          "DSR=0.168 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "CL=F",
+      "model": "LGBM_MAE",
+      "feature_set": "OHLCV",
+      "n_features": 16,
+      "n_oos": 3436,
+      "mae_vs_zero": 1.018199,
+      "crps_skill": -0.025529,
+      "brier_skill": null,
+      "dv_cap_share": 0.091864,
+      "dv_tiny_share": 0.908136,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.043373,
+      "net_sh4": -0.098254,
+      "net_sh8": -0.124648,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0255 < -0.02",
+          "NoProperSkill cw_p=0.2307 >= 0.15, crps_skill=-0.025528557821142384"
+        ],
+        "P3_capture": [
+          "MZBeta=0.243 outside [0.35, 2.20]"
+        ],
+        "P4_utility": [
+          "MeanNetSharpe=-0.098 < 0.15",
+          "TwoHalfICSignBreak h1=-0.003, h2=-0.006",
+          "DSR=0.043 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "CL=F",
+      "model": "LGBM_Pinball",
+      "feature_set": "OHLCV",
+      "n_features": 16,
+      "n_oos": 3436,
+      "mae_vs_zero": 1.009841,
+      "crps_skill": -0.011119,
+      "brier_skill": null,
+      "dv_cap_share": 0.081696,
+      "dv_tiny_share": 0.918304,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.039719,
+      "net_sh4": 0.008252,
+      "net_sh8": -0.016872,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "BalancedDA=0.4766 < 0.48"
+        ],
+        "P3_capture": [],
+        "P4_utility": [
+          "MeanNetSharpe=0.008 < 0.15",
+          "TwoHalfICSignBreak h1=-0.022, h2=0.005",
+          "DSR=0.083 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "CL=F",
+      "model": "LGBM_CZAR",
+      "feature_set": "OHLCV",
+      "n_features": 16,
+      "n_oos": 3436,
+      "mae_vs_zero": 1.020719,
+      "crps_skill": -0.032328,
+      "brier_skill": null,
+      "dv_cap_share": 0.092784,
+      "dv_tiny_share": 0.907216,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.044909,
+      "net_sh4": -0.140654,
+      "net_sh8": -0.167132,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0323 < -0.02",
+          "BalancedDA=0.4734 < 0.48",
+          "NoProperSkill cw_p=0.2620 >= 0.15, crps_skill=-0.03232751055102101"
+        ],
+        "P3_capture": [
+          "MZBeta=0.240 outside [0.35, 2.20]"
+        ],
+        "P4_utility": [
+          "MeanNetSharpe=-0.141 < 0.15",
+          "MinOffsetSharpe=-0.344 <= -0.25",
+          "TwoHalfICSignBreak h1=-0.029, h2=-0.028",
+          "DSR=0.036 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "CL=F",
+      "model": "TwoPillar_Conditional",
+      "feature_set": "OHLCV",
+      "n_features": 16,
+      "n_oos": 3436,
+      "mae_vs_zero": 1.294462,
+      "crps_skill": -0.031742,
+      "brier_skill": -0.049365,
+      "dv_cap_share": 0.483437,
+      "dv_tiny_share": 0.509677,
+      "dv_over_share": 0.006887,
+      "auc_cap": 0.271262,
+      "net_sh4": -0.070586,
+      "net_sh8": -0.096022,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0317 < -0.02",
+          "BrierSkill=-0.0494 <= 0.0",
+          "NoActionableSkill cw_p=0.3055 >= 0.20, crps_skill=-0.03174193372911294"
+        ],
+        "P3_capture": [],
+        "P4_utility": [
+          "MeanNetSharpe=-0.071 < 0.15",
+          "MinOffsetSharpe=-0.370 <= -0.25",
+          "TwoHalfICSignBreak h1=-0.050, h2=-0.030",
+          "DSR=0.087 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "CL=F",
+      "model": "LGBM_MAE",
+      "feature_set": "OHLCV+Macro",
+      "n_features": 34,
+      "n_oos": 3436,
+      "mae_vs_zero": 1.018433,
+      "crps_skill": -0.031308,
+      "brier_skill": null,
+      "dv_cap_share": 0.085706,
+      "dv_tiny_share": 0.914294,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.043048,
+      "net_sh4": -0.276017,
+      "net_sh8": -0.305867,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0313 < -0.02",
+          "NoProperSkill cw_p=0.3384 >= 0.15, crps_skill=-0.0313084935167911"
+        ],
+        "P3_capture": [
+          "MZBeta=0.159 outside [0.35, 2.20]"
+        ],
+        "P4_utility": [
+          "MeanNetSharpe=-0.276 < 0.15",
+          "MinOffsetSharpe=-0.443 <= -0.25",
+          "TwoHalfICSignBreak h1=-0.055, h2=0.014",
+          "DSR=0.011 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "CL=F",
+      "model": "LGBM_Pinball",
+      "feature_set": "OHLCV+Macro",
+      "n_features": 34,
+      "n_oos": 3436,
+      "mae_vs_zero": 1.011361,
+      "crps_skill": -0.012957,
+      "brier_skill": null,
+      "dv_cap_share": 0.076239,
+      "dv_tiny_share": 0.923761,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.04008,
+      "net_sh4": -0.154083,
+      "net_sh8": -0.185109,
+      "p2_pass": true,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [],
+        "P3_capture": [],
+        "P4_utility": [
+          "MeanNetSharpe=-0.154 < 0.15",
+          "MinOffsetSharpe=-0.294 <= -0.25",
+          "TwoHalfICSignBreak h1=-0.041, h2=0.028",
+          "DSR=0.026 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "CL=F",
+      "model": "LGBM_CZAR",
+      "feature_set": "OHLCV+Macro",
+      "n_features": 34,
+      "n_oos": 3436,
+      "mae_vs_zero": 1.027306,
+      "crps_skill": -0.041038,
+      "brier_skill": null,
+      "dv_cap_share": 0.092855,
+      "dv_tiny_share": 0.907145,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.052976,
+      "net_sh4": -0.291969,
+      "net_sh8": -0.320804,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0410 < -0.02",
+          "Corr=-0.0328 <= 0.02",
+          "NoProperSkill cw_p=0.6875 >= 0.15, crps_skill=-0.04103803487352309"
+        ],
+        "P3_capture": [
+          "ZeroSkillShrinkage Corr=-0.0328 <= 0.02",
+          "MZBeta=-0.152 outside [0.35, 2.20]"
+        ],
+        "P4_utility": [
+          "MeanNetSharpe=-0.292 < 0.15",
+          "MinOffsetSharpe=-0.389 <= -0.25",
+          "TwoHalfICSignBreak h1=-0.042, h2=-0.020",
+          "DSR=0.006 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "CL=F",
+      "model": "TwoPillar_Conditional",
+      "feature_set": "OHLCV+Macro",
+      "n_features": 34,
+      "n_oos": 3436,
+      "mae_vs_zero": 1.361888,
+      "crps_skill": -0.102537,
+      "brier_skill": -0.103965,
+      "dv_cap_share": 0.524986,
+      "dv_tiny_share": 0.461815,
+      "dv_over_share": 0.013199,
+      "auc_cap": 0.289199,
+      "net_sh4": -0.008698,
+      "net_sh8": -0.039952,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.1025 < -0.02",
+          "BrierSkill=-0.1040 <= 0.0"
+        ],
+        "P3_capture": [],
+        "P4_utility": [
+          "MeanNetSharpe=-0.009 < 0.15",
+          "MinOffsetSharpe=-0.409 <= -0.25",
+          "TwoHalfICSignBreak h1=-0.021, h2=-0.017",
+          "DSR=0.114 < 0.50 (n_trials=8)"
+        ]
+      }
+    },
+    {
+      "ticker": "SPY",
+      "model": "LGBM_MAE",
+      "feature_set": "OHLCV",
+      "n_features": 16,
+      "n_oos": 3437,
+      "mae_vs_zero": 0.974641,
+      "crps_skill": -0.021202,
+      "brier_skill": null,
+      "dv_cap_share": 0.201897,
+      "dv_tiny_share": 0.798103,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.10217,
+      "net_sh4": 0.688899,
+      "net_sh8": 0.640146,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0212 < -0.02"
+        ],
+        "P3_capture": [],
+        "P4_utility": []
+      }
+    },
+    {
+      "ticker": "SPY",
+      "model": "LGBM_Pinball",
+      "feature_set": "OHLCV",
+      "n_features": 16,
+      "n_oos": 3437,
+      "mae_vs_zero": 0.974954,
+      "crps_skill": 0.008545,
+      "brier_skill": null,
+      "dv_cap_share": 0.193445,
+      "dv_tiny_share": 0.806555,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.097809,
+      "net_sh4": 0.65944,
+      "net_sh8": 0.613465,
+      "p2_pass": true,
+      "four_pillar_pass": true,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [],
+        "P3_capture": [],
+        "P4_utility": []
+      }
+    },
+    {
+      "ticker": "SPY",
+      "model": "LGBM_CZAR",
+      "feature_set": "OHLCV",
+      "n_features": 16,
+      "n_oos": 3437,
+      "mae_vs_zero": 0.98653,
+      "crps_skill": -0.029123,
+      "brier_skill": null,
+      "dv_cap_share": 0.158299,
+      "dv_tiny_share": 0.841701,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.078142,
+      "net_sh4": 0.508725,
+      "net_sh8": 0.446324,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0291 < -0.02"
+        ],
+        "P3_capture": [],
+        "P4_utility": [
+          "TwoHalfICSignBreak h1=-0.003, h2=0.137"
+        ]
+      }
+    },
+    {
+      "ticker": "SPY",
+      "model": "TwoPillar_Conditional",
+      "feature_set": "OHLCV",
+      "n_features": 16,
+      "n_oos": 3437,
+      "mae_vs_zero": 1.159563,
+      "crps_skill": -0.026696,
+      "brier_skill": -0.023351,
+      "dv_cap_share": 0.562966,
+      "dv_tiny_share": 0.434831,
+      "dv_over_share": 0.002203,
+      "auc_cap": 0.318904,
+      "net_sh4": 0.523366,
+      "net_sh8": 0.474994,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0267 < -0.02",
+          "BrierSkill=-0.0234 <= 0.0"
+        ],
+        "P3_capture": [],
+        "P4_utility": []
+      }
+    },
+    {
+      "ticker": "SPY",
+      "model": "LGBM_MAE",
+      "feature_set": "OHLCV+Macro",
+      "n_features": 34,
+      "n_oos": 3437,
+      "mae_vs_zero": 0.977601,
+      "crps_skill": -0.021079,
+      "brier_skill": null,
+      "dv_cap_share": 0.178199,
+      "dv_tiny_share": 0.821801,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.096026,
+      "net_sh4": 0.663969,
+      "net_sh8": 0.610177,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0211 < -0.02"
+        ],
+        "P3_capture": [],
+        "P4_utility": []
+      }
+    },
+    {
+      "ticker": "SPY",
+      "model": "LGBM_Pinball",
+      "feature_set": "OHLCV+Macro",
+      "n_features": 34,
+      "n_oos": 3437,
+      "mae_vs_zero": 0.977616,
+      "crps_skill": 0.004441,
+      "brier_skill": null,
+      "dv_cap_share": 0.168736,
+      "dv_tiny_share": 0.831264,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.092942,
+      "net_sh4": 0.650325,
+      "net_sh8": 0.598403,
+      "p2_pass": true,
+      "four_pillar_pass": true,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [],
+        "P3_capture": [],
+        "P4_utility": []
+      }
+    },
+    {
+      "ticker": "SPY",
+      "model": "LGBM_CZAR",
+      "feature_set": "OHLCV+Macro",
+      "n_features": 34,
+      "n_oos": 3437,
+      "mae_vs_zero": 0.995089,
+      "crps_skill": -0.030343,
+      "brier_skill": null,
+      "dv_cap_share": 0.133206,
+      "dv_tiny_share": 0.866794,
+      "dv_over_share": 0.0,
+      "auc_cap": 0.07545,
+      "net_sh4": 0.471962,
+      "net_sh8": 0.396489,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0303 < -0.02"
+        ],
+        "P3_capture": [
+          "MZBeta=0.262 outside [0.35, 2.20]"
+        ],
+        "P4_utility": []
+      }
+    },
+    {
+      "ticker": "SPY",
+      "model": "TwoPillar_Conditional",
+      "feature_set": "OHLCV+Macro",
+      "n_features": 34,
+      "n_oos": 3437,
+      "mae_vs_zero": 1.17956,
+      "crps_skill": -0.035923,
+      "brier_skill": -0.045375,
+      "dv_cap_share": 0.555191,
+      "dv_tiny_share": 0.441966,
+      "dv_over_share": 0.002843,
+      "auc_cap": 0.323831,
+      "net_sh4": 0.408026,
+      "net_sh8": 0.336981,
+      "p2_pass": false,
+      "four_pillar_pass": false,
+      "pillar_reasons": {
+        "P1_leakage": [],
+        "P2_proper": [
+          "CRPSSkill=-0.0359 < -0.02",
+          "BrierSkill=-0.0454 <= 0.0"
+        ],
+        "P3_capture": [],
+        "P4_utility": []
+      }
+    }
+  ]
+}

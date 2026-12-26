@@ -1,0 +1,30 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Packaging & virtual environments
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Generated archives & LaTeX build artifacts
+paper/overleaf_bundle.zip
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc

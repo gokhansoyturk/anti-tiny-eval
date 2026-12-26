@@ -1,0 +1,29 @@
+{
+  "title": "anti-tiny-eval: Zero-Parameter Directional Value Decomposition and Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts",
+  "upload_type": "software",
+  "description": "Standalone Python package (numpy + scipy), reproducible experiment suite, cached 7-asset OHLCV series, zero-shot Chronos-2 / Chronos-3 / TimesFM-2.5 prediction archives, and LaTeX manuscript artifact accompanying 'Beyond Shrinkage Illusions: Zero-Parameter Directional Value Decomposition and a Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts'.",
+  "creators": [
+    {
+      "name": "Soytürk, Gökhan",
+      "affiliation": "Independent Researcher, Türkiye"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "financial forecasting",
+    "evaluation protocol",
+    "directional value decomposition",
+    "proper scoring rules",
+    "time-series foundation models",
+    "leakage auditing",
+    "shrinkage illusion",
+    "backtest overfitting"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/gokhansoyturk/anti-tiny-eval",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

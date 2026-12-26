@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Calendar-Synchronized Panel Block-Bootstrap 95\% CIs ($B=1{,}000, L=10$ over the union of calendar dates; pooled events $n=3118$, full sample $n=10500$, vs.\ 7-asset macro means in Table~\ref{tab:multi_tsfm_family}) and Hansen--Lunde--Nason 90\% \texttt{MCS} across 4 lenses, including same-scale baselines. Column 4 reports both event-conditioned (\texttt{evt}) and full-sample (\texttt{all}) $\mathrm{DV}_{\mathrm{cap},z}$. $\text{MCS}_{90}\ -\mathrm{DV}_{\mathrm{cap},z}$ uses full-sample observations ($n=10500$) and yields the identical \{\texttt{CoinFlip\_1.0sig}, \texttt{sgn(Pinball)\_1.0sig}\} survivor set when restricted to $|z_t|\ge 1.0\sigma$ events ($p=0.24 / 1.00$; \texttt{TwoPillar} out, $p=0.00$). $^\dagger$\texttt{CoinFlip} point estimates report 200-seed Monte Carlo means (with single-realization panel-bootstrap 95\% CIs and MCS). \texttt{CoinFlip} pairs random signs with empirical $q_{\mathrm{ref}}$; \texttt{sgn(Pinball)} pairs \texttt{LGBM\_Pinball} signs with its $q$-cone.}
+\label{tab:bootstrap_ci_mcs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Model & Cap Sh [95\% CI] & AUC$_{\text{cap}}$ [95\% CI] & $\text{DV}_{\text{cap},z}$ (evt / all) & MCS$_{90}$ CRPS & MCS$_{90}$ FZ0 (com) & MCS$_{90}$ FZ0 (nat) & MCS$_{90}$ $-\text{DV}_{\text{cap},z}$ \\
+\midrule
+\texttt{Chronos2\_Safe} & 0.098 [0.090, 0.106] & 0.051 [0.047, 0.055] & 0.074 / 0.063 & out (0.02; 6/7) & \textbf{IN} (0.29; 7/7) & \textbf{IN} (0.56) & out (0.00; 0/7) \\
+\texttt{Chronos3\_Small\_Safe} & 0.104 [0.095, 0.114] & 0.056 [0.051, 0.062] & 0.080 / 0.069 & out (0.02; 5/7) & \textbf{IN} (0.95; 7/7) & out (0.00) & out (0.00; 0/7) \\
+\texttt{Chronos3\_Small\_CQR} & 0.104 [0.095, 0.114] & 0.056 [0.051, 0.062] & 0.080 / 0.069 & out (0.01; 5/7) & \textbf{IN} (0.29; 7/7) & out (0.01) & out (0.00; 0/7) \\
+\texttt{Chronos3\_Base\_Safe} & 0.104 [0.095, 0.113] & 0.056 [0.051, 0.062] & 0.080 / 0.069 & out (0.02; 5/7) & \textbf{IN} (0.88; 7/7) & out (0.00) & out (0.00; 0/7) \\
+\texttt{TimesFM25\_Safe} & 0.106 [0.098, 0.116] & 0.055 [0.050, 0.060] & 0.080 / 0.068 & out (0.02; 6/7) & \textbf{IN} (0.95; 7/7) & -- & out (0.00; 0/7) \\
+\texttt{TimesFM25\_CQR} & 0.106 [0.098, 0.116] & 0.055 [0.050, 0.060] & 0.080 / 0.068 & out (0.01; 5/7) & \textbf{IN} (0.33; 7/7) & out (0.00) & out (0.00; 0/7) \\
+\texttt{LGBM\_MAE} & 0.091 [0.084, 0.099] & 0.054 [0.049, 0.059] & 0.079 / 0.065 & out (0.02; 6/7) & \textbf{IN} (0.29; 7/7) & -- & out (0.00; 0/7) \\
+\texttt{LGBM\_Pinball} & 0.086 [0.078, 0.093] & 0.051 [0.047, 0.056] & 0.075 / 0.062 & \textbf{IN} (1.00; 7/7) & \textbf{IN} (0.95; 7/7) & \textbf{IN} (1.00) & out (0.00; 0/7) \\
+\texttt{LGBM\_CZAR} & 0.089 [0.080, 0.098] & 0.049 [0.045, 0.053] & 0.074 / 0.059 & out (0.02; 6/7) & \textbf{IN} (0.29; 7/7) & -- & out (0.00; 0/7) \\
+\texttt{TwoPillar\_Conditional} & 0.512 [0.492, 0.534] & 0.296 [0.280, 0.314] & 0.438 / 0.239 & out (0.02; 6/7) & \textbf{IN} (0.49; 7/7) & -- & out (0.01; 3/7) \\
+\midrule
+\texttt{CoinFlip\_0.8sig}$^\dagger$ & 0.490 [0.475, 0.509] & 0.274 [0.262, 0.286] & 0.401 / 0.229 & out (0.07; 6/7) & \textbf{IN} (0.29; 7/7) & -- & out (0.00; 4/7) \\
+\texttt{CoinFlip\_1.0sig}$^\dagger$ & 0.612 [0.594, 0.636] & 0.342 [0.327, 0.357] & 0.501 / 0.245 & out (0.07; 6/7) & \textbf{IN} (0.29; 7/7) & -- & \textbf{IN} (0.14; 5/7) \\
+\texttt{sgn(Pinball)\_0.8sig} & 0.490 [0.469, 0.511] & 0.287 [0.271, 0.303] & 0.417 / 0.239 & \textbf{IN} (1.00; 7/7) & \textbf{IN} (1.00; 7/7) & -- & out (0.01; 2/7) \\
+\texttt{sgn(Pinball)\_1.0sig} & 0.612 [0.587, 0.639] & 0.358 [0.339, 0.379] & 0.521 / 0.256 & \textbf{IN} (1.00; 7/7) & \textbf{IN} (1.00; 7/7) & -- & \textbf{IN} (1.00; 7/7) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

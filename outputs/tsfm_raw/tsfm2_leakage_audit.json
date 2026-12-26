@@ -1,0 +1,62 @@
+{
+  "model_id": "google/timesfm-2.5-200m-transformers",
+  "gpu_name": "Tesla T4",
+  "torch_version": "2.14.1+cu130",
+  "transformers_version": "5.24.1",
+  "context_len": 252,
+  "horizon": 5,
+  "n_eval": 1500,
+  "batch_size": 64,
+  "truncate_negative_flag": false,
+  "note_batch_input_min": "Transformers forward() computes batch-wide input_min when truncate_negative=True; we pass truncate_negative=False explicitly and audit cross-window perturbations.",
+  "per_asset_audit": {
+    "HG=F": {
+      "batch_log_max_diff": 3.972902421628399e-07,
+      "xbatch_mutant_diff": 0.0,
+      "raw_quantile_crossing_rate": 0.0
+    },
+    "CL=F": {
+      "batch_log_max_diff": 4.5063734320505144e-07,
+      "xbatch_mutant_diff": 0.0,
+      "raw_quantile_crossing_rate": 0.0
+    },
+    "GC=F": {
+      "batch_log_max_diff": 4.742508203578466e-07,
+      "xbatch_mutant_diff": 0.0,
+      "raw_quantile_crossing_rate": 0.0
+    },
+    "SPY": {
+      "batch_log_max_diff": 2.409851763279791e-07,
+      "xbatch_mutant_diff": 0.0,
+      "raw_quantile_crossing_rate": 0.010666666666666666
+    },
+    "EURUSD=X": {
+      "batch_log_max_diff": 1.1009155924564251e-07,
+      "xbatch_mutant_diff": 0.0,
+      "raw_quantile_crossing_rate": 0.0
+    },
+    "BTC-USD": {
+      "batch_log_max_diff": 4.1805970545094606e-07,
+      "xbatch_mutant_diff": 0.0,
+      "raw_quantile_crossing_rate": 0.0
+    },
+    "TLT": {
+      "batch_log_max_diff": 2.3430660240492118e-07,
+      "xbatch_mutant_diff": 0.0,
+      "raw_quantile_crossing_rate": 0.0
+    }
+  },
+  "mutant_future_corruption": {
+    "timesfm25_hg_max_diff": 0.0,
+    "truncate_negative_mixed_batch_diff": 5.190890312194824
+  },
+  "runtimes_sec": {
+    "HG=F__TimesFM25_Safe": 9.05,
+    "CL=F__TimesFM25_Safe": 9.0,
+    "GC=F__TimesFM25_Safe": 9.68,
+    "SPY__TimesFM25_Safe": 9.48,
+    "EURUSD=X__TimesFM25_Safe": 9.35,
+    "BTC-USD__TimesFM25_Safe": 9.46,
+    "TLT__TimesFM25_Safe": 10.2
+  }
+}

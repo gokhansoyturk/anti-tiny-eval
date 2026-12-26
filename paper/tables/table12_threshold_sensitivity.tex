@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Uniform $\pm 10\%$ and $\pm 20\%$ sensitivity audit of all 20 continuous P2--P4 margin thresholds (holding structural monotonicity, significance, sign-collapse, and zero-skill boundaries fixed) across the 12-model red-team suite and all 168 real-market evaluations ($N_{\text{trials}}=8$). Negative perturbations loosen margins; positive tighten them.}
+\label{tab:threshold_sensitivity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Margin Shift & RT Dec.\ (/10) & RT Hon.\ (/2) & w/o P3 (/10) & Real 4P (/168) & $H=20$D (/56) & SPY/BTC (/Pass) \\
+\midrule
+-20\% (looser) & \textbf{0/10} & \textbf{2/2} & 3/10 & 14/168 & 0/56 & 12/14 \\
+-10\% & \textbf{0/10} & \textbf{2/2} & 3/10 & 13/168 & 0/56 & 12/13 \\
+Default (0\%) & \textbf{0/10} & \textbf{2/2} & 3/10 & 9/168 & 0/56 & 9/9 \\
++10\% & \textbf{0/10} & \textbf{2/2} & 3/10 & 7/168 & 0/56 & 7/7 \\
++20\% (stricter) & \textbf{0/10} & \textbf{2/2} & 3/10 & 4/168 & 0/56 & 4/4 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

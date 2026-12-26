@@ -1,0 +1,3098 @@
+{
+  "metadata": {
+    "bootstrap_type": "calendar_date_synchronized_panel_circular_block",
+    "b_reps": 1000,
+    "primary_block_len": 10,
+    "sensitivity_block_lens": [
+      5,
+      10,
+      20
+    ],
+    "alpha_mcs": 0.1,
+    "seed": 42,
+    "n_coinflip_seeds": 200,
+    "n_assets": 7,
+    "n_calendar_dates": 1986,
+    "n_all_pooled": 10500,
+    "n_events_pooled": 3118,
+    "n_fz0_com_valid_pooled": 10500,
+    "n_fz0_nat_valid_pooled": 10492,
+    "runtime_sec": 7.29
+  },
+  "summary_rows": [
+    {
+      "model": "Chronos2_Safe",
+      "is_scale_baseline": false,
+      "is_multiseed_coinflip": false,
+      "dv_cap_share": 0.0978,
+      "dv_cap_ci95": [
+        0.0902,
+        0.1061
+      ],
+      "auc_cap": 0.051,
+      "auc_cap_ci95": [
+        0.0467,
+        0.0554
+      ],
+      "dv_cap_z_evt": 0.0736,
+      "dv_cap_z_all": 0.0629,
+      "delta_cap_vs_mae": 0.0062,
+      "delta_cap_ci95": [
+        -0.0044,
+        0.0166
+      ],
+      "mcs90_crps_pooled": false,
+      "mcs90_crps_p": 0.016,
+      "mcs90_crps_assets": 6,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 0.291,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": true,
+      "mcs90_fz0_nat_p": 0.563,
+      "mcs90_cap_pooled": false,
+      "mcs90_cap_p": 0.0,
+      "mcs90_cap_assets": 0,
+      "mcs90_cap_evt_pooled": false,
+      "mcs90_cap_evt_p": 0.0,
+      "mcs90_cap_evt_assets": 0
+    },
+    {
+      "model": "Chronos3_Small_Safe",
+      "is_scale_baseline": false,
+      "is_multiseed_coinflip": false,
+      "dv_cap_share": 0.1042,
+      "dv_cap_ci95": [
+        0.0945,
+        0.1142
+      ],
+      "auc_cap": 0.0561,
+      "auc_cap_ci95": [
+        0.051,
+        0.0618
+      ],
+      "dv_cap_z_evt": 0.0797,
+      "dv_cap_z_all": 0.0685,
+      "delta_cap_vs_mae": 0.0127,
+      "delta_cap_ci95": [
+        0.0013,
+        0.024
+      ],
+      "mcs90_crps_pooled": false,
+      "mcs90_crps_p": 0.016,
+      "mcs90_crps_assets": 5,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 0.954,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": false,
+      "mcs90_fz0_nat_p": 0.001,
+      "mcs90_cap_pooled": false,
+      "mcs90_cap_p": 0.0,
+      "mcs90_cap_assets": 0,
+      "mcs90_cap_evt_pooled": false,
+      "mcs90_cap_evt_p": 0.0,
+      "mcs90_cap_evt_assets": 0
+    },
+    {
+      "model": "Chronos3_Small_CQR",
+      "is_scale_baseline": false,
+      "is_multiseed_coinflip": false,
+      "dv_cap_share": 0.1042,
+      "dv_cap_ci95": [
+        0.0945,
+        0.1142
+      ],
+      "auc_cap": 0.0561,
+      "auc_cap_ci95": [
+        0.051,
+        0.0618
+      ],
+      "dv_cap_z_evt": 0.0797,
+      "dv_cap_z_all": 0.0685,
+      "delta_cap_vs_mae": 0.0127,
+      "delta_cap_ci95": [
+        0.0013,
+        0.024
+      ],
+      "mcs90_crps_pooled": false,
+      "mcs90_crps_p": 0.01,
+      "mcs90_crps_assets": 5,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 0.287,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": false,
+      "mcs90_fz0_nat_p": 0.006,
+      "mcs90_cap_pooled": false,
+      "mcs90_cap_p": 0.0,
+      "mcs90_cap_assets": 0,
+      "mcs90_cap_evt_pooled": false,
+      "mcs90_cap_evt_p": 0.0,
+      "mcs90_cap_evt_assets": 0
+    },
+    {
+      "model": "Chronos3_Base_Safe",
+      "is_scale_baseline": false,
+      "is_multiseed_coinflip": false,
+      "dv_cap_share": 0.1038,
+      "dv_cap_ci95": [
+        0.0948,
+        0.1131
+      ],
+      "auc_cap": 0.0563,
+      "auc_cap_ci95": [
+        0.0511,
+        0.062
+      ],
+      "dv_cap_z_evt": 0.08,
+      "dv_cap_z_all": 0.0692,
+      "delta_cap_vs_mae": 0.0123,
+      "delta_cap_ci95": [
+        0.0004,
+        0.024
+      ],
+      "mcs90_crps_pooled": false,
+      "mcs90_crps_p": 0.016,
+      "mcs90_crps_assets": 5,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 0.878,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": false,
+      "mcs90_fz0_nat_p": 0.002,
+      "mcs90_cap_pooled": false,
+      "mcs90_cap_p": 0.0,
+      "mcs90_cap_assets": 0,
+      "mcs90_cap_evt_pooled": false,
+      "mcs90_cap_evt_p": 0.0,
+      "mcs90_cap_evt_assets": 0
+    },
+    {
+      "model": "TimesFM25_Safe",
+      "is_scale_baseline": false,
+      "is_multiseed_coinflip": false,
+      "dv_cap_share": 0.1064,
+      "dv_cap_ci95": [
+        0.0975,
+        0.1158
+      ],
+      "auc_cap": 0.0549,
+      "auc_cap_ci95": [
+        0.05,
+        0.0598
+      ],
+      "dv_cap_z_evt": 0.0796,
+      "dv_cap_z_all": 0.068,
+      "delta_cap_vs_mae": 0.0149,
+      "delta_cap_ci95": [
+        0.0037,
+        0.0264
+      ],
+      "mcs90_crps_pooled": false,
+      "mcs90_crps_p": 0.016,
+      "mcs90_crps_assets": 6,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 0.954,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": null,
+      "mcs90_fz0_nat_p": null,
+      "mcs90_cap_pooled": false,
+      "mcs90_cap_p": 0.0,
+      "mcs90_cap_assets": 0,
+      "mcs90_cap_evt_pooled": false,
+      "mcs90_cap_evt_p": 0.0,
+      "mcs90_cap_evt_assets": 0
+    },
+    {
+      "model": "TimesFM25_CQR",
+      "is_scale_baseline": false,
+      "is_multiseed_coinflip": false,
+      "dv_cap_share": 0.1064,
+      "dv_cap_ci95": [
+        0.0975,
+        0.1158
+      ],
+      "auc_cap": 0.0549,
+      "auc_cap_ci95": [
+        0.05,
+        0.0598
+      ],
+      "dv_cap_z_evt": 0.0796,
+      "dv_cap_z_all": 0.068,
+      "delta_cap_vs_mae": 0.0149,
+      "delta_cap_ci95": [
+        0.0037,
+        0.0264
+      ],
+      "mcs90_crps_pooled": false,
+      "mcs90_crps_p": 0.01,
+      "mcs90_crps_assets": 5,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 0.325,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": false,
+      "mcs90_fz0_nat_p": 0.004,
+      "mcs90_cap_pooled": false,
+      "mcs90_cap_p": 0.0,
+      "mcs90_cap_assets": 0,
+      "mcs90_cap_evt_pooled": false,
+      "mcs90_cap_evt_p": 0.0,
+      "mcs90_cap_evt_assets": 0
+    },
+    {
+      "model": "LGBM_MAE",
+      "is_scale_baseline": false,
+      "is_multiseed_coinflip": false,
+      "dv_cap_share": 0.0915,
+      "dv_cap_ci95": [
+        0.0835,
+        0.0991
+      ],
+      "auc_cap": 0.0539,
+      "auc_cap_ci95": [
+        0.0493,
+        0.0585
+      ],
+      "dv_cap_z_evt": 0.0789,
+      "dv_cap_z_all": 0.0652,
+      "delta_cap_vs_mae": 0.0,
+      "delta_cap_ci95": [
+        0.0,
+        0.0
+      ],
+      "mcs90_crps_pooled": false,
+      "mcs90_crps_p": 0.019,
+      "mcs90_crps_assets": 6,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 0.291,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": null,
+      "mcs90_fz0_nat_p": null,
+      "mcs90_cap_pooled": false,
+      "mcs90_cap_p": 0.0,
+      "mcs90_cap_assets": 0,
+      "mcs90_cap_evt_pooled": false,
+      "mcs90_cap_evt_p": 0.0,
+      "mcs90_cap_evt_assets": 0
+    },
+    {
+      "model": "LGBM_Pinball",
+      "is_scale_baseline": false,
+      "is_multiseed_coinflip": false,
+      "dv_cap_share": 0.0856,
+      "dv_cap_ci95": [
+        0.0783,
+        0.0926
+      ],
+      "auc_cap": 0.0512,
+      "auc_cap_ci95": [
+        0.0469,
+        0.0558
+      ],
+      "dv_cap_z_evt": 0.0749,
+      "dv_cap_z_all": 0.0622,
+      "delta_cap_vs_mae": -0.0059,
+      "delta_cap_ci95": [
+        -0.0093,
+        -0.0026
+      ],
+      "mcs90_crps_pooled": true,
+      "mcs90_crps_p": 1.0,
+      "mcs90_crps_assets": 7,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 0.954,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": true,
+      "mcs90_fz0_nat_p": 1.0,
+      "mcs90_cap_pooled": false,
+      "mcs90_cap_p": 0.0,
+      "mcs90_cap_assets": 0,
+      "mcs90_cap_evt_pooled": false,
+      "mcs90_cap_evt_p": 0.0,
+      "mcs90_cap_evt_assets": 0
+    },
+    {
+      "model": "LGBM_CZAR",
+      "is_scale_baseline": false,
+      "is_multiseed_coinflip": false,
+      "dv_cap_share": 0.0891,
+      "dv_cap_ci95": [
+        0.0803,
+        0.0981
+      ],
+      "auc_cap": 0.0489,
+      "auc_cap_ci95": [
+        0.0446,
+        0.0535
+      ],
+      "dv_cap_z_evt": 0.0741,
+      "dv_cap_z_all": 0.0585,
+      "delta_cap_vs_mae": -0.0024,
+      "delta_cap_ci95": [
+        -0.008,
+        0.003
+      ],
+      "mcs90_crps_pooled": false,
+      "mcs90_crps_p": 0.016,
+      "mcs90_crps_assets": 6,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 0.287,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": null,
+      "mcs90_fz0_nat_p": null,
+      "mcs90_cap_pooled": false,
+      "mcs90_cap_p": 0.0,
+      "mcs90_cap_assets": 0,
+      "mcs90_cap_evt_pooled": false,
+      "mcs90_cap_evt_p": 0.0,
+      "mcs90_cap_evt_assets": 0
+    },
+    {
+      "model": "TwoPillar_Conditional",
+      "is_scale_baseline": false,
+      "is_multiseed_coinflip": false,
+      "dv_cap_share": 0.5121,
+      "dv_cap_ci95": [
+        0.4916,
+        0.5336
+      ],
+      "auc_cap": 0.2958,
+      "auc_cap_ci95": [
+        0.2796,
+        0.3143
+      ],
+      "dv_cap_z_evt": 0.4375,
+      "dv_cap_z_all": 0.2391,
+      "delta_cap_vs_mae": 0.4206,
+      "delta_cap_ci95": [
+        0.4033,
+        0.4395
+      ],
+      "mcs90_crps_pooled": false,
+      "mcs90_crps_p": 0.016,
+      "mcs90_crps_assets": 6,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 0.492,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": null,
+      "mcs90_fz0_nat_p": null,
+      "mcs90_cap_pooled": false,
+      "mcs90_cap_p": 0.013,
+      "mcs90_cap_assets": 3,
+      "mcs90_cap_evt_pooled": false,
+      "mcs90_cap_evt_p": 0.0,
+      "mcs90_cap_evt_assets": 2
+    },
+    {
+      "model": "CoinFlip_0.8sig",
+      "is_scale_baseline": true,
+      "is_multiseed_coinflip": true,
+      "dv_cap_share": 0.4899,
+      "dv_cap_ci95": [
+        0.4755,
+        0.5087
+      ],
+      "auc_cap": 0.2737,
+      "auc_cap_ci95": [
+        0.2619,
+        0.2858
+      ],
+      "dv_cap_z_evt": 0.4005,
+      "dv_cap_z_all": 0.2286,
+      "delta_cap_vs_mae": 0.4004,
+      "delta_cap_ci95": [
+        0.3838,
+        0.4164
+      ],
+      "mcs90_crps_pooled": false,
+      "mcs90_crps_p": 0.065,
+      "mcs90_crps_assets": 6,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 0.287,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": null,
+      "mcs90_fz0_nat_p": null,
+      "mcs90_cap_pooled": false,
+      "mcs90_cap_p": 0.001,
+      "mcs90_cap_assets": 4,
+      "mcs90_cap_evt_pooled": false,
+      "mcs90_cap_evt_p": 0.0,
+      "mcs90_cap_evt_assets": 0
+    },
+    {
+      "model": "CoinFlip_1.0sig",
+      "is_scale_baseline": true,
+      "is_multiseed_coinflip": true,
+      "dv_cap_share": 0.6124,
+      "dv_cap_ci95": [
+        0.5944,
+        0.6358
+      ],
+      "auc_cap": 0.3421,
+      "auc_cap_ci95": [
+        0.3274,
+        0.3573
+      ],
+      "dv_cap_z_evt": 0.5007,
+      "dv_cap_z_all": 0.2447,
+      "delta_cap_vs_mae": 0.5234,
+      "delta_cap_ci95": [
+        0.503,
+        0.5431
+      ],
+      "mcs90_crps_pooled": false,
+      "mcs90_crps_p": 0.065,
+      "mcs90_crps_assets": 6,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 0.287,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": null,
+      "mcs90_fz0_nat_p": null,
+      "mcs90_cap_pooled": true,
+      "mcs90_cap_p": 0.135,
+      "mcs90_cap_assets": 5,
+      "mcs90_cap_evt_pooled": true,
+      "mcs90_cap_evt_p": 0.245,
+      "mcs90_cap_evt_assets": 6
+    },
+    {
+      "model": "sgn(Pinball)_0.8sig",
+      "is_scale_baseline": true,
+      "is_multiseed_coinflip": false,
+      "dv_cap_share": 0.4896,
+      "dv_cap_ci95": [
+        0.4694,
+        0.5111
+      ],
+      "auc_cap": 0.2868,
+      "auc_cap_ci95": [
+        0.2712,
+        0.3035
+      ],
+      "dv_cap_z_evt": 0.4169,
+      "dv_cap_z_all": 0.2391,
+      "delta_cap_vs_mae": 0.3981,
+      "delta_cap_ci95": [
+        0.3781,
+        0.417
+      ],
+      "mcs90_crps_pooled": true,
+      "mcs90_crps_p": 1.0,
+      "mcs90_crps_assets": 7,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 1.0,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": null,
+      "mcs90_fz0_nat_p": null,
+      "mcs90_cap_pooled": false,
+      "mcs90_cap_p": 0.013,
+      "mcs90_cap_assets": 2,
+      "mcs90_cap_evt_pooled": false,
+      "mcs90_cap_evt_p": 0.0,
+      "mcs90_cap_evt_assets": 0
+    },
+    {
+      "model": "sgn(Pinball)_1.0sig",
+      "is_scale_baseline": true,
+      "is_multiseed_coinflip": false,
+      "dv_cap_share": 0.612,
+      "dv_cap_ci95": [
+        0.5868,
+        0.6389
+      ],
+      "auc_cap": 0.3585,
+      "auc_cap_ci95": [
+        0.339,
+        0.3794
+      ],
+      "dv_cap_z_evt": 0.5212,
+      "dv_cap_z_all": 0.2558,
+      "delta_cap_vs_mae": 0.5205,
+      "delta_cap_ci95": [
+        0.4957,
+        0.545
+      ],
+      "mcs90_crps_pooled": true,
+      "mcs90_crps_p": 1.0,
+      "mcs90_crps_assets": 7,
+      "mcs90_fz0_com_pooled": true,
+      "mcs90_fz0_com_p": 1.0,
+      "mcs90_fz0_com_assets": 7,
+      "mcs90_fz0_nat_pooled": null,
+      "mcs90_fz0_nat_p": null,
+      "mcs90_cap_pooled": true,
+      "mcs90_cap_p": 1.0,
+      "mcs90_cap_assets": 7,
+      "mcs90_cap_evt_pooled": true,
+      "mcs90_cap_evt_p": 1.0,
+      "mcs90_cap_evt_assets": 7
+    }
+  ],
+  "paired_scale_diffs": {
+    "TwoPillar_minus_CoinFlip_0.8sig_DV_cap_z_evt": {
+      "diff": 0.0368,
+      "ci95": [
+        0.0068,
+        0.0673
+      ]
+    },
+    "TwoPillar_minus_sgnPinball_0.8sig_DV_cap_z_evt": {
+      "diff": 0.0206,
+      "ci95": [
+        -0.0007,
+        0.0434
+      ]
+    },
+    "TwoPillar_minus_CoinFlip_1.0sig_DV_cap_z_evt": {
+      "diff": -0.0634,
+      "ci95": [
+        -0.0955,
+        -0.0315
+      ]
+    },
+    "TwoPillar_minus_CoinFlip_0.8sig_DV_cap_z_all": {
+      "diff": 0.009,
+      "ci95": [
+        -0.0013,
+        0.0201
+      ]
+    },
+    "TwoPillar_minus_sgnPinball_0.8sig_DV_cap_z_all": {
+      "diff": 0.0,
+      "ci95": [
+        -0.0087,
+        0.0089
+      ]
+    },
+    "TwoPillar_minus_CoinFlip_1.0sig_DV_cap_z_all": {
+      "diff": -0.0068,
+      "ci95": [
+        -0.0176,
+        0.0059
+      ]
+    },
+    "TwoPillar_minus_CoinFlip_0.8sig_CapSh": {
+      "diff": 0.0201,
+      "ci95": [
+        0.0008,
+        0.0397
+      ]
+    },
+    "TwoPillar_minus_sgnPinball_0.8sig_CapSh": {
+      "diff": 0.0225,
+      "ci95": [
+        0.0066,
+        0.0403
+      ]
+    }
+  },
+  "coinflip_multiseed_200": {
+    "CoinFlip_0.8sig": {
+      "n_seeds": 200,
+      "cap_sh_mean": 0.4899,
+      "cap_sh_q025_q975": [
+        0.4814,
+        0.4985
+      ],
+      "auc_cap_mean": 0.2737,
+      "auc_cap_q025_q975": [
+        0.2635,
+        0.283
+      ],
+      "dv_cap_z_evt_mean": 0.4005,
+      "dv_cap_z_evt_q025_q975": [
+        0.3849,
+        0.4139
+      ],
+      "dv_cap_z_all_mean": 0.2286,
+      "dv_cap_z_all_q025_q975": [
+        0.2235,
+        0.2336
+      ],
+      "tp_beats_pct_evt": 100.0,
+      "tp_beats_pct_all": 100.0
+    },
+    "CoinFlip_1.0sig": {
+      "n_seeds": 200,
+      "cap_sh_mean": 0.6124,
+      "cap_sh_q025_q975": [
+        0.6018,
+        0.6232
+      ],
+      "auc_cap_mean": 0.3421,
+      "auc_cap_q025_q975": [
+        0.3293,
+        0.3538
+      ],
+      "dv_cap_z_evt_mean": 0.5007,
+      "dv_cap_z_evt_q025_q975": [
+        0.4811,
+        0.5173
+      ],
+      "dv_cap_z_all_mean": 0.2447,
+      "dv_cap_z_all_q025_q975": [
+        0.2382,
+        0.2505
+      ],
+      "tp_beats_pct_evt": 0.0,
+      "tp_beats_pct_all": 4.0
+    }
+  },
+  "kappa_sweep": [
+    {
+      "kappa": 0.5,
+      "CoinFlip_cap_sh": 0.3075,
+      "CoinFlip_dv_cap_z_evt": 0.2505,
+      "sgnPinball_cap_sh": 0.306,
+      "sgnPinball_dv_cap_z_evt": 0.2606
+    },
+    {
+      "kappa": 0.8,
+      "CoinFlip_cap_sh": 0.492,
+      "CoinFlip_dv_cap_z_evt": 0.4008,
+      "sgnPinball_cap_sh": 0.4896,
+      "sgnPinball_dv_cap_z_evt": 0.4169
+    },
+    {
+      "kappa": 1.0,
+      "CoinFlip_cap_sh": 0.6149,
+      "CoinFlip_dv_cap_z_evt": 0.501,
+      "sgnPinball_cap_sh": 0.612,
+      "sgnPinball_dv_cap_z_evt": 0.5212
+    },
+    {
+      "kappa": 1.2,
+      "CoinFlip_cap_sh": 0.704,
+      "CoinFlip_dv_cap_z_evt": 0.5739,
+      "sgnPinball_cap_sh": 0.6991,
+      "sgnPinball_dv_cap_z_evt": 0.5972
+    }
+  ],
+  "mcs_pooled_by_L": {
+    "L5": {
+      "CRPS": {
+        "p_values": {
+          "TimesFM25_CQR": 0.0,
+          "Chronos3_Small_CQR": 0.001,
+          "Chronos3_Small_Safe": 0.01,
+          "TimesFM25_Safe": 0.01,
+          "Chronos2_Safe": 0.01,
+          "LGBM_CZAR": 0.01,
+          "Chronos3_Base_Safe": 0.01,
+          "TwoPillar_Conditional": 0.01,
+          "LGBM_MAE": 0.01,
+          "CoinFlip_0.8sig": 0.032,
+          "CoinFlip_1.0sig": 0.032,
+          "LGBM_Pinball": 1.0,
+          "sgn(Pinball)_0.8sig": 1.0,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": false,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "Chronos3_Small_Safe",
+          "TimesFM25_Safe",
+          "Chronos2_Safe",
+          "LGBM_CZAR",
+          "Chronos3_Base_Safe",
+          "TwoPillar_Conditional",
+          "LGBM_MAE",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "FZ0_common": {
+        "p_values": {
+          "LGBM_CZAR": 0.212,
+          "Chronos3_Small_CQR": 0.212,
+          "CoinFlip_0.8sig": 0.212,
+          "CoinFlip_1.0sig": 0.212,
+          "LGBM_MAE": 0.228,
+          "Chronos2_Safe": 0.228,
+          "TimesFM25_CQR": 0.293,
+          "TwoPillar_Conditional": 0.431,
+          "Chronos3_Base_Safe": 0.845,
+          "Chronos3_Small_Safe": 0.955,
+          "TimesFM25_Safe": 0.955,
+          "LGBM_Pinball": 0.955,
+          "sgn(Pinball)_0.8sig": 1.0,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_CZAR",
+          "Chronos3_Small_CQR",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "LGBM_MAE",
+          "Chronos2_Safe",
+          "TimesFM25_CQR",
+          "TwoPillar_Conditional",
+          "Chronos3_Base_Safe",
+          "Chronos3_Small_Safe",
+          "TimesFM25_Safe",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "FZ0_native": {
+        "p_values": {
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "TimesFM25_CQR": 0.003,
+          "Chronos3_Small_CQR": 0.003,
+          "Chronos2_Safe": 0.501,
+          "LGBM_Pinball": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_Pinball": true
+        },
+        "elimination_order": [
+          "Chronos3_Small_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "Chronos2_Safe",
+          "LGBM_Pinball"
+        ]
+      },
+      "neg_DV_cap_z": {
+        "p_values": {
+          "LGBM_CZAR": 0.0,
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "Chronos2_Safe": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "CoinFlip_0.8sig": 0.0,
+          "sgn(Pinball)_0.8sig": 0.005,
+          "TwoPillar_Conditional": 0.005,
+          "CoinFlip_1.0sig": 0.107,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_CZAR",
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "Chronos2_Safe",
+          "Chronos3_Small_Safe",
+          "TimesFM25_Safe",
+          "Chronos3_Small_CQR",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_0.8sig",
+          "TwoPillar_Conditional",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "neg_DV_cap_z_all": {
+        "p_values": {
+          "LGBM_CZAR": 0.0,
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "Chronos2_Safe": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "CoinFlip_0.8sig": 0.0,
+          "sgn(Pinball)_0.8sig": 0.005,
+          "TwoPillar_Conditional": 0.005,
+          "CoinFlip_1.0sig": 0.107,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_CZAR",
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "Chronos2_Safe",
+          "Chronos3_Small_Safe",
+          "TimesFM25_Safe",
+          "Chronos3_Small_CQR",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_0.8sig",
+          "TwoPillar_Conditional",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "neg_DV_cap_z_evt": {
+        "p_values": {
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "LGBM_CZAR": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "Chronos2_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "CoinFlip_0.8sig": 0.0,
+          "sgn(Pinball)_0.8sig": 0.0,
+          "TwoPillar_Conditional": 0.0,
+          "CoinFlip_1.0sig": 0.206,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "LGBM_CZAR",
+          "Chronos3_Small_Safe",
+          "Chronos3_Small_CQR",
+          "Chronos3_Base_Safe",
+          "Chronos2_Safe",
+          "TimesFM25_Safe",
+          "TimesFM25_CQR",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_0.8sig",
+          "TwoPillar_Conditional",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      }
+    },
+    "L10": {
+      "CRPS": {
+        "p_values": {
+          "TimesFM25_CQR": 0.01,
+          "Chronos3_Small_CQR": 0.01,
+          "Chronos3_Small_Safe": 0.016,
+          "TimesFM25_Safe": 0.016,
+          "Chronos2_Safe": 0.016,
+          "LGBM_CZAR": 0.016,
+          "Chronos3_Base_Safe": 0.016,
+          "TwoPillar_Conditional": 0.016,
+          "LGBM_MAE": 0.019,
+          "CoinFlip_0.8sig": 0.065,
+          "CoinFlip_1.0sig": 0.065,
+          "LGBM_Pinball": 1.0,
+          "sgn(Pinball)_0.8sig": 1.0,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": false,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "Chronos3_Small_Safe",
+          "TimesFM25_Safe",
+          "Chronos2_Safe",
+          "LGBM_CZAR",
+          "Chronos3_Base_Safe",
+          "TwoPillar_Conditional",
+          "LGBM_MAE",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "FZ0_common": {
+        "p_values": {
+          "Chronos3_Small_CQR": 0.287,
+          "LGBM_CZAR": 0.287,
+          "CoinFlip_0.8sig": 0.287,
+          "CoinFlip_1.0sig": 0.287,
+          "Chronos2_Safe": 0.291,
+          "LGBM_MAE": 0.291,
+          "TimesFM25_CQR": 0.325,
+          "TwoPillar_Conditional": 0.492,
+          "Chronos3_Base_Safe": 0.878,
+          "Chronos3_Small_Safe": 0.954,
+          "TimesFM25_Safe": 0.954,
+          "LGBM_Pinball": 0.954,
+          "sgn(Pinball)_0.8sig": 1.0,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "Chronos3_Small_CQR",
+          "LGBM_CZAR",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "Chronos2_Safe",
+          "LGBM_MAE",
+          "TimesFM25_CQR",
+          "TwoPillar_Conditional",
+          "Chronos3_Base_Safe",
+          "Chronos3_Small_Safe",
+          "TimesFM25_Safe",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "FZ0_native": {
+        "p_values": {
+          "Chronos3_Small_Safe": 0.001,
+          "Chronos3_Base_Safe": 0.002,
+          "TimesFM25_CQR": 0.004,
+          "Chronos3_Small_CQR": 0.006,
+          "Chronos2_Safe": 0.563,
+          "LGBM_Pinball": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_Pinball": true
+        },
+        "elimination_order": [
+          "Chronos3_Small_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "Chronos2_Safe",
+          "LGBM_Pinball"
+        ]
+      },
+      "neg_DV_cap_z": {
+        "p_values": {
+          "LGBM_CZAR": 0.0,
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "Chronos2_Safe": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "CoinFlip_0.8sig": 0.001,
+          "sgn(Pinball)_0.8sig": 0.013,
+          "TwoPillar_Conditional": 0.013,
+          "CoinFlip_1.0sig": 0.135,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_CZAR",
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "Chronos2_Safe",
+          "Chronos3_Small_Safe",
+          "TimesFM25_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_0.8sig",
+          "TwoPillar_Conditional",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "neg_DV_cap_z_all": {
+        "p_values": {
+          "LGBM_CZAR": 0.0,
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "Chronos2_Safe": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "CoinFlip_0.8sig": 0.001,
+          "sgn(Pinball)_0.8sig": 0.013,
+          "TwoPillar_Conditional": 0.013,
+          "CoinFlip_1.0sig": 0.135,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_CZAR",
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "Chronos2_Safe",
+          "Chronos3_Small_Safe",
+          "TimesFM25_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_0.8sig",
+          "TwoPillar_Conditional",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "neg_DV_cap_z_evt": {
+        "p_values": {
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "LGBM_CZAR": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos2_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "CoinFlip_0.8sig": 0.0,
+          "sgn(Pinball)_0.8sig": 0.0,
+          "TwoPillar_Conditional": 0.0,
+          "CoinFlip_1.0sig": 0.245,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "LGBM_CZAR",
+          "Chronos3_Small_Safe",
+          "Chronos2_Safe",
+          "Chronos3_Small_CQR",
+          "TimesFM25_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_0.8sig",
+          "TwoPillar_Conditional",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      }
+    },
+    "L20": {
+      "CRPS": {
+        "p_values": {
+          "TimesFM25_CQR": 0.009,
+          "Chronos3_Small_CQR": 0.012,
+          "TimesFM25_Safe": 0.026,
+          "Chronos3_Small_Safe": 0.026,
+          "Chronos2_Safe": 0.026,
+          "LGBM_CZAR": 0.026,
+          "Chronos3_Base_Safe": 0.026,
+          "TwoPillar_Conditional": 0.026,
+          "LGBM_MAE": 0.036,
+          "CoinFlip_0.8sig": 0.103,
+          "CoinFlip_1.0sig": 0.103,
+          "LGBM_Pinball": 1.0,
+          "sgn(Pinball)_0.8sig": 1.0,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "TimesFM25_Safe",
+          "Chronos3_Small_Safe",
+          "Chronos2_Safe",
+          "LGBM_CZAR",
+          "Chronos3_Base_Safe",
+          "TwoPillar_Conditional",
+          "LGBM_MAE",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "FZ0_common": {
+        "p_values": {
+          "LGBM_CZAR": 0.291,
+          "Chronos3_Small_CQR": 0.291,
+          "CoinFlip_0.8sig": 0.291,
+          "CoinFlip_1.0sig": 0.291,
+          "Chronos2_Safe": 0.291,
+          "LGBM_MAE": 0.291,
+          "TimesFM25_CQR": 0.349,
+          "TwoPillar_Conditional": 0.485,
+          "Chronos3_Base_Safe": 0.899,
+          "Chronos3_Small_Safe": 0.94,
+          "TimesFM25_Safe": 0.94,
+          "LGBM_Pinball": 0.94,
+          "sgn(Pinball)_0.8sig": 1.0,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_CZAR",
+          "Chronos3_Small_CQR",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "Chronos2_Safe",
+          "LGBM_MAE",
+          "TimesFM25_CQR",
+          "TwoPillar_Conditional",
+          "Chronos3_Base_Safe",
+          "Chronos3_Small_Safe",
+          "TimesFM25_Safe",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "FZ0_native": {
+        "p_values": {
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Base_Safe": 0.002,
+          "TimesFM25_CQR": 0.005,
+          "Chronos3_Small_CQR": 0.007,
+          "Chronos2_Safe": 0.56,
+          "LGBM_Pinball": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_Pinball": true
+        },
+        "elimination_order": [
+          "Chronos3_Small_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "Chronos2_Safe",
+          "LGBM_Pinball"
+        ]
+      },
+      "neg_DV_cap_z": {
+        "p_values": {
+          "LGBM_CZAR": 0.0,
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "Chronos2_Safe": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "CoinFlip_0.8sig": 0.004,
+          "sgn(Pinball)_0.8sig": 0.034,
+          "TwoPillar_Conditional": 0.034,
+          "CoinFlip_1.0sig": 0.171,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_CZAR",
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "Chronos2_Safe",
+          "Chronos3_Small_Safe",
+          "TimesFM25_Safe",
+          "Chronos3_Small_CQR",
+          "TimesFM25_CQR",
+          "Chronos3_Base_Safe",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_0.8sig",
+          "TwoPillar_Conditional",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "neg_DV_cap_z_all": {
+        "p_values": {
+          "LGBM_CZAR": 0.0,
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "Chronos2_Safe": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "CoinFlip_0.8sig": 0.004,
+          "sgn(Pinball)_0.8sig": 0.034,
+          "TwoPillar_Conditional": 0.034,
+          "CoinFlip_1.0sig": 0.171,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_CZAR",
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "Chronos2_Safe",
+          "Chronos3_Small_Safe",
+          "TimesFM25_Safe",
+          "Chronos3_Small_CQR",
+          "TimesFM25_CQR",
+          "Chronos3_Base_Safe",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_0.8sig",
+          "TwoPillar_Conditional",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "neg_DV_cap_z_evt": {
+        "p_values": {
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "LGBM_CZAR": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos2_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "CoinFlip_0.8sig": 0.0,
+          "sgn(Pinball)_0.8sig": 0.0,
+          "TwoPillar_Conditional": 0.0,
+          "CoinFlip_1.0sig": 0.264,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "LGBM_CZAR",
+          "Chronos3_Small_Safe",
+          "Chronos2_Safe",
+          "Chronos3_Small_CQR",
+          "TimesFM25_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Base_Safe",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_0.8sig",
+          "TwoPillar_Conditional",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      }
+    }
+  },
+  "per_asset_mcs": {
+    "CRPS": {
+      "HG=F": {
+        "p_values": {
+          "TwoPillar_Conditional": 0.748,
+          "LGBM_CZAR": 0.748,
+          "Chronos2_Safe": 0.748,
+          "TimesFM25_CQR": 0.748,
+          "Chronos3_Small_CQR": 0.748,
+          "TimesFM25_Safe": 0.814,
+          "Chronos3_Small_Safe": 0.814,
+          "LGBM_MAE": 0.814,
+          "CoinFlip_0.8sig": 0.814,
+          "CoinFlip_1.0sig": 0.814,
+          "Chronos3_Base_Safe": 0.814,
+          "LGBM_Pinball": 1.0,
+          "sgn(Pinball)_0.8sig": 1.0,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "TwoPillar_Conditional",
+          "LGBM_CZAR",
+          "Chronos2_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "TimesFM25_Safe",
+          "Chronos3_Small_Safe",
+          "LGBM_MAE",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "Chronos3_Base_Safe",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "CL=F": {
+        "p_values": {
+          "Chronos3_Small_CQR": 0.087,
+          "Chronos3_Small_Safe": 0.12,
+          "LGBM_CZAR": 0.24,
+          "LGBM_MAE": 0.411,
+          "Chronos3_Base_Safe": 0.411,
+          "Chronos2_Safe": 0.615,
+          "LGBM_Pinball": 0.615,
+          "sgn(Pinball)_0.8sig": 0.615,
+          "sgn(Pinball)_1.0sig": 0.615,
+          "TwoPillar_Conditional": 0.615,
+          "CoinFlip_0.8sig": 0.615,
+          "CoinFlip_1.0sig": 0.615,
+          "TimesFM25_CQR": 0.615,
+          "TimesFM25_Safe": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "Chronos3_Small_CQR",
+          "Chronos3_Small_Safe",
+          "LGBM_CZAR",
+          "LGBM_MAE",
+          "Chronos3_Base_Safe",
+          "Chronos2_Safe",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig",
+          "TwoPillar_Conditional",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "TimesFM25_CQR",
+          "TimesFM25_Safe"
+        ]
+      },
+      "GC=F": {
+        "p_values": {
+          "LGBM_MAE": 0.287,
+          "LGBM_CZAR": 0.402,
+          "Chronos3_Small_CQR": 0.402,
+          "Chronos3_Small_Safe": 0.516,
+          "TimesFM25_CQR": 0.612,
+          "TwoPillar_Conditional": 0.612,
+          "Chronos2_Safe": 0.612,
+          "TimesFM25_Safe": 0.612,
+          "Chronos3_Base_Safe": 0.612,
+          "CoinFlip_0.8sig": 0.612,
+          "CoinFlip_1.0sig": 0.612,
+          "LGBM_Pinball": 1.0,
+          "sgn(Pinball)_0.8sig": 1.0,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_MAE",
+          "LGBM_CZAR",
+          "Chronos3_Small_CQR",
+          "Chronos3_Small_Safe",
+          "TimesFM25_CQR",
+          "TwoPillar_Conditional",
+          "Chronos2_Safe",
+          "TimesFM25_Safe",
+          "Chronos3_Base_Safe",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "SPY": {
+        "p_values": {
+          "TimesFM25_CQR": 0.004,
+          "TimesFM25_Safe": 0.006,
+          "Chronos2_Safe": 0.006,
+          "Chronos3_Base_Safe": 0.012,
+          "Chronos3_Small_CQR": 0.012,
+          "Chronos3_Small_Safe": 0.012,
+          "TwoPillar_Conditional": 0.039,
+          "CoinFlip_0.8sig": 0.039,
+          "CoinFlip_1.0sig": 0.039,
+          "LGBM_CZAR": 0.039,
+          "LGBM_MAE": 0.039,
+          "LGBM_Pinball": 0.993,
+          "sgn(Pinball)_0.8sig": 1.0,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": false,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "TimesFM25_CQR",
+          "TimesFM25_Safe",
+          "Chronos2_Safe",
+          "Chronos3_Base_Safe",
+          "Chronos3_Small_CQR",
+          "Chronos3_Small_Safe",
+          "TwoPillar_Conditional",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "LGBM_CZAR",
+          "LGBM_MAE",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "EURUSD=X": {
+        "p_values": {
+          "TimesFM25_CQR": 0.161,
+          "Chronos3_Small_CQR": 0.161,
+          "TimesFM25_Safe": 0.174,
+          "Chronos3_Small_Safe": 0.174,
+          "LGBM_CZAR": 0.304,
+          "Chronos3_Base_Safe": 0.677,
+          "LGBM_MAE": 0.677,
+          "TwoPillar_Conditional": 0.678,
+          "CoinFlip_0.8sig": 0.678,
+          "CoinFlip_1.0sig": 0.678,
+          "Chronos2_Safe": 0.678,
+          "LGBM_Pinball": 1.0,
+          "sgn(Pinball)_0.8sig": 1.0,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "TimesFM25_Safe",
+          "Chronos3_Small_Safe",
+          "LGBM_CZAR",
+          "Chronos3_Base_Safe",
+          "LGBM_MAE",
+          "TwoPillar_Conditional",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "Chronos2_Safe",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "BTC-USD": {
+        "p_values": {
+          "TimesFM25_CQR": 0.052,
+          "TimesFM25_Safe": 0.134,
+          "TwoPillar_Conditional": 0.153,
+          "Chronos2_Safe": 0.262,
+          "LGBM_CZAR": 0.262,
+          "Chronos3_Base_Safe": 0.829,
+          "CoinFlip_0.8sig": 0.981,
+          "LGBM_MAE": 0.981,
+          "CoinFlip_1.0sig": 0.981,
+          "LGBM_Pinball": 0.981,
+          "sgn(Pinball)_0.8sig": 0.981,
+          "Chronos3_Small_CQR": 0.981,
+          "sgn(Pinball)_1.0sig": 0.981,
+          "Chronos3_Small_Safe": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "TimesFM25_CQR",
+          "TimesFM25_Safe",
+          "TwoPillar_Conditional",
+          "Chronos2_Safe",
+          "LGBM_CZAR",
+          "Chronos3_Base_Safe",
+          "CoinFlip_0.8sig",
+          "LGBM_MAE",
+          "CoinFlip_1.0sig",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "Chronos3_Small_CQR",
+          "sgn(Pinball)_1.0sig",
+          "Chronos3_Small_Safe"
+        ]
+      },
+      "TLT": {
+        "p_values": {
+          "Chronos3_Base_Safe": 0.062,
+          "Chronos3_Small_Safe": 0.098,
+          "Chronos3_Small_CQR": 0.12,
+          "TimesFM25_CQR": 0.212,
+          "TimesFM25_Safe": 0.234,
+          "LGBM_CZAR": 0.931,
+          "LGBM_Pinball": 0.964,
+          "sgn(Pinball)_0.8sig": 0.969,
+          "sgn(Pinball)_1.0sig": 0.969,
+          "Chronos2_Safe": 0.969,
+          "CoinFlip_0.8sig": 0.969,
+          "CoinFlip_1.0sig": 0.969,
+          "LGBM_MAE": 0.969,
+          "TwoPillar_Conditional": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "Chronos3_Base_Safe",
+          "Chronos3_Small_Safe",
+          "Chronos3_Small_CQR",
+          "TimesFM25_CQR",
+          "TimesFM25_Safe",
+          "LGBM_CZAR",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig",
+          "Chronos2_Safe",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "LGBM_MAE",
+          "TwoPillar_Conditional"
+        ]
+      }
+    },
+    "FZ0_common": {
+      "HG=F": {
+        "p_values": {
+          "LGBM_CZAR": 0.841,
+          "Chronos3_Small_CQR": 0.891,
+          "LGBM_MAE": 0.893,
+          "LGBM_Pinball": 0.986,
+          "sgn(Pinball)_0.8sig": 0.987,
+          "sgn(Pinball)_1.0sig": 0.989,
+          "CoinFlip_0.8sig": 0.989,
+          "CoinFlip_1.0sig": 0.989,
+          "Chronos3_Base_Safe": 0.989,
+          "TwoPillar_Conditional": 0.989,
+          "Chronos2_Safe": 0.989,
+          "Chronos3_Small_Safe": 0.989,
+          "TimesFM25_CQR": 0.989,
+          "TimesFM25_Safe": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_CZAR",
+          "Chronos3_Small_CQR",
+          "LGBM_MAE",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "Chronos3_Base_Safe",
+          "TwoPillar_Conditional",
+          "Chronos2_Safe",
+          "Chronos3_Small_Safe",
+          "TimesFM25_CQR",
+          "TimesFM25_Safe"
+        ]
+      },
+      "CL=F": {
+        "p_values": {
+          "Chronos3_Small_CQR": 0.157,
+          "CoinFlip_0.8sig": 0.441,
+          "Chronos3_Small_Safe": 0.441,
+          "CoinFlip_1.0sig": 0.441,
+          "LGBM_Pinball": 0.441,
+          "sgn(Pinball)_0.8sig": 0.441,
+          "sgn(Pinball)_1.0sig": 0.441,
+          "LGBM_CZAR": 0.693,
+          "Chronos3_Base_Safe": 0.894,
+          "LGBM_MAE": 0.894,
+          "TwoPillar_Conditional": 0.894,
+          "Chronos2_Safe": 0.894,
+          "TimesFM25_CQR": 0.894,
+          "TimesFM25_Safe": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "Chronos3_Small_CQR",
+          "CoinFlip_0.8sig",
+          "Chronos3_Small_Safe",
+          "CoinFlip_1.0sig",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig",
+          "LGBM_CZAR",
+          "Chronos3_Base_Safe",
+          "LGBM_MAE",
+          "TwoPillar_Conditional",
+          "Chronos2_Safe",
+          "TimesFM25_CQR",
+          "TimesFM25_Safe"
+        ]
+      },
+      "GC=F": {
+        "p_values": {
+          "LGBM_MAE": 0.774,
+          "TimesFM25_CQR": 0.787,
+          "TwoPillar_Conditional": 0.87,
+          "Chronos2_Safe": 0.87,
+          "CoinFlip_0.8sig": 0.87,
+          "CoinFlip_1.0sig": 0.87,
+          "TimesFM25_Safe": 0.87,
+          "LGBM_CZAR": 0.87,
+          "Chronos3_Small_CQR": 0.87,
+          "Chronos3_Base_Safe": 0.87,
+          "LGBM_Pinball": 0.87,
+          "sgn(Pinball)_0.8sig": 0.87,
+          "sgn(Pinball)_1.0sig": 0.87,
+          "Chronos3_Small_Safe": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_MAE",
+          "TimesFM25_CQR",
+          "TwoPillar_Conditional",
+          "Chronos2_Safe",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "TimesFM25_Safe",
+          "LGBM_CZAR",
+          "Chronos3_Small_CQR",
+          "Chronos3_Base_Safe",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig",
+          "Chronos3_Small_Safe"
+        ]
+      },
+      "SPY": {
+        "p_values": {
+          "Chronos2_Safe": 0.105,
+          "CoinFlip_0.8sig": 0.47,
+          "CoinFlip_1.0sig": 0.48,
+          "TimesFM25_Safe": 0.484,
+          "Chronos3_Base_Safe": 0.484,
+          "TimesFM25_CQR": 0.484,
+          "TwoPillar_Conditional": 0.484,
+          "Chronos3_Small_CQR": 0.484,
+          "LGBM_CZAR": 0.484,
+          "Chronos3_Small_Safe": 0.484,
+          "LGBM_MAE": 0.484,
+          "LGBM_Pinball": 0.484,
+          "sgn(Pinball)_0.8sig": 1.0,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "Chronos2_Safe",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "TimesFM25_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "TwoPillar_Conditional",
+          "Chronos3_Small_CQR",
+          "LGBM_CZAR",
+          "Chronos3_Small_Safe",
+          "LGBM_MAE",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "EURUSD=X": {
+        "p_values": {
+          "Chronos3_Small_CQR": 0.368,
+          "TimesFM25_CQR": 0.408,
+          "TimesFM25_Safe": 0.609,
+          "TwoPillar_Conditional": 0.878,
+          "Chronos3_Small_Safe": 0.878,
+          "LGBM_CZAR": 0.878,
+          "CoinFlip_0.8sig": 0.878,
+          "CoinFlip_1.0sig": 0.878,
+          "LGBM_MAE": 0.878,
+          "Chronos3_Base_Safe": 0.878,
+          "Chronos2_Safe": 0.878,
+          "LGBM_Pinball": 0.878,
+          "sgn(Pinball)_0.8sig": 1.0,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "Chronos3_Small_CQR",
+          "TimesFM25_CQR",
+          "TimesFM25_Safe",
+          "TwoPillar_Conditional",
+          "Chronos3_Small_Safe",
+          "LGBM_CZAR",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "LGBM_MAE",
+          "Chronos3_Base_Safe",
+          "Chronos2_Safe",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "BTC-USD": {
+        "p_values": {
+          "LGBM_CZAR": 0.165,
+          "LGBM_MAE": 0.403,
+          "CoinFlip_0.8sig": 0.535,
+          "CoinFlip_1.0sig": 0.535,
+          "Chronos2_Safe": 0.743,
+          "TwoPillar_Conditional": 0.837,
+          "TimesFM25_CQR": 0.915,
+          "LGBM_Pinball": 0.915,
+          "sgn(Pinball)_0.8sig": 0.915,
+          "sgn(Pinball)_1.0sig": 0.939,
+          "Chronos3_Base_Safe": 0.939,
+          "TimesFM25_Safe": 0.939,
+          "Chronos3_Small_CQR": 0.939,
+          "Chronos3_Small_Safe": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_CZAR",
+          "LGBM_MAE",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "Chronos2_Safe",
+          "TwoPillar_Conditional",
+          "TimesFM25_CQR",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig",
+          "Chronos3_Base_Safe",
+          "TimesFM25_Safe",
+          "Chronos3_Small_CQR",
+          "Chronos3_Small_Safe"
+        ]
+      },
+      "TLT": {
+        "p_values": {
+          "TimesFM25_CQR": 0.765,
+          "CoinFlip_0.8sig": 0.765,
+          "CoinFlip_1.0sig": 0.765,
+          "LGBM_MAE": 0.765,
+          "LGBM_CZAR": 0.765,
+          "Chronos3_Small_CQR": 0.765,
+          "TimesFM25_Safe": 0.842,
+          "Chronos2_Safe": 0.944,
+          "Chronos3_Base_Safe": 0.983,
+          "LGBM_Pinball": 0.983,
+          "sgn(Pinball)_0.8sig": 0.983,
+          "TwoPillar_Conditional": 0.983,
+          "sgn(Pinball)_1.0sig": 0.983,
+          "Chronos3_Small_Safe": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_MAE": true,
+          "LGBM_Pinball": true,
+          "LGBM_CZAR": true,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "TimesFM25_CQR",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "LGBM_MAE",
+          "LGBM_CZAR",
+          "Chronos3_Small_CQR",
+          "TimesFM25_Safe",
+          "Chronos2_Safe",
+          "Chronos3_Base_Safe",
+          "LGBM_Pinball",
+          "sgn(Pinball)_0.8sig",
+          "TwoPillar_Conditional",
+          "sgn(Pinball)_1.0sig",
+          "Chronos3_Small_Safe"
+        ]
+      }
+    },
+    "FZ0_native": {
+      "HG=F": {
+        "p_values": {
+          "Chronos3_Small_Safe": 0.137,
+          "Chronos3_Base_Safe": 0.187,
+          "TimesFM25_CQR": 0.297,
+          "Chronos3_Small_CQR": 0.297,
+          "LGBM_Pinball": 0.49,
+          "Chronos2_Safe": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_Pinball": true
+        },
+        "elimination_order": [
+          "Chronos3_Small_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "LGBM_Pinball",
+          "Chronos2_Safe"
+        ]
+      },
+      "CL=F": {
+        "p_values": {
+          "Chronos3_Small_CQR": 0.383,
+          "Chronos3_Small_Safe": 0.383,
+          "Chronos3_Base_Safe": 0.383,
+          "TimesFM25_CQR": 0.383,
+          "LGBM_Pinball": 0.383,
+          "Chronos2_Safe": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_Pinball": true
+        },
+        "elimination_order": [
+          "Chronos3_Small_CQR",
+          "Chronos3_Small_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "LGBM_Pinball",
+          "Chronos2_Safe"
+        ]
+      },
+      "GC=F": {
+        "p_values": {
+          "Chronos3_Base_Safe": 0.601,
+          "Chronos3_Small_CQR": 0.614,
+          "Chronos3_Small_Safe": 0.614,
+          "TimesFM25_CQR": 0.614,
+          "Chronos2_Safe": 0.614,
+          "LGBM_Pinball": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": true,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_Pinball": true
+        },
+        "elimination_order": [
+          "Chronos3_Base_Safe",
+          "Chronos3_Small_CQR",
+          "Chronos3_Small_Safe",
+          "TimesFM25_CQR",
+          "Chronos2_Safe",
+          "LGBM_Pinball"
+        ]
+      },
+      "SPY": {
+        "p_values": {
+          "Chronos3_Small_Safe": 0.002,
+          "Chronos3_Base_Safe": 0.004,
+          "TimesFM25_CQR": 0.047,
+          "Chronos2_Safe": 0.047,
+          "Chronos3_Small_CQR": 0.047,
+          "LGBM_Pinball": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_Pinball": true
+        },
+        "elimination_order": [
+          "Chronos3_Small_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "Chronos2_Safe",
+          "Chronos3_Small_CQR",
+          "LGBM_Pinball"
+        ]
+      },
+      "EURUSD=X": {
+        "p_values": {
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Base_Safe": 0.003,
+          "TimesFM25_CQR": 0.287,
+          "Chronos3_Small_CQR": 0.287,
+          "Chronos2_Safe": 0.823,
+          "LGBM_Pinball": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_CQR": true,
+          "LGBM_Pinball": true
+        },
+        "elimination_order": [
+          "Chronos3_Small_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "Chronos2_Safe",
+          "LGBM_Pinball"
+        ]
+      },
+      "BTC-USD": {
+        "p_values": {
+          "Chronos3_Small_Safe": 0.07,
+          "Chronos3_Base_Safe": 0.1,
+          "TimesFM25_CQR": 0.1,
+          "Chronos3_Small_CQR": 0.183,
+          "Chronos2_Safe": 0.183,
+          "LGBM_Pinball": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": true,
+          "TimesFM25_CQR": true,
+          "LGBM_Pinball": true
+        },
+        "elimination_order": [
+          "Chronos3_Small_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "Chronos2_Safe",
+          "LGBM_Pinball"
+        ]
+      },
+      "TLT": {
+        "p_values": {
+          "Chronos3_Base_Safe": 0.001,
+          "Chronos3_Small_Safe": 0.001,
+          "TimesFM25_CQR": 0.465,
+          "Chronos3_Small_CQR": 0.579,
+          "LGBM_Pinball": 0.943,
+          "Chronos2_Safe": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": true,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": true,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_CQR": true,
+          "LGBM_Pinball": true
+        },
+        "elimination_order": [
+          "Chronos3_Base_Safe",
+          "Chronos3_Small_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "LGBM_Pinball",
+          "Chronos2_Safe"
+        ]
+      }
+    },
+    "neg_DV_cap_z": {
+      "HG=F": {
+        "p_values": {
+          "LGBM_Pinball": 0.0,
+          "LGBM_CZAR": 0.0,
+          "LGBM_MAE": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "Chronos2_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "CoinFlip_0.8sig": 0.001,
+          "CoinFlip_1.0sig": 0.064,
+          "TwoPillar_Conditional": 0.064,
+          "sgn(Pinball)_0.8sig": 0.064,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": false,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_Pinball",
+          "LGBM_CZAR",
+          "LGBM_MAE",
+          "Chronos3_Base_Safe",
+          "Chronos3_Small_Safe",
+          "Chronos3_Small_CQR",
+          "Chronos2_Safe",
+          "TimesFM25_Safe",
+          "TimesFM25_CQR",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "TwoPillar_Conditional",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "CL=F": {
+        "p_values": {
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "LGBM_CZAR": 0.0,
+          "Chronos2_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "sgn(Pinball)_0.8sig": 0.009,
+          "TwoPillar_Conditional": 0.278,
+          "sgn(Pinball)_1.0sig": 0.278,
+          "CoinFlip_0.8sig": 0.278,
+          "CoinFlip_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "LGBM_CZAR",
+          "Chronos2_Safe",
+          "TimesFM25_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Small_Safe",
+          "Chronos3_Small_CQR",
+          "sgn(Pinball)_0.8sig",
+          "TwoPillar_Conditional",
+          "sgn(Pinball)_1.0sig",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig"
+        ]
+      },
+      "GC=F": {
+        "p_values": {
+          "LGBM_CZAR": 0.0,
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "Chronos2_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "CoinFlip_0.8sig": 0.165,
+          "sgn(Pinball)_0.8sig": 0.165,
+          "CoinFlip_1.0sig": 0.672,
+          "TwoPillar_Conditional": 0.987,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_CZAR",
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "Chronos3_Small_Safe",
+          "Chronos3_Small_CQR",
+          "Chronos3_Base_Safe",
+          "Chronos2_Safe",
+          "TimesFM25_Safe",
+          "TimesFM25_CQR",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_0.8sig",
+          "CoinFlip_1.0sig",
+          "TwoPillar_Conditional",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "SPY": {
+        "p_values": {
+          "TimesFM25_Safe": 0.0,
+          "LGBM_CZAR": 0.0,
+          "Chronos2_Safe": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "CoinFlip_0.8sig": 0.002,
+          "CoinFlip_1.0sig": 0.088,
+          "TwoPillar_Conditional": 0.088,
+          "sgn(Pinball)_0.8sig": 0.088,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": false,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "TimesFM25_Safe",
+          "LGBM_CZAR",
+          "Chronos2_Safe",
+          "Chronos3_Small_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Small_CQR",
+          "Chronos3_Base_Safe",
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "CoinFlip_0.8sig",
+          "CoinFlip_1.0sig",
+          "TwoPillar_Conditional",
+          "sgn(Pinball)_0.8sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "EURUSD=X": {
+        "p_values": {
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "LGBM_CZAR": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "Chronos2_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "sgn(Pinball)_0.8sig": 0.087,
+          "TwoPillar_Conditional": 0.087,
+          "CoinFlip_0.8sig": 0.252,
+          "sgn(Pinball)_1.0sig": 0.252,
+          "CoinFlip_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "Chronos3_Small_Safe",
+          "LGBM_CZAR",
+          "Chronos3_Small_CQR",
+          "Chronos3_Base_Safe",
+          "Chronos2_Safe",
+          "TimesFM25_Safe",
+          "TimesFM25_CQR",
+          "sgn(Pinball)_0.8sig",
+          "TwoPillar_Conditional",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_1.0sig",
+          "CoinFlip_1.0sig"
+        ]
+      },
+      "BTC-USD": {
+        "p_values": {
+          "LGBM_MAE": 0.0,
+          "LGBM_Pinball": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "Chronos2_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "LGBM_CZAR": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "CoinFlip_0.8sig": 0.023,
+          "sgn(Pinball)_0.8sig": 0.093,
+          "CoinFlip_1.0sig": 0.231,
+          "sgn(Pinball)_1.0sig": 0.588,
+          "TwoPillar_Conditional": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_MAE",
+          "LGBM_Pinball",
+          "Chronos3_Small_Safe",
+          "Chronos3_Small_CQR",
+          "Chronos2_Safe",
+          "TimesFM25_Safe",
+          "LGBM_CZAR",
+          "TimesFM25_CQR",
+          "Chronos3_Base_Safe",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_0.8sig",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig",
+          "TwoPillar_Conditional"
+        ]
+      },
+      "TLT": {
+        "p_values": {
+          "LGBM_Pinball": 0.0,
+          "LGBM_CZAR": 0.0,
+          "LGBM_MAE": 0.0,
+          "Chronos2_Safe": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "TwoPillar_Conditional": 0.026,
+          "sgn(Pinball)_0.8sig": 0.13,
+          "CoinFlip_0.8sig": 0.168,
+          "sgn(Pinball)_1.0sig": 0.723,
+          "CoinFlip_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": true,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": true,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_Pinball",
+          "LGBM_CZAR",
+          "LGBM_MAE",
+          "Chronos2_Safe",
+          "Chronos3_Small_Safe",
+          "Chronos3_Small_CQR",
+          "TimesFM25_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Base_Safe",
+          "TwoPillar_Conditional",
+          "sgn(Pinball)_0.8sig",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_1.0sig",
+          "CoinFlip_1.0sig"
+        ]
+      }
+    },
+    "neg_DV_cap_z_evt": {
+      "HG=F": {
+        "p_values": {
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "LGBM_CZAR": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "Chronos2_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "CoinFlip_0.8sig": 0.0,
+          "TwoPillar_Conditional": 0.001,
+          "sgn(Pinball)_0.8sig": 0.001,
+          "CoinFlip_1.0sig": 0.001,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": false,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "LGBM_CZAR",
+          "Chronos3_Small_Safe",
+          "Chronos3_Small_CQR",
+          "Chronos3_Base_Safe",
+          "TimesFM25_Safe",
+          "Chronos2_Safe",
+          "TimesFM25_CQR",
+          "CoinFlip_0.8sig",
+          "TwoPillar_Conditional",
+          "sgn(Pinball)_0.8sig",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "CL=F": {
+        "p_values": {
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "LGBM_CZAR": 0.0,
+          "Chronos2_Safe": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "sgn(Pinball)_0.8sig": 0.0,
+          "TwoPillar_Conditional": 0.011,
+          "CoinFlip_0.8sig": 0.011,
+          "sgn(Pinball)_1.0sig": 0.175,
+          "CoinFlip_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "LGBM_CZAR",
+          "Chronos2_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_Safe",
+          "TimesFM25_CQR",
+          "Chronos3_Small_Safe",
+          "Chronos3_Small_CQR",
+          "sgn(Pinball)_0.8sig",
+          "TwoPillar_Conditional",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_1.0sig",
+          "CoinFlip_1.0sig"
+        ]
+      },
+      "GC=F": {
+        "p_values": {
+          "LGBM_Pinball": 0.0,
+          "LGBM_CZAR": 0.0,
+          "LGBM_MAE": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "Chronos2_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "sgn(Pinball)_0.8sig": 0.005,
+          "CoinFlip_0.8sig": 0.005,
+          "TwoPillar_Conditional": 0.61,
+          "CoinFlip_1.0sig": 0.752,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_Pinball",
+          "LGBM_CZAR",
+          "LGBM_MAE",
+          "Chronos3_Small_Safe",
+          "Chronos3_Small_CQR",
+          "Chronos3_Base_Safe",
+          "TimesFM25_Safe",
+          "Chronos2_Safe",
+          "TimesFM25_CQR",
+          "sgn(Pinball)_0.8sig",
+          "CoinFlip_0.8sig",
+          "TwoPillar_Conditional",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "SPY": {
+        "p_values": {
+          "Chronos2_Safe": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "LGBM_Pinball": 0.0,
+          "LGBM_CZAR": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "LGBM_MAE": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "CoinFlip_0.8sig": 0.002,
+          "TwoPillar_Conditional": 0.002,
+          "sgn(Pinball)_0.8sig": 0.002,
+          "CoinFlip_1.0sig": 0.188,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "Chronos2_Safe",
+          "Chronos3_Small_Safe",
+          "LGBM_Pinball",
+          "LGBM_CZAR",
+          "Chronos3_Small_CQR",
+          "LGBM_MAE",
+          "TimesFM25_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "CoinFlip_0.8sig",
+          "TwoPillar_Conditional",
+          "sgn(Pinball)_0.8sig",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      },
+      "EURUSD=X": {
+        "p_values": {
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "LGBM_CZAR": 0.0,
+          "Chronos2_Safe": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "sgn(Pinball)_0.8sig": 0.0,
+          "CoinFlip_0.8sig": 0.011,
+          "TwoPillar_Conditional": 0.011,
+          "sgn(Pinball)_1.0sig": 0.294,
+          "CoinFlip_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "Chronos3_Small_Safe",
+          "Chronos3_Base_Safe",
+          "Chronos3_Small_CQR",
+          "LGBM_CZAR",
+          "Chronos2_Safe",
+          "TimesFM25_Safe",
+          "TimesFM25_CQR",
+          "sgn(Pinball)_0.8sig",
+          "CoinFlip_0.8sig",
+          "TwoPillar_Conditional",
+          "sgn(Pinball)_1.0sig",
+          "CoinFlip_1.0sig"
+        ]
+      },
+      "BTC-USD": {
+        "p_values": {
+          "LGBM_MAE": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "LGBM_Pinball": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "Chronos2_Safe": 0.0,
+          "LGBM_CZAR": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "CoinFlip_0.8sig": 0.0,
+          "sgn(Pinball)_0.8sig": 0.0,
+          "CoinFlip_1.0sig": 0.289,
+          "sgn(Pinball)_1.0sig": 0.588,
+          "TwoPillar_Conditional": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": true,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_MAE",
+          "Chronos3_Small_Safe",
+          "LGBM_Pinball",
+          "Chronos3_Small_CQR",
+          "TimesFM25_Safe",
+          "TimesFM25_CQR",
+          "Chronos2_Safe",
+          "LGBM_CZAR",
+          "Chronos3_Base_Safe",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_0.8sig",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig",
+          "TwoPillar_Conditional"
+        ]
+      },
+      "TLT": {
+        "p_values": {
+          "LGBM_Pinball": 0.0,
+          "LGBM_MAE": 0.0,
+          "LGBM_CZAR": 0.0,
+          "Chronos2_Safe": 0.0,
+          "Chronos3_Small_Safe": 0.0,
+          "Chronos3_Small_CQR": 0.0,
+          "TimesFM25_Safe": 0.0,
+          "Chronos3_Base_Safe": 0.0,
+          "TimesFM25_CQR": 0.0,
+          "TwoPillar_Conditional": 0.014,
+          "CoinFlip_0.8sig": 0.014,
+          "sgn(Pinball)_0.8sig": 0.014,
+          "CoinFlip_1.0sig": 0.752,
+          "sgn(Pinball)_1.0sig": 1.0
+        },
+        "in_mcs": {
+          "Chronos2_Safe": false,
+          "Chronos3_Small_Safe": false,
+          "Chronos3_Small_CQR": false,
+          "Chronos3_Base_Safe": false,
+          "TimesFM25_Safe": false,
+          "TimesFM25_CQR": false,
+          "LGBM_MAE": false,
+          "LGBM_Pinball": false,
+          "LGBM_CZAR": false,
+          "TwoPillar_Conditional": false,
+          "CoinFlip_0.8sig": false,
+          "CoinFlip_1.0sig": true,
+          "sgn(Pinball)_0.8sig": false,
+          "sgn(Pinball)_1.0sig": true
+        },
+        "elimination_order": [
+          "LGBM_Pinball",
+          "LGBM_MAE",
+          "LGBM_CZAR",
+          "Chronos2_Safe",
+          "Chronos3_Small_Safe",
+          "Chronos3_Small_CQR",
+          "TimesFM25_Safe",
+          "Chronos3_Base_Safe",
+          "TimesFM25_CQR",
+          "TwoPillar_Conditional",
+          "CoinFlip_0.8sig",
+          "sgn(Pinball)_0.8sig",
+          "CoinFlip_1.0sig",
+          "sgn(Pinball)_1.0sig"
+        ]
+      }
+    }
+  }
+}

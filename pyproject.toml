@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anti-tiny-eval"
+version = "1.0.0"
+description = "Four-pillar financial forecast evaluation protocol featuring exact zero-parameter Blaskowitz-Herwartz DV decomposition, Layer-Cake capture curves, proper probabilistic scoring, dispersion-matched DM testing, and causal leakage auditing."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Gökhan Soytürk" }]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+]
+
+[project.urls]
+Homepage = "https://github.com/gokhansoyturk/anti-tiny-eval"
+Repository = "https://github.com/gokhansoyturk/anti-tiny-eval"
+Issues = "https://github.com/gokhansoyturk/anti-tiny-eval/issues"
+
+[project.optional-dependencies]
+experiments = [
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "lightgbm>=4.0",
+    "matplotlib>=3.7",
+    "seaborn>=0.12",
+    "yfinance>=0.2",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

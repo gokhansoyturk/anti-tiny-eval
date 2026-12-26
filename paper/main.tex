@@ -1,0 +1,485 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.90]{inconsolata}
+\usepackage[top=0.78in,bottom=0.84in,left=0.88in,right=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{hyperref}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.82}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{totalnumber}{4}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\brk}{\_\allowbreak}
+\newcommand{\sbrk}{/\allowbreak}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{principle}{Principle}
+
+\title{\textbf{Beyond Shrinkage Illusions: Zero-Parameter Directional Value Decomposition and a Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts}}
+
+\author{G\"okhan Soyt\"urk\thanks{Independent Researcher, T\"urkiye (B.Sc.\ in Computer Engineering, Sel\c{c}uk University). Reproducible code and evaluation artifact: \texttt{anti-tiny-eval}.}}
+
+\date{December 2026\vspace{-0.9em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Financial return forecasting operates in an ultra-low signal-to-noise regime ($R^2 \ll 0.25$) where single-axis evaluation pipelines exhibit reinforcing failure modes. Symmetric error losses (\texttt{MSE}, \texttt{MAE}) and naive Diebold--Mariano (\texttt{DM}) tests rank zero-skill forecasters by shrinkage, with expected $|t|$-statistics diverging as $O(\sqrt{T})$ \citep{khuntia2026separating}. Conversely, directional accuracy (\texttt{DA}) and Blaskowitz--Herwartz Directional Value (\texttt{DV}) \citep{blaskowitz2011economic} weight only realized magnitudes $|y_t|$ and remain identically invariant to positive rescaling $\epsilon \hat{y}_t$ ($\epsilon > 0$), letting near-zero ``tiny'' forecasts harvest full directional credit behind low error scores (\emph{TinyBenchmaxxing}).
+
+We deliver four contributions. First, we formalize the \textbf{Oracle Shrinkage Trap (Proposition~\ref{prop:oracle})} and \textbf{Noise-Inflation Exploit (Proposition~\ref{prop:noise})}: under bivariate Gaussianity and any strictly consistent scoring rule \emph{for the mean functional} \citep{gneiting2011making}, even the Bayes-optimal conditional mean achieves only $0.01\%$ \texttt{RealHit40} ($64.24\%$ \texttt{TinyFalseHit}) on $2\sigma$ shocks at $R^2=0.04$, whereas zero-skill inflated noise achieves $21.18\%$ \texttt{RealHit40}. Thus, unconditional means and conditional actionable scenarios require matched functionals (\textbf{Principle~\ref{princ:twopillar}}). Second, we prove a \textbf{zero-parameter, pointwise exact 3-way decomposition} of \texttt{DV} (\textbf{Proposition~\ref{prop:dv}}), $\mathrm{DV}_t = \mathrm{DV}_{\mathrm{cap},t} + \mathrm{DV}_{\mathrm{tiny},t} + \mathrm{DV}_{\mathrm{over},t}$, paired with the Layer-Cake identity $\mathrm{AUC}_{\mathrm{cap}}(\tau) = \mathbb{E}[X_t \mid |z_t| \ge \tau]$. Third, we separate this parameter-free decomposition from configurable decision gates inside a \textbf{Four-Pillar Admissibility Protocol} (\texttt{P1} non-monotonic future corruption and adjacent/distant cross-window perturbation auditing, \texttt{P2} full-sample strictly proper calibration, \texttt{P3} \texttt{DV} decomposition and shrinkage classification, and \texttt{P4} multi-offset post-cost utility with \texttt{DSR} and \texttt{CSCV~PBO}). Fourth, we validate across: (i) a 12-model GARCH(1,1)--Student-$t$ internal consistency unit test (\textbf{0/10 deceptive and 2/2 honest} admitted; \texttt{w/o~P3} admits 3/10 including both \texttt{actionable}-mode gamers; stable under $\pm 20\%$ threshold shifts); (ii) 168 real-market purged walk-forward runs (7 assets, $6.65\times$ volatility span), macro-covariate ablation ($N_{\mathrm{trials}}=8$), and a fair $N_{\mathrm{trials}}=13$ \texttt{CZAR} sweep ($0/7$ admitted); (iii) an independent cross-asset leakage quantification and perturbation audit of \texttt{Chronos-2}, \texttt{Chronos-3} (\texttt{3.0.0}), and \texttt{TimesFM-2.5-200m} across 1,500 OOS days per asset (including a 2026 sub-sample---post-release for 2025 \texttt{Chronos-2}/\texttt{TimesFM-2.5}---and native vs.\ common-tail \texttt{FZ0} comparison); and (iv) calendar-synchronized panel block-bootstrap 95\% CIs and 90\% \texttt{MCS} tests incorporating same-scale baselines (\texttt{CoinFlip}$\times\kappa\hat{\sigma}$ and \texttt{sgn(Pinball)}$\times\kappa\hat{\sigma}$), transparently attributing most capture-share gains on price-only data to target-functional scale.
+\end{abstract}
+
+\section{Introduction: The Low-SNR Evaluation Crisis}
+\label{sec:intro}
+
+In high signal-to-noise machine learning benchmarks ($R^2 > 0.80$), minimizing mean squared error (\texttt{MSE}) or mean absolute error (\texttt{MAE}) naturally yields predictions whose dispersion matches realized targets. Financial return forecasting violates this assumption: at daily to monthly horizons, true out-of-sample predictability rarely exceeds $R^2 \in [0.005, 0.06]$ \citep{welch2008comprehensive,campbell2008predicting,gu2020empirical}, and conventional error measures correlate poorly with realized trading profits \citep{leitch1991economic}. In this ultra-low-SNR regime, single-axis evaluation pipelines silently reward degenerate or leaky models.
+
+Consider \emph{TinyBenchmaxxing}: given a true conditional mean $\mu_t^*$ at $R^2 = 0.04$, a degenerate forecaster emitting $\hat{y}_t = 0.05\,\mu_t^*$ predicts moves twenty times smaller than the Bayes-optimal expectation and roughly one hundred times smaller than realized shocks. Under standard practice, this near-zero forecast simultaneously beats over-dispersed predictors on \texttt{MSE}, \texttt{MAE}, and naive Diebold--Mariano (\texttt{DM}) tests \citep{diebold1995comparing}; ties the oracle identically on directional accuracy (\texttt{DA}), Blaskowitz--Herwartz Directional Value (\texttt{DV}) \citep{blaskowitz2011economic}, and scale-invariant \texttt{Sharpe} ratio; and survives dispersion-matched \texttt{DM} testing \citep{khuntia2026separating}---while leaving $99.3\%$ of its directional value credit as shrinkage illusion ($\mathrm{DV}_{\mathrm{tiny}}/\mathrm{DV} = 0.993$ in Table~\ref{tab:red_team}).
+
+Conversely, naive attempts to ban tiny forecasts with ad-hoc magnitude bands (e.g., requiring $|\hat{y}_t| \in [0.40, 2.00]\,|y_t|$ on large moves, called \texttt{RealHit40}) create the mirror-image pathology. Because Bayes-optimal conditional means shrink linearly with $R^2$, standalone capture cutoffs penalize the true oracle while rewarding inflated pure noise.
+
+This paper resolves both sides of the paradox through four contributions:
+\begin{enumerate}
+  \item \textbf{Formal Diagnosis (Propositions~\ref{prop:oracle}--\ref{prop:noise}).} We derive the exact conditional capture-ratio law of the Bayes-optimal mean under bivariate Gaussianity and contrast it with zero-skill inflated noise, motivating matched target evaluation (\textbf{Principle~\ref{princ:twopillar}}).
+  \item \textbf{Zero-Parameter \texttt{DV} Decomposition (Proposition~\ref{prop:dv}).} Eliminating arbitrary percentage and band cutoffs, we decompose \texttt{DV} pointwise without remainder into real capture, shrinkage illusion, and overshoot excess, connected via Tonelli's theorem to $\mathrm{AUC}_{\mathrm{cap}}(\tau)$.
+  \item \textbf{Four-Pillar Admissibility Protocol (\texttt{anti-tiny-eval}).} We pair this parameter-free decomposition with configurable decision gates covering non-monotonic and cross-window leakage auditing (\texttt{P1}), unconditional full-sample proper scoring (\texttt{P2}), shrinkage/overshoot guards (\texttt{P3}), and multi-offset post-cost utility with \texttt{DSR} and \texttt{CSCV~PBO} (\texttt{P4}), backed by a $\pm 20\%$ threshold sensitivity audit (Appendix~\ref{app:specs}).
+  \item \textbf{Multi-Regime Empirical \& TSFM Audit.} We evaluate a 12-model adversarial internal unit test, 168 cross-asset purged walk-forward runs, a standardized $N_{\mathrm{trials}}=8$ macro ablation, a fair $N_{\mathrm{trials}}=13$ \texttt{CZAR} sweep, an independent leakage characterization of \texttt{Chronos-2}, \texttt{Chronos-3}, and \texttt{TimesFM-2.5} (with a 2026 sub-sample and dual native/common-tail \texttt{FZ0} scoring), and calendar-synchronized panel block-bootstrap 95\% CIs and 90\% \texttt{MCS} sets with same-scale baselines.
+\end{enumerate}
+
+\section{Related Work and Positioning}
+\label{sec:related}
+
+Table~\ref{tab:related_work} positions our protocol relative to six literatures. Our contribution is an \emph{applied evaluation protocol} rather than a replacement training loss: while decision-focused and asymmetric losses reshape optimization, they can distort proper calibration or miss leakage and selection bias. Importantly, \citet{lerch2017forecasters} highlight the \emph{Forecaster's Dilemma}: conditioning proper scores on extreme realized outcomes destroys propriety and favors hedging or inflation. To avoid this outcome-conditioning bias \citep{lerch2017forecasters}, \emph{every} proper score in Pillar~\texttt{P2} (\texttt{CRPS}, \texttt{FZ0}, \texttt{Brier}, \texttt{MAE}, \texttt{CW}) is computed unconditionally over the \emph{entire} sample (while threshold-weighted proper rules such as \texttt{twCRPS}, \citealt{gneiting2011comparing}, offer a proper tail-weighted alternative); the $|z_t| \ge \tau$ filter appears strictly inside diagnostic magnitude accounting (\texttt{P3}).
+
+\begin{table}[htbp]
+\centering
+\caption{Positioning relative to financial forecast evaluation and decision-focused learning literatures.}
+\label{tab:related_work}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.1cm}p{3.5cm}p{4.3cm}p{4.6cm}}
+\toprule
+Literature Stream & Representative Works & Core Insight & Blind Spot Addressed Here \\
+\midrule
+Low-SNR predictability \& profit disconnect & \citet{welch2008comprehensive}; \citet{campbell2008predicting}; \citet{gu2020empirical}; \citet{leitch1991economic} & Return $R^2$ sits near $0.005$--$0.06$; \texttt{RMSE}/\texttt{MAE} correlate weakly with profits; goodness spans consistency, quality, and value \citep{murphy1993good}. & Does not formalize how near-zero shrinkage games \texttt{MAE} and \texttt{DA}/\texttt{DV} simultaneously. \\
+\addlinespace
+Proper scoring \& Forecaster's Dilemma & \citet{gneiting2011making}; \citet{gneiting2011comparing}; \citet{lerch2017forecasters}; \citet{ehm2016quantiles}; \citet{patton2019dynamic} & Strictly consistent rules elicit exact functionals; \texttt{twCRPS} emphasizes tails without outcome-conditioning bias. & At low $R^2$, the optimal mean shrinks as $O(R^2 \sigma_y)$, obscuring rational Bayes vs.\ degenerate collapse. \\
+\addlinespace
+Economic evaluation of direction (\texttt{EEDF}) & \citet{pesaran1992simple}; \citet{anatolyev2005modeling}; \citet{blaskowitz2011economic,blaskowitz2014testing} & $\mathrm{DV}_t = |y_t|\,\mathbb{I}(\mathrm{sgn}(\hat{y}_t)=\mathrm{sgn}(y_t))$ weights correct direction by realized move size. & Completely blind to $|\hat{y}_t|$: $\mathrm{DV}(\epsilon \hat{y}_t, y_t) \equiv \mathrm{DV}(\hat{y}_t, y_t)$ for every $\epsilon > 0$. \\
+\addlinespace
+Shrinkage vs.\ skill testing & \citet{clark2007approximately}; \citet{khuntia2026separating} & Nested \texttt{MSPE} needs \texttt{CW} adjustment; naive \texttt{DM} diverges as $O(\sqrt{T})$ on zero-skill shrinkage. & Post-hoc dispersion matching erases issued forecast amplitude and loses power at ultra-low SNR. \\
+\addlinespace
+Decision-focused \& asymmetric losses & \citet{moody2001learning}; \citet{michankow2024madl}; \citet{mandi2024decision}; \citet{pfeffer2026czar} & Replace symmetric error with \texttt{MADL}, Sharpe utility, or asymmetric losses (\texttt{CZAR}). & Training objectives can distort proper calibration; they are not independent admissibility gates. \\
+\addlinespace
+Overfitting, conformal \& TSFM audits & \citet{bailey2014deflated,bailey2017probability}; \citet{romano2019conformalized}; \citet{ansari2024chronos,ansari2025chronos2}; \citet{das2024decoder} & \texttt{DSR}/\texttt{PBO} guard selection bias; Split-\texttt{CQR} calibrates intervals; TSFMs enable zero-shot inference. & Standard pipelines lack automated non-monotonic future and cross-window batch-coupling audits. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Formal Framework}
+\label{sec:theory}
+
+Full derivations appear in Appendix~\ref{app:proofs}. We deliberately label these elementary analytical results as \emph{Propositions} to reflect their role as clear decision-theoretic diagnostics rather than heavy new theorems.
+
+\subsection{The Oracle Shrinkage Trap and Noise-Inflation Exploit}
+
+\begin{proposition}[Oracle Shrinkage Trap]
+\label{prop:oracle}
+Let $y_t = \mu_t + \varepsilon_t$ where $\mu_t = \mathbb{E}[y_t \mid \mathcal{F}_{t-1}] \sim \mathcal{N}(0, R^2 \sigma_y^2)$ is $\mathcal{F}_{t-1}$-measurable and $\varepsilon_t \sim \mathcal{N}(0, (1-R^2)\sigma_y^2)$ is independent of $\mathcal{F}_{t-1}$, with $R^2 \in (0,1)$ and $\sigma_y > 0$. Under any strictly consistent scoring rule for the mean functional \citep{gneiting2011making}, the unique Bayes-optimal point forecast is $\hat{y}_t^* = \mu_t$. Conditional on a realized shock $y_t = z \sigma_y$ ($z \ne 0$), the capture ratio $c_t^* := \hat{y}_t^* / y_t$ obeys
+\begin{equation}
+  c_t^* \;\Big|\; (y_t = z\sigma_y) \;\sim\; \mathcal{N}\!\left(R^2,\; \frac{R^2(1-R^2)}{z^2}\right).
+\end{equation}
+Hence, for any band $[u_{\mathrm{lo}}, u_{\mathrm{hi}}]$ with $s_z := \sqrt{R^2(1-R^2)}/|z|$,
+\begin{equation}
+  \mathbb{P}\!\left(c_t^* \in [u_{\mathrm{lo}}, u_{\mathrm{hi}}] \,\middle|\, y_t = z\sigma_y\right)
+  = \Phi\!\left(\frac{u_{\mathrm{hi}} - R^2}{s_z}\right) - \Phi\!\left(\frac{u_{\mathrm{lo}} - R^2}{s_z}\right).
+\end{equation}
+\end{proposition}
+
+At $R^2 = 0.04$ and $|z| = 2.0$, $s_z = 0.0980$, forcing $\mathbb{P}(c_t^* \in [0.40, 2.00]) = 0.01\%$ (\texttt{RealHit40}) and $\mathbb{P}(0 < c_t^* < 0.25) = 64.24\%$ (\texttt{TinyFalseHit}). Penalizing an unconditional mean for low \texttt{RealHit40} therefore punishes statistical optimality.
+
+\paragraph{Heavy-Tailed and Heteroskedastic Departures.}
+Real financial returns exhibit volatility clustering and leptokurtic tails. Under GARCH(1,1) with Student-$t$ ($\nu=5$) innovations, large shocks $|z_t| \ge 2$ occur frequently while the conditional mean remains bounded in dispersion by $\sqrt{R^2}\,\sigma_t$. On the matched $|z_t| \in [1.8, 2.2]$ slice ($n=116$) of our GARCH red-team DGP ($R^2_{\mathrm{emp}} = 0.0442$, Section~\ref{sec:synthetic}), \texttt{9\_HonestOracleMean} still yields \texttt{RealHit40} $= 0.86\%$ and \texttt{TinyFalseHit} $= 51.72\%$ (event $|z_t| \ge 1.0\sigma$: $3.44\%$ / $52.10\%$), compared with $56.90\%$ / $0.00\%$ for \texttt{10\_HonestTwoPillarActionable}.
+
+\begin{proposition}[Noise-Inflation Exploit]
+\label{prop:noise}
+Let $\hat{y}_t^{\mathrm{noise}} \sim \mathcal{N}(0, r^2 \sigma_y^2)$ ($r > 0$) be independent of $y_t$ ($\rho = 0$). Then $c_t^{\mathrm{noise}} \mid (y_t = z\sigma_y) \sim \mathcal{N}(0, r^2/z^2)$. At $r = 1$ and $|z| = 2.0$, $\mathbb{P}(c_t^{\mathrm{noise}} \in [0.40, 2.00]) = 21.18\% \gg 0.01\%$ and $\mathbb{P}(0 < c_t^{\mathrm{noise}} < 0.25) = 19.15\% \ll 64.24\%$.
+\end{proposition}
+
+Proposition~\ref{prop:noise} shows that standalone magnitude-capture thresholds---and by extension unguarded $\mathrm{DV}_{\mathrm{cap}}/\mathrm{DV}$ shares---are readily achieved by uninformative inflated noise unless paired with full-sample proper scoring and post-cost utility tests.
+
+\subsection{Exact Zero-Parameter 3-Way \texttt{DV} Decomposition}
+
+For any realized return $y_t \ne 0$ and forecast $\hat{y}_t$, define strict non-zero directional agreement $s_t := \mathbb{I}(\hat{y}_t y_t > 0)$, ratio $c_t := \hat{y}_t / y_t$, and the \emph{zero-parameter symmetric capture index} (1D signed Intersection-over-Union):
+\begin{equation}
+  X_t := \mathbb{I}(c_t > 0) \cdot \min\!\left(c_t, \frac{1}{c_t}\right)
+  = \mathbb{I}(\hat{y}_t y_t > 0) \cdot \frac{\min(|\hat{y}_t|, |y_t|)}{\max(|\hat{y}_t|, |y_t|)} \in [0, 1].
+\end{equation}
+
+\begin{proposition}[Exact Pointwise Decomposition and Layer-Cake Identity]
+\label{prop:dv}
+For every observation with $|y_t| > 0$, the following identities hold pointwise with zero remainder:
+\begin{align}
+  \mathrm{DA}_t &= X_t
+    + {\underbrace{\mathbb{I}(0 < c_t < 1)(1 - c_t)\vphantom{\frac{1}{c_t}}}_{D_{\mathrm{tiny},t}}}
+    + {\underbrace{\mathbb{I}(c_t > 1)\!\left(1 - \frac{1}{c_t}\right)}_{D_{\mathrm{over},t}}}, \\
+  {\underbrace{|y_t|\,\mathbb{I}(c_t > 0)\vphantom{\frac{|y_t|}{|\hat{y}_t|}}}_{\mathrm{DV}_t}} &=
+    {\underbrace{|y_t|\,X_t\vphantom{\frac{|y_t|}{|\hat{y}_t|}}}_{\mathrm{DV}_{\mathrm{cap},t}}}
+    + {\underbrace{\mathbb{I}(0 < c_t < 1)(|y_t| - |\hat{y}_t|)\vphantom{\frac{|y_t|}{|\hat{y}_t|}}}_{\mathrm{DV}_{\mathrm{tiny},t}}}
+    + {\underbrace{\mathbb{I}(c_t > 1)|y_t|\!\left(1 - \frac{|y_t|}{|\hat{y}_t|}\right)}_{\mathrm{DV}_{\mathrm{over},t}}}.
+\end{align}
+The same exact identity holds after dividing by any strictly positive causal horizon volatility $\hat{\sigma}_{t,H}$ ($z_t = y_t / \hat{\sigma}_{t,H}$). Moreover, for the threshold-free capture curve $C(u \mid \tau) := \mathbb{P}(X_t \ge u \mid |z_t| \ge \tau)$ on $u \in (0, 1]$, Tonelli's theorem implies
+\begin{equation}
+  \mathrm{AUC}_{\mathrm{cap}}(\tau) := \int_0^1 C(u \mid \tau)\,du = \mathbb{E}\!\left[X_t \;\bigm|\; |z_t| \ge \tau\right].
+\end{equation}
+\end{proposition}
+
+\paragraph{Overshoot saturation and harmonic companion.}
+Because $1 - 1/c_t \to 1$ as $c_t \to \infty$, $\mathrm{DV}_{\mathrm{over},t}$ saturates at $|y_t|$: by itself it distinguishes $2\times$ from $20\times$ overshoot weakly, which is why Pillar~\texttt{P2} proper scoring and \texttt{P3}'s explicit overshoot share cap ($\mathrm{DV}_{\mathrm{over}}/\mathrm{DV} \le 0.30$) jointly bound extreme inflation. Note that we tightened this cap post-hoc from an initially inactive $0.45$ to $0.30$ after observing that even $12\times$ inflation in Table~\ref{tab:alpha_sweep} reached $0.307$: for a purely overshooting forecaster (zero undershoots), $\mathrm{DV}_{\mathrm{over}}/\mathrm{DV} > 0.30$ corresponds to exceeding realized moves by more than $1/(1-0.30) \approx 1.43\times$ in harmonic mean (and steeper overshoots whenever undershoots coexist). We also report a smooth harmonic companion analogous pointwise to Lin's concordance correlation coefficient \citep{lin1989concordance}: $\phi_{\mathrm{harm}}(c_t) = 2\hat{y}_t y_t / (\hat{y}_t^2 + y_t^2) \in [-1, 1]$ and $\mathrm{CMDV}_t = |y_t|\,\phi_{\mathrm{harm}}(c_t)$.
+
+\subsection{Two-Pillar Functional Alignment}
+
+By the Law of Total Expectation,
+\begin{equation}
+  \mathbb{E}[y_t \mid \mathcal{F}_{t-1}]
+  = p_t\,{\underbrace{\mathbb{E}[y_t \mid y_t > 0, \mathcal{F}_{t-1}]}_{\theta_t^+}}
+  + (1 - p_t)\,{\underbrace{\mathbb{E}[y_t \mid y_t \le 0, \mathcal{F}_{t-1}]}_{\theta_t^-}}.
+\end{equation}
+
+\begin{principle}[Two-Pillar Functional Alignment]
+\label{princ:twopillar}
+Evaluation functionals must match the forecasting target:
+\begin{itemize}
+  \item \textbf{Unconditional mean} (\textup{\texttt{target\_mode="unconditional"}}): Elicited by strictly proper rules (\textup{\texttt{MSE}}, \textup{\texttt{MAE}}, \textup{\texttt{CRPS}}, \textup{\texttt{FZ0}}); tested for Type~I (rational Bayes) vs.\ Type~II (pathological) shrinkage via $(\rho, \sigma_{\hat{y}}/\sigma_y, \beta_{\mathrm{MZ}})$ rather than hard \textup{\texttt{RealHit40}} floors.
+  \item \textbf{Actionable conditional scenario} (\textup{\texttt{target\_mode="actionable"}}): Directional probability $p_t$ is scored strictly properly by Brier score and Log-Loss; conditional excursions $\theta_t^\pm$ (non-vanishing at $\approx 0.80\,\sigma_y$ even as $R^2 \to 0$) are audited by the zero-parameter \textup{\texttt{DV}} decomposition once \textup{\texttt{P2}} and \textup{\texttt{P4}} confirm genuine edge.
+\end{itemize}
+\end{principle}
+
+\section{The Four-Pillar Admissibility Protocol}
+\label{sec:protocol}
+
+We clearly distinguish the \textbf{parameter-free \texttt{DV} decomposition} (Proposition~\ref{prop:dv}) from the \textbf{configurable admissibility gates} in \texttt{anti-tiny-eval} (\texttt{numpy} + \texttt{scipy}). Algorithm~\ref{alg:protocol} summarizes all four pillars; Appendix~\ref{app:specs} audits robustness to uniform $\pm 20\%$ perturbations of all 20 continuous \texttt{P2}--\texttt{P4} margin thresholds (holding structural monotonicity, significance, sign-collapse, and zero-skill boundaries fixed).
+
+\begin{algorithm}[htbp]
+\caption{Four-Pillar Admissibility Protocol (\texttt{anti-tiny-eval})}
+\label{alg:protocol}
+\begin{algorithmic}[1]
+\Require Forecast bundle $(y_t, \hat{y}_t, \hat{\sigma}_{t,H}, Q_t, Q_t^{\mathrm{ref}}, p_t, H, \mathrm{mode}, N_{\mathrm{trials}})$, return matrix $R_{\mathrm{trials}}$ (optional). Reference $Q_t^{\mathrm{ref}}$ is a causal rolling 250-bar empirical vol-scaled quantile benchmark.
+\State \textbf{P1 --- Causal Leakage Invariance:} Run \emph{non-monotonic future-corruption mutant} (inverting and shuffling log-returns strictly at $> t$, keeping $\le t$ bit-for-bit exact) and \emph{cross-window perturbation mutant} (perturbing both adjacent $W_1$ and distant $W_{B-1}$ by $10\times$, measuring $\max|\Delta f(W_0)|$). Reject if $\Delta_{\mathrm{fut}} > 10^{-6}$ or $\Delta_{\mathrm{batch}} > 10^{-5}$.
+\State \textbf{P2 --- Full-Sample Proper Probabilistic \& Timing Calibration:} Computed unconditionally over \emph{all} observations (no $|z_t| \ge \tau$ conditioning, honoring \citealt{lerch2017forecasters}). Enforce quantile crossing $\le 0.001$, \texttt{PI80} $\in [0.65, 0.93]$, \texttt{CRPS Skill} $\ge -0.02$, phase-shifted Christoffersen $p_{\mathrm{CC}} \ge 0.001$ \citep{christoffersen1998evaluating}, balanced \texttt{DA} $\ge 0.48$, and sign-collapse guard ($p_{\mathrm{pos}} \in [0.08, 0.92]$ when actual $\in [0.25, 0.75]$). Require \texttt{MAE/Zero} $\le 1.05$ and $(\text{CW } p < 0.15 \lor \text{CRPS Skill} > 0.005)$ in \texttt{unconditional} mode; require \texttt{Brier Skill} $> 0$ in \texttt{actionable} mode.
+\State \textbf{P3 --- Zero-Parameter \texttt{DV} Decomposition \& Scale Guards:} On $|z_t| \ge \tau = 1.0$, compute $\mathrm{DV}_{\mathrm{cap}}/\mathrm{DV}$, $\mathrm{DV}_{\mathrm{tiny}}/\mathrm{DV}$, $\mathrm{DV}_{\mathrm{over}}/\mathrm{DV}$, and $\mathrm{AUC}_{\mathrm{cap}}$. Always reject excessive overshoot $\mathrm{DV}_{\mathrm{over}}/\mathrm{DV} > 0.30$. In \texttt{actionable} mode, require $\mathrm{DV}_{\mathrm{cap}}/\mathrm{DV} \ge 0.25$, $\mathrm{DV}_{\mathrm{tiny}}/\mathrm{DV} \le 0.65$, $\mathrm{AUC}_{\mathrm{cap}} \ge 0.15$. In \texttt{unconditional} mode, require Mincer--Zarnowitz \citep{mincer1969evaluation} $\beta_{\mathrm{MZ}} \in [0.35, 2.20]$ and $r_{\mathrm{disp}} \ge 0.45\max(\rho, 0.04)$ (45\% of the Gaussian Bayes dispersion identity $\sigma_{\hat{y}}/\sigma_y = \rho$).
+\State \textbf{P4 --- Multi-Offset Post-Cost Utility \& Overfitting Defense:} Compute all $H$ non-overlapping weekday schedules ($o \in \{0,\dots,H-1\}$) net of 4\,bp \emph{one-way} turnover cost ($c|\Delta w_t|$). Require mean net Sharpe $\ge 0.15$, worst offset $> -0.25$, positive two-half chronological Spearman IC, \texttt{DSR} $\ge 0.50$ \citep{bailey2014deflated} for $N_{\mathrm{trials}} > 1$, and \texttt{CSCV~PBO} $\le 0.50$ \citep{bailey2017probability}.
+\State \Return $\mathrm{PASS}$ iff all four pillars pass; otherwise return exact pillar failure reasons.
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Why Non-Monotonic and Local/Global Perturbation Mutants Matter.}
+Strictly monotonic positive affine edits ($1.65x_{>t}+0.10$) can preserve pairwise ordering among future bars and miss rank-only or sign-only lookahead channels; inverting and shuffling future log-returns destroys both. Similarly, on CUDA \texttt{fp32} kernels (cuDNN), comparing \texttt{batch\_size=1} vs.\ \texttt{64} yields $10^{-5}$--$2\times 10^{-4}$ reduction rounding on extreme tails ($q=0.001$) even for causal models. Perturbing both adjacent ($W_1$) and distant ($W_{B-1}$) windows in a fixed-shape batch isolates local and global cross-window coupling ($0.00$ when causal) from benign GPU rounding. Both functions ship directly inside \texttt{anti\_tiny\_eval.leakage\_audit}.
+
+\section{Synthetic Verification and 12-Model Internal Consistency Unit Test}
+\label{sec:synthetic}
+
+We verify Propositions~\ref{prop:oracle}--\ref{prop:dv} via Monte Carlo simulation ($n = 1{,}000{,}000$ per $R^2$ level) and a GARCH(1,1)--Student-$t$ ($\nu=5$, $H=5$) synthetic suite ($R^2_{\mathrm{emp}} = 0.0442$) containing \textbf{10 deceptive models and 2 honest references}. Rather than claiming circular external proof, we frame this adversarial matrix explicitly as an \emph{internal consistency and non-redundancy unit test} verifying that every pillar catches its targeted pathology---including two \texttt{actionable}-mode gamers (\texttt{11\_TinyActionable} at $0.05\,y_{\mathrm{act}}$ and \texttt{12\_OvershootActionable} at $6.0\,y_{\mathrm{act}}$) specifically testing Proposition~\ref{prop:dv}'s \texttt{DV} decomposition inside \texttt{P3}. Crucially, \texttt{6\_SubtleLookaheadLeaker} is audited live on raw price paths \texttt{close\_path} via \texttt{non\_monotonic\_future\_corruption\_test} (triggering on \emph{both} the pure target-peeking leak $\mu + 0.12\,y_H$ across the $(t-H, t]$ horizon boundary \emph{and} the full-sample OLS pipeline generating its predictions) and \texttt{cross\_window\_perturbation\_test}, rather than injected constants.
+
+\input{tables/table_theorem1_and_alpha}
+
+Table~\ref{tab:theorem1} confirms Propositions~\ref{prop:oracle} and~\ref{prop:noise} to sampling precision (at $R^2=0.04$: Oracle \texttt{RH40} $0.00\%$/$0.01\%$, \texttt{TinyFH} $64.79\%$/$64.24\%$; Noise \texttt{RH40} $21.43\%$/$21.18\%$; Two-Pillar \texttt{RH40} $56.61\%$, \texttt{TinyFH} $0.00\%$). Table~\ref{tab:dm_divergence} reproduces \citet{khuntia2026separating}'s $O(\sqrt{T})$ false-positive divergence for raw \texttt{DM} ($96.0\%$ at $T=100$, $100.0\%$ for $T \ge 250$), whereas dispersion-matched \texttt{DM} ($0.7\%$--$2.3\%$) and Clark--West \citep{clark2007approximately} ($3.0\%$--$5.0\%$) remain controlled. Table~\ref{tab:alpha_sweep} exposes the scale-invariance trap across $\alpha \in [0.05, 12.00]$: $\mathrm{DV}_{\mathrm{tot}}$ stays frozen at $2.696\%$ (event \texttt{DA} $= 0.656$, and net Sharpe stays locked at $1.461$ for $\alpha \le 1$ because proportional 4\,bp turnover costs also cancel below the clipping cap; Lemma~\ref{lem:invariance}), while our 3-way shares separate tiny-illusion ($\alpha=0.05$: Tiny Sh.\ $= 0.993$), Bayes optimality ($\alpha=1.00$: minimum \texttt{MAE/0} $= 0.977$), and extreme overshoot ($\alpha=12.00$: Over Sh.\ $= 0.307 > 0.30$, triggering \texttt{P3}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig1_shrinkage_paradox.png}
+  \caption{\textbf{Panel A:} Empirical vs.\ analytical Oracle Shrinkage Trap and Noise-Inflation Exploit across predictability levels $R^2$ (Propositions~\ref{prop:oracle}--\ref{prop:noise}). \textbf{Panel B:} Exact 3-way \texttt{DV} decomposition vs.\ scale-invariant \texttt{DA} across scaling multipliers $\alpha \in [0.05, 12]$.}
+  \label{fig:fig1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig2_capture_profiles_and_dv_decomp.png}
+  \caption{Layer-Cake capture profile curves $C(u \mid \tau=1.0\sigma)$ (with right-limit $C(0^+ \mid \tau) = \mathrm{DA}_{\mathrm{evt}}$) and exact zero-parameter 3-way \texttt{DV} decomposition across adversarial and reference forecasters.}
+  \label{fig:fig2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig3_dm_divergence_vs_T.png}
+  \caption{$O(\sqrt{T})$ zero-skill raw \texttt{DM} false-positive divergence vs.\ dispersion-matched \texttt{DM} and Clark--West tests ($r_A = 0.05$ vs.\ $r_B = 0.80$).}
+  \label{fig:fig3}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig4_red_team_ablation_heatmap.png}
+  \caption{12-model internal consistency red-team matrix (10 deceptive, 2 honest) and leave-one-pillar-out ablation heatmap. Both \texttt{actionable}-mode gamers (\texttt{11\_TinyActionable} and \texttt{12\_OvershootActionable}) slip past \texttt{w/o P3} exclusively, illustrating the operational role of Proposition~\ref{prop:dv} inside \texttt{P3}.}
+  \label{fig:fig4}
+\end{figure}
+
+\input{tables/table1_red_team_matrix}
+\input{tables/table2_pillar_ablation}
+
+Tables~\ref{tab:red_team} and~\ref{tab:pillar_ablation} (and Figure~\ref{fig:fig4}) confirm clean separation: legacy protocols admit between $3/10$ (\texttt{NaiveCapture\_Only}) and $8/10$ deceptive models (\texttt{EEDF~DV} and \texttt{SingleOffset\_Sharpe}), whereas the Full Four-Pillar Protocol admits \textbf{0/10 deceptive and 2/2 honest}. Crucially, removing \texttt{P3} now admits \textbf{3/10} deceptive models: \texttt{2\_TinyShrunkEpsilon} (unconditional mode, caught by Mincer--Zarnowitz $\beta_{\mathrm{MZ}} = 19.49$) \emph{plus} \texttt{11\_TinyActionable} ($\mathrm{DV}_{\mathrm{tiny}}/\mathrm{DV} = 0.973$) and \texttt{12\_OvershootActionable} ($\mathrm{DV}_{\mathrm{over}}/\mathrm{DV} = 0.650 > 0.30$), illustrating that Proposition~\ref{prop:dv} is strictly active and non-redundant. Note that \texttt{P3}'s role is \emph{diagnostic accounting and scale-collapse/overshoot defense among models passing \textup{\texttt{P2}} and \textup{\texttt{P4}}}---it is not intended to reject zero-skill directional noise on its own (Proposition~\ref{prop:noise}).
+
+\section{Real-Market Cross-Asset, Macro, and \texttt{CZAR} Benchmarks}
+\label{sec:realmarket}
+
+\subsection{168-Evaluation Cross-Asset Purged Walk-Forward Benchmark}
+
+We evaluate 7 liquid assets spanning a $6.65\times$ weekly volatility range: \texttt{EURUSD=X} (2010-01--2026-11, 4,401 bars), \texttt{SPY}, \texttt{TLT}, \texttt{GC=F}, \texttt{HG=F} (2010-01--2026-11, 4,252 bars each), \texttt{CL=F} (4,251 bars, dropping the single negative settlement bar on 2020-04-20), and \texttt{BTC-USD} (2014-09--2026-11, 4,457 bars, 365-day calendar), across $H \in \{1, 5, 20\}$\,D and 8 model/objective families (168 evaluations, $N_{\mathrm{trials}}=8$ per asset--horizon). All models share 16 strictly causal OHLCV features (Appendix~\ref{app:specs}), double-$H$ purged expanding-origin walk-forward splits (\texttt{min\_train=750}, \texttt{step=125}, \texttt{cal\_frac=0.20}), and causal Split-\texttt{CQR} calibration \citep{romano2019conformalized}. Causal mutant auditing (both affine and non-monotonic log-return inversion) confirms exact zero leakage ($\max|\Delta| = 0.00$) across all 21 (asset, horizon) feature matrices (7 assets $\times$ 3 horizons, 357 column checks) and across all 9 admitted walk-forward pipelines (\texttt{SPY} and \texttt{BTC-USD}, $H \in \{1, 5\}$\,D, $\hat{y}_t$ and $Q_t$ over 991 OOS dates each) as well as \texttt{HG=F} ($H=5$D) (\texttt{outputs\sbrk full\brk p1\brk cross\brk asset\brk audit.json}).
+
+\input{tables/table5_sigma_vs_fixed_pct}
+\input{tables/table3_cross_asset_objectives}
+\input{tables/table4_cross_asset_per_market}
+
+Table~\ref{tab:sigma_universality} validates dimensionless causal $1.0\sigma$ normalization: fixed $1.5\%$ coverage varies $6.0\times$ ($12.9\%$--$76.6\%$) and fixed $3.5\%$ varies $67.5\times$ ($0.8\%$--$54.0\%$), whereas causal $1.0\sigma$ stays anchored inside $28.3\%$--$30.6\%$ ($1.08\times$ spread). Table~\ref{tab:cross_asset_objectives} summarizes the 21-pair objective averages (and Table~\ref{tab:cross_asset_markets} reports per-market $H=5$D results including \texttt{LGBM\_Pinball}; Figures~\ref{fig:fig5}--\ref{fig:fig7}):
+\begin{itemize}
+  \item \textbf{Protocol selectivity on weak price-only data:} Of 168 runs, \texttt{MSE+DM} admits $71/168$ ($21/21$ \texttt{Zero\brk Baseline} + $50/147$ non-zero), \texttt{SingleOffset\brk Sharpe} admits $45/168$, \texttt{EEDF\brk DV} admits $43/168$, \texttt{MAE+DA} admits $25/168$, \texttt{NaiveCapture\brk Only} admits $22/168$, \texttt{DispersionMatched\brk DM} admits $0/168$, and \textbf{Full 4P admits only 9/168 (5.4\%)}---all 9 in \texttt{SPY} (5) and \texttt{BTC-USD} (4) at $H \in \{1, 5\}$\,D, refusing to admit any $H=20$D run ($0/56$).
+  \item \textbf{Objective-level capture vs.\ properness tradeoff:} Paired Newey--West HAC tests \citep{newey1987simple} vs.\ \texttt{LGBM\brk MAE} show \texttt{LGBM\brk CZAR} produces no significant capture lift ($\mathrm{DV}_{\mathrm{cap}}\ t = +0.40$) while slightly worsening \texttt{MAE/0} ($1.012 \to 1.019$) and \texttt{Sh4} ($+0.09 \to +0.07$). \texttt{Neural\brk Pinball\brk CCC\brk MADL} raises capture ($t = +7.38$) but harms calibration (\texttt{CRPS Sk} $= -0.064$, $0/21$ admitted). Linear \texttt{Ridge\brk MSE} leads overall mean utility (\texttt{Sh4} $= +0.13$, \texttt{Sh8} $= +0.03$), while \texttt{TwoPillar\brk Conditional} achieves $51.9\%$ $\mathrm{DV}_{\mathrm{cap}}$ share ($t = +16.89$, bounded inside $[0.483, 0.563]$ at $H=5$D) and \texttt{Sh4} $= +0.09$ / \texttt{Sh8} $= -0.02$ (tied for best \texttt{Sh4} and best \texttt{Sh8} among non-linear models, yet high \texttt{MAE/0} $= 1.315$ due to targeting $\theta_t^\pm$ rather than $\mu_t^*$).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig5_cross_asset_dv_objectives.png}
+  \caption{Cross-asset 3-way \texttt{DV} decomposition by training objective averaged across 21 purged walk-forward asset--horizon pairs.}
+  \label{fig:fig5}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig6_sigma_vs_fixed_universality.png}
+  \caption{Fixed-percentage vs.\ causal $1.0\sigma$ event coverage universality across a $6.65\times$ volatility span ($H=5$D).}
+  \label{fig:fig6}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig7_real_market_protocol_disagreement.png}
+  \caption{Disagreement among legacy evaluation protocols and the Full Four-Pillar Protocol across 168 real-market evaluations ($N_{\mathrm{trials}}=8$).}
+  \label{fig:fig7}
+\end{figure}
+
+\FloatBarrier
+\subsection{Cross-Asset Macro-Covariate Ablation \texorpdfstring{($N_{\mathrm{trials}}=8$)}{(N=8)}}
+
+To test whether simple cross-market conditioning resolves price-only \texttt{TwoPillar\brk Conditional}'s weak Brier skill, we augment \texttt{HG=F}, \texttt{CL=F}, and \texttt{SPY} ($H=5$D) with 18 strictly causal exogenous price/ratio features (aligned $\le t$; Appendix~\ref{app:specs}) under \emph{standardized} $N_{\mathrm{trials}}=8$ per asset (4 models $\times$ 2 feature sets, matching Section~6.1). Corrupting all 7 asset series after \texttt{2013-10-11} under \emph{both} affine and non-monotonic log-return inversion mutants yields exact zero discrepancy ($\text{max\_feature\_diff} = 0.00$, $\text{wf\_diffs} = \{0.0, 0.0\}$).
+
+\input{tables/table9_macro_covariate_ablation}
+
+Table~\ref{tab:macro_covariate_ablation} confirms two clean findings: first, with standardized $N_{\mathrm{trials}}=8$, \texttt{HG=F} \texttt{LGBM\_Pinball} (\texttt{OHLCV}) now consistently \texttt{FAIL}s just as in Section~6.1; second, indiscriminately stacking 18 unselected cross-asset price features \emph{degrades} out-of-sample generalization across all three assets (\texttt{HG=F} \texttt{LGBM\_Pinball} \texttt{Sh4}: $+0.36 \to -0.08$; \texttt{HG=F} \texttt{TwoPillar} \texttt{Brier Sk}: $+0.0027 \to -0.0251$; \texttt{CL=F} \texttt{TwoPillar} \texttt{CRPS Sk}: $-0.0317 \to -0.1025$; \texttt{SPY} \texttt{LGBM\_Pinball} stays \texttt{PASS}, \texttt{Sh4} $+0.66 \to +0.65$).
+
+\FloatBarrier
+\subsection{Non-Strawman \texttt{CZAR} Hyperparameter Sensitivity Sweep \texorpdfstring{($N_{\mathrm{trials}}=13$)}{(N=13)}}
+
+We evaluate a closed-form piecewise smooth convex (Pseudo-Huber / quadratic) \texttt{CZAR}-style objective implementing the five structural axioms of \citet{pfeffer2026czar}'s \texttt{CZAR} loss (Eq.~\ref{eq:czar}, Appendix~\ref{app:specs}) across $\beta \in \{0, 1, 3, 10, 30\} \times \lambda_{\mathrm{reg}} \in \{0.1, 5.0\}$ ($\delta = 1.5, \varepsilon_{\mathrm{div}} = 0.05$) on all 7 assets at $H=5$D. Crucially, \emph{all 13 rows} (including the 3 reference baselines) are evaluated under an identical multiple-testing budget of $N_{\mathrm{trials}}=13$ (Table~\ref{tab:czar_sensitivity}, Figure~\ref{fig:fig8}).
+
+\input{tables/table6_czar_sensitivity}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig8_czar_sensitivity_pareto.png}
+  \caption{Non-strawman \texttt{CZAR} sensitivity sweep ($\beta \in \{0,1,3,10,30\}$, $\lambda \in \{0.1,5.0\}$, 7 assets, $H=5$D, uniform $N_{\mathrm{trials}}=13$). Panel~A shows capture and overshoot shares; Panel~B maps the Pareto frontier against \texttt{LGBM\_MAE}, \texttt{LGBM\_Pinball}, and \texttt{TwoPillar\_Conditional}.}
+  \label{fig:fig8}
+\end{figure}
+
+Across a $30\times$ asymmetry increase and $50\times$ L2 relaxation, the \texttt{CZAR}-style objective yields no statistically significant capture lift ($t(\mathrm{DV}_{\mathrm{cap}}) \in [-0.22, +1.41]$, all n.s.) while degrading \texttt{MAE/0} ($t(\mathrm{MAE}) \in [+1.25, +2.10]$), \texttt{CRPS Sk} ($-0.0284 \to -0.0331$), and \texttt{Sh4} ($+0.16 \to +0.10$--$+0.14$), earning \textbf{0/7 Four-Pillar admissions across all 10 configurations} vs.\ \texttt{LGBM\_MAE} $= 1/7$ and \texttt{LGBM\_Pinball} $= 1/7$ (at uniform $N_{\mathrm{trials}}=13$). We note that this does not refute \citet{pfeffer2026czar} on intraday crypto or higher-SNR regimes; it shows that under low-SNR regularized tabular GBDTs, this five-axiom \texttt{CZAR}-style convex objective is Pareto-dominated by proper quantile regression for unconditional means.\looseness=-1
+
+\section{Multi-Family Foundation Model Audit, Panel Inference, and Production Note}
+\label{sec:tsfm}
+
+\subsection{Independent Quantification of Batch Leakage Across \texttt{Chronos-3} and \texttt{TimesFM-2.5}}
+
+We audit two open-weight TSFM families in \texttt{fp32} on Colab \texttt{Tesla~T4} GPUs (\texttt{context\_len=252}, $H=5$D, 1,500 aligned OOS days per asset: 2020-12--2026-11 for equities/commodities/rates, 2021-02--2026-11 for \texttt{EURUSD=X}, and 2022-10--2026-11 for \texttt{BTC-USD}; $B=64$ vs.\ $1$): Amazon \texttt{Chronos-2} and \texttt{Chronos-3} (\texttt{chronos-forecasting==3.0.0}; \citealt{ansari2024chronos,ansari2025chronos2,chronos3_2026}), and Google \texttt{TimesFM-2.5-200m} (\texttt{transformers==5.24.1}; \citealt{das2024decoder,timesfm25_2025}). While community benchmark discussions (e.g., \texttt{fev-bench} / wrapper integrations) have independently noted that enabling \texttt{cross\_learning} couples series inside a batch, we provide an independent, cross-asset financial quantification and automated perturbation-audit characterization:
+
+\input{tables/table7_tsfm_leakage_audit}
+
+\begin{enumerate}
+  \item \textbf{\texttt{Chronos-3} \texttt{**predict\brk kwargs} configuration pitfall (Table~\ref{tab:tsfm_leakage}, Figure~\ref{fig:fig9}).} \texttt{Chronos3Pipeline.\allowbreak predict\brk quantiles} accepts \texttt{cross\brk learning} via \texttt{**predict\brk kwargs} rather than as an explicit named parameter. Omitting \texttt{cross\brk learning=False} leaks across batched chronological windows: \texttt{batch=1} vs.\ \texttt{64} differs by $0.0251$--$0.2449$ in log-return space ($0.1952$--$46{,}756.92$ in price units), and the cross-window mutant ($W_{63}\times 10 \to W_0$; distant window tested in the Colab TSFM workers, while \texttt{anti-tiny-eval} defaults and Section~\ref{sec:synthetic} perturb both adjacent $W_1$ and distant $W_{B-1}$) shifts $W_0$ by $0.0012$ (\texttt{EURUSD=X}) to $300.8984$ (\texttt{BTC-USD}), fabricating \texttt{IC} $= +0.835$--$+0.929$, \texttt{DA} $= 80.1\%$--$88.0\%$, and \textbf{net Sharpe $\boldsymbol{+5.00}$ to $\boldsymbol{+5.74}$}---fooling \textbf{7/7 \texttt{EEDF~DV} gates} while \texttt{P1} rejects \textbf{7/7}. Explicitly passing \texttt{cross\brk learning=False} drives the cross-window mutant to exactly \textbf{0.00 on all 7/7 assets}.
+  \item \textbf{\texttt{TimesFM-2.5} raw quantile crossings.} With \texttt{truncate\brk negative=False} and \texttt{forecast\brk context\brk len=256} (\texttt{patch\brk length=32}), \texttt{TimesFM-2.5-200m} passes all 7/7 cross-window mutants ($0.00$), \texttt{HG=F} future mutant ($0.00$), and batch diffs ($1.10\times 10^{-7}$--$4.74\times 10^{-7}$). However, its raw unordered quantile head exhibits a \textbf{1.07\% quantile-crossing rate on \texttt{SPY}} ($0.00\%$ on the other 6 assets; mean $0.15\%$), requiring monotonic post-sorting.
+  \item \textbf{\texttt{TimesFM-2.5} \texttt{truncate\brk negative=True} batch coupling.} \texttt{TimesFm2\brk 5Model\allowbreak For\allowbreak Prediction.\allowbreak forward} performs a batch-wide \texttt{input\brk min} reduction controlling non-negativity clamping. Mixing a negative series into a batch alongside a strictly positive series under \texttt{truncate\brk negative=True} alters the positive series' forecast by \textbf{5.1909} (max abs diff).
+\end{enumerate}
+
+\input{tables/table10_multi_tsfm_family}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig9_chronos3_cross_learning_leakage.png}
+  \caption{\texttt{Chronos-3} default \texttt{cross\_learning=True} batch-leakage magnitude and apparent Sharpe distortion ($+5.00$ to $+5.74$) across 7 assets.}
+  \label{fig:fig9}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig10_tsfm_vs_ml_cross_asset.png}
+  \caption{Unified zero-leakage TSFM (\texttt{Chronos-2}, \texttt{Chronos-3}, \texttt{TimesFM-2.5-200m}, raw and Split-\texttt{CQR}) vs.\ ML benchmarks: 3-way \texttt{DV} decomposition (Panel~A) and native/CQR vs.\ common $(q_{10}, q_{50})$ left-tail \texttt{FZ0} loss (Panel~B).}
+  \label{fig:fig10}
+\end{figure}
+
+Table~\ref{tab:multi_tsfm_family} (unified across all 10 clean models plus \texttt{Chronos3\_Small\_DefaultLeak}, $N_{\mathrm{trials}}=10$) and Figure~\ref{fig:fig10} reveal four key empirical findings:
+\begin{enumerate}
+  \item \textbf{Zero-shot univariate TSFMs trail purged GBDTs on raw returns:} Clean \texttt{Chronos-2}, \texttt{Chronos-3}, and \texttt{TimesFM-2.5} all produce negative \texttt{CRPS Sk} ($-0.016$ to $-0.009$) and negative \texttt{Sh4} ($-0.34$ to $-0.16$) vs.\ \texttt{LGBM\_Pinball} ($+0.010$, $+0.20$), remaining shrunk (\texttt{Cap Sh} $0.094$--$0.105$).
+  \item \textbf{Tail-construction method drives raw \texttt{FZ0} rankings:} To ensure apples-to-apples comparison, Table~\ref{tab:multi_tsfm_family} reports \emph{both} native/CQR \texttt{FZ0 (nat)} (training native $q\in\{0.01,0.025,0.05\}$ for \texttt{LGBM\_Pinball}) and common $(q_{10},q_{50})$-derived \texttt{FZ0 (com)} across every model. Under \texttt{FZ0 (nat)}, \texttt{LGBM\_Pinball} ($-2.773$) and \texttt{Chronos-2} ($-2.760$) lead while over-covering \texttt{Chronos-3-small/base} lag ($-2.527$/$-2.553$, \texttt{VaR5} $3.4\%$--$3.5\%$). Under common $(q_{10},q_{50})$ tails, \texttt{Chronos-3-small/base} rebound sharply ($-2.757$/$-2.750$) near \texttt{LGBM\_Pinball} ($-2.762$), demonstrating how silent tail-extraction heterogeneity can distort cross-family \texttt{FZ0} leaderboards.
+  \item \textbf{Why \texttt{LGBM\_CZAR} passes 1/7 while \texttt{LGBM\_Pinball} passes 0/7:} In this 1,500-day sub-window, \texttt{LGBM\_CZAR} passes \texttt{SPY} only (\texttt{DSR} $= 0.887$, $p_{\mathrm{pos}} = 0.861 \le 0.92$). On that same strong \texttt{SPY} bull drift (actual positive rate $58.6\%$), \texttt{LGBM\_Pinball} clears \texttt{P1}, \texttt{P3}, and \texttt{P4} (\texttt{DSR} $= 0.801$, \texttt{Sh4} $= +0.993$) but trips \texttt{P2: SignCollapse} ($p_{\mathrm{pos}} = 0.964 > 0.92$); on \texttt{BTC-USD}, \texttt{LGBM\_Pinball} narrowly misses \texttt{P4: DSR} ($0.476 < 0.50$ at $N_{\mathrm{trials}}=10$).
+  \item \textbf{2026 sub-sample check (2026-01-01+, 1,674 pooled rows):} Because \texttt{Chronos-3} was released in December~2026 while our market series end in November~2026, this 2026 slice is \emph{strictly post-release only for the 2025 models} (\texttt{Chronos-2} and \texttt{TimesFM-2.5}) and serves as a recent sub-window for \texttt{Chronos-3}. On this 2026 sub-sample, all clean TSFMs remain negative in utility (\texttt{Sh4} $-0.84$ to $-0.35$) and \texttt{CRPS Sk} ($-0.021$ to $-0.004$), whereas \texttt{LGBM\_Pinball} retains positive \texttt{CRPS Sk} ($+0.014$) and best native \texttt{FZ0} ($-2.760$). \texttt{Chronos-3-small/base} retain common-tail \texttt{FZ0} ($-2.659$/$-2.657$ vs.\ \texttt{LGBM\_Pinball} $-2.652$), while \texttt{DefaultLeak} still fabricates \texttt{Sh4} $= +5.64$.
+\end{enumerate}
+
+\subsection{Calendar-Synchronized Panel Bootstrap, Same-Scale Baselines, and 4-Lens 90\% MCS}
+
+To account for \emph{both} $H=5$D serial correlation and contemporaneous cross-asset shock correlation, Table~\ref{tab:bootstrap_ci_mcs} and Figure~\ref{fig:fig11} replace independent asset resampling with a \textbf{calendar-date-synchronized panel circular block bootstrap} ($B=1{,}000$, primary block length $L=10$ over the 1,986-date union from 2020-12-01 to 2026-11-24; verified stable at $L \in \{5, 20\}$) paired with \citet{hansen2011model}'s 90\% Model Confidence Set (\texttt{MCS}, $T_{\max}$ statistic). Crucially, we also clarify \texttt{TwoPillar\_Conditional}'s \emph{decoupled two-head architecture}: point forecasts $\hat{y}_t$ emit conditional excursions $\theta_t^\pm$ (\texttt{MAE/0} $= 1.321$), whereas predictive cones $Q_t$ center on the unconditional expectation $\mu_t = p_t\theta_t^+ + (1-p_t)\theta_t^-$ (\textbf{$\mu_t$-head \texttt{MAE/0} $= 1.020$}), explaining why its density scores compete with unconditional baselines.
+
+\input{tables/table11_bootstrap_ci_and_mcs}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig11_macro_mcs_and_tsfm2.png}
+  \caption{\textbf{Panel A:} Calendar-synchronized panel block-bootstrap 95\% CIs ($B=1{,}000, L=10$) on pooled $\mathrm{DV}_{\mathrm{cap}}/\mathrm{DV}$ including same-scale baselines (\texttt{CoinFlip}$\times\kappa\hat{\sigma}$ and \texttt{sgn(Pinball)}$\times\kappa\hat{\sigma}$). \textbf{Panel B:} Panel-synchronized 90\% \texttt{MCS} across \texttt{CRPS}, common-tail \texttt{FZ0 (com)}, native-tail \texttt{FZ0 (nat)} (subset), and $-\mathrm{DV}_{\mathrm{cap},z}$.}
+  \label{fig:fig11}
+\end{figure}
+
+Table~\ref{tab:bootstrap_ci_mcs} yields an essential, candid clarification that directly prevents overclaiming magnitude-capture metrics:
+\begin{itemize}
+  \item \textbf{Most capture-share lift over unconditional means comes from target-functional scale, not directional skill.} Adding fixed-scale baselines exposes this transparently across both event-conditioned (\texttt{evt}, $n=3{,}118$) and full-sample (\texttt{all}, $n=10{,}500$) $\mathrm{DV}_{\mathrm{cap},z}$: over 200 random seeds, \texttt{CoinFlip\_0.8sig} averages \texttt{Cap Sh} $= 0.490$ (seed 95\% $[0.481, 0.499]$; $\mathrm{DV}_{\mathrm{cap},z} = 0.401 / 0.229$) and \texttt{CoinFlip\_1.0sig} averages \texttt{Cap Sh} $= 0.612$ ($[0.602, 0.623]$; $\mathrm{DV}_{\mathrm{cap},z} = 0.501 / 0.245$), surviving the $-\mathrm{DV}_{\mathrm{cap},z}$ 90\% \texttt{MCS} alongside \texttt{sgn(Pinball)\_1.0sig} ($0.612$; $0.521 / 0.256$) under \emph{both} scopes without reversing the ranking. Across $\kappa \in \{0.5, 0.8, 1.0, 1.2\}$, \texttt{CoinFlip} sweeps \texttt{Cap Sh} $= \{0.308, 0.492, 0.615, 0.704\}$ ($\mathrm{DV}_{\mathrm{cap},z}^{\mathrm{evt}} = \{0.251, 0.401, 0.501, 0.574\}$) and \texttt{sgn(Pinball)} sweeps $\{0.306, 0.490, 0.612, 0.700\}$ ($\{0.261, 0.417, 0.521, 0.597\}$). Note that \texttt{TwoPillar\_Conditional} and \texttt{LGBM\_Pinball} agree on $76.2\%$ of event signs (their identical $0.5212$ pooled event \texttt{DA} is a coincidence across different signed calls).
+  \item \textbf{Incremental dynamic contribution at matched scale ($\bar{\kappa} = 0.81\sigma$):} Paired panel-bootstrap 95\% CIs show \texttt{TwoPillar\_Conditional} modestly exceeds \texttt{CoinFlip\_0.8sig} on $\mathrm{DV}_{\mathrm{cap},z}^{\mathrm{evt}}$ ($+0.037$ $[+0.007, +0.067]$, beating $100\%$ of 200 seeds) and \texttt{Cap Sh} ($+0.020$ $[+0.001, +0.040]$), while full-sample differences are near zero (\texttt{vs.\ CoinFlip\_0.8sig}: $+0.009$ $[-0.001, +0.020]$, $100\%$ of 200 seeds; \texttt{vs.\ sgn(Pinball)\_0.8sig}: $0.000$ $[-0.009, +0.009]$; \texttt{vs.\ CoinFlip\_1.0sig}: $-0.007$ $[-0.018, +0.006]$, beating $4\%$ of seeds), and event-conditioned margins reverse at $\kappa = 1.0\sigma$ ($-0.063$ $[-0.096, -0.032]$, $0\%$ of 200 seeds; \texttt{vs.\ sgn(Pinball)\_0.8sig}: $+0.021$ $[-0.001, +0.043]$; \texttt{Cap Sh} $+0.023$ $[+0.007, +0.040]$). On price-only OHLCV data, \texttt{TwoPillar\_Conditional}'s incremental capture over same-scale baselines is small and sensitive to $\kappa$; we find no evidence of a practically meaningful non-mechanical advantage on price-only features.
+  \item \textbf{Block-length invariance and tail-construction sensitivity:} Across $L \in \{5, 10, 20\}$, \texttt{FZ0\_native} selects solely \texttt{LGBM\_Pinball} and \texttt{Chronos-2} (2/6 models), \texttt{neg\_DV\_cap\_z} retains solely the two $1.0\sigma$ baselines (2/14 models) under \emph{both} full-sample ($p = 0.11$--$0.17 / 1.00$) and event-conditioned ($p = 0.21$--$0.26 / 1.00$) scoring, and \texttt{FZ0\_common} fails to eliminate \emph{any} model (14/14 IN) because applying an identical $(q_{10}, q_{50})$ Gaussian multiplier flattens left-tail kurtosis differences. Under \texttt{CRPS}, \texttt{LGBM\_Pinball} and its hybrids lead ($p=1.00$, $7/7$ assets) at $L \in \{5, 10\}$; at $L=20$, both \texttt{CoinFlip} empirical-\texttt{q\_ref} cones also enter at $p \ge 0.10$, indicating that price-only models do not decisively beat empirical climatology density at longer block lengths.
+\end{itemize}
+
+\subsection{Production Application Note: 17.5-Year COMEX Copper (\texttt{HG=F})}
+\label{sec:copper_case}
+
+As an illustrative \emph{non-redistributed production application note} (proprietary fundamental feeds; 98 evaluated strategy/blend trials, so selection-bias caveats apply), we summarize how this protocol governs a deployed copper forecasting stack (\emph{CopperMind}, 18-symbol panel, 4,402 trading days, 2009--2026, $2{,}000$ purged walk-forward OOS days). Here \texttt{TFT-ASRO} denotes a Temporal Fusion Transformer trained with asymmetric return-oriented quantile loss; \texttt{ESRp} denotes the bootstrap expected-shortfall exceedance ratio $p$-value (higher better, target $\ge 0.05$); \texttt{W80} denotes mean 80\% interval width; and \texttt{PF} denotes post-cost profit factor.
+\begin{itemize}
+  \item \textbf{\texttt{P1} catch:} \texttt{Chronos-3} default \texttt{cross\_learning=True} produced \texttt{batch=1} vs.\ $N$ $\max|\Delta| = 1.3754$ (fixed to $1.43\times 10^{-6}$ with \texttt{cross\_learning=False}, mutant $= 0.00$).
+  \item \textbf{\texttt{P2}--\texttt{P4} catch:} Post-fix \texttt{Chronos-3-base} showed positive IC (\texttt{H1} $+0.0887$, \texttt{H2} $+0.0585$) yet classic Proposition~\ref{prop:oracle} shrinkage (\texttt{RealHit40} $\approx 1.7\%$--$2.5\%$, \texttt{TinyFalseHit} $> 52\%$), tail failure (\texttt{ESRp} $= 0.0000$), and overfitting (\texttt{CSCV~PBO} $= 0.7448$, max \texttt{DSR} $= 0.1835$).
+  \item \textbf{Validated production architecture:} Unconditional \texttt{TFT-ASRO} + Asymmetric Split-\texttt{CQR} passed \texttt{P1}+\texttt{P2}+\texttt{P4} (\texttt{ESRp} $= 0.5046$, 5-offset \texttt{Sh4} $= +0.3371$, \texttt{W80} $= 0.12507$). Paired with a macro-fundamental Two-Pillar Conditional tactical layer (\texttt{Tactical 5D v7}), it beat climatology on strictly proper binary/3-class scores (\texttt{LogLoss} $= 1.07772 < 1.09025$, \texttt{Brier} $= 0.65297 < 0.66143$) with \texttt{RealHit40} $= 58.31\%$, \texttt{TinyFalseHit} $= 1.32\%$, and active 5-offset \texttt{Sh4} $= +0.6291$ (\texttt{PF} $= 1.5446$). These empirical ratios qualitatively mirror the synthetic GARCH simulation in Section~\ref{sec:synthetic} (matched $|z_t| \in [1.8, 2.2]$: \texttt{9\_HonestOracleMean} $0.86\% / 51.72\%$ vs.\ \texttt{10\_HonestTwoPillarActionable} $56.90\% / 0.00\%$). Because raw proprietary series are withheld, headline claims rest solely on the open 7-asset benchmark above.
+\end{itemize}
+
+\section{Scope, Honest Negative Findings, and Limitations}
+\label{sec:limitations}
+
+\paragraph{In-scope regimes and time-varying predictability.}
+Our protocol targets low-to-moderate SNR ($R^2 \ll 0.25$) continuous return forecasting driving magnitude-sensitive decisions (sizing, barriers, risk cones, hedging) with multi-step overlapping horizons ($H \ge 5$). It is \emph{not} designed for high-SNR load forecasting ($R^2 > 0.80$), pure cross-sectional rank-IC equity portfolios, or fixed-payoff binary markets. Furthermore, real predictability $R_t^2$ is time-varying and regime-dependent (spiking briefly during liquidity shocks), which shifts the Bayes-optimal shrinkage slope dynamically beyond Proposition~\ref{prop:oracle}'s stationary $R^2$ abstraction.
+
+\paragraph{Properness boundary.}
+Neither $X_t$ nor the 3-way \texttt{DV} components (nor the $-\mathrm{DV}_{\mathrm{cap},z}$ diagnostic, whether evaluated full-sample or event-conditioned) are strictly proper scoring rules; they must always remain subordinate to full-sample strictly proper scores inside \texttt{P2} to block Proposition~\ref{prop:noise} and \citet{lerch2017forecasters} gaming.
+
+\paragraph{Four honest negative findings.}
+\begin{enumerate}
+  \item \textbf{\texttt{TwoPillar\_Conditional} fails \texttt{P2:BrierSkill} on price-only OHLCV:} It fails on $20/21$ runs in Section~6.1 and $6/7$ aligned runs in Section~7.1 ($0/21$ and $0/7$ admitted), confirming the protocol rejects its own architecture when directional signal is absent.
+  \item \textbf{\texttt{Neural\_Pinball\_CCC\_MADL} fails across all 21 pairs (0/21):} Joint concordance training raises capture ($t = +7.38$) while damaging probabilistic calibration (\texttt{CRPS Sk} $= -0.064$).
+  \item \textbf{\texttt{DispersionMatched\_DM} suffers low-SNR finite-sample power loss (0/168):} At $\rho \approx 0.03$, variance inflation prevents rejecting zero skill for \emph{any} real-market model; it works best as a conservative false-positive guard rather than a standalone selector.
+  \item \textbf{Naive unselected cross-asset price stacking hurts OOS:} Table~\ref{tab:macro_covariate_ablation} shows 18 unselected cross-asset features degrade \texttt{HG=F} and \texttt{CL=F}; testing curated domain-specific exogenous covariates with covariate-conditioned TSFMs remains valuable future work.
+\end{enumerate}
+
+\section{Conclusion and Open-Source Artifact}
+\label{sec:conclusion}
+
+Evaluating low-SNR financial forecasts through a single metric lens---whether \texttt{MSE}, \texttt{DM}, \texttt{DA}, \texttt{DV}, raw \texttt{Sharpe}, unguarded capture bands, or naive raw-tail \texttt{FZ0}---creates exploitable blind spots that reward shrinkage illusions, scale-matched noise, snooped weekday schedules, tail-extraction inconsistencies, or silent batch coupling. Separating a zero-parameter 3-way \texttt{DV} decomposition from configurable, sensitivity-tested admissibility gates inside \texttt{anti-tiny-eval} mitigates these blind spots transparently while remaining honest about target-functional scale.
+
+The standalone \texttt{anti-tiny-eval} library (23/23 passing unit, algebraic, non-monotonic price-level leakage, cross-window, derivative, and 12-model red-team tests) and full reproduction scripts for Tables~\ref{tab:theorem1}--\ref{tab:threshold_sensitivity} and Figures~\ref{fig:fig1}--\ref{fig:fig11} are self-contained inside the research archive. Core evaluation primitives (3-way \texttt{DV} decomposition, shrinkage classification, domain-guarded \texttt{FZ0}, and cross-window perturbation regression tests) have also been integrated into the CopperMind production backend test suite (1,091/1,091 offline tests passing).
+
+\appendix
+
+\section{Complete Mathematical Proofs}
+\label{app:proofs}
+
+\begin{lemma}[Positive-Scale Invariance of \texttt{DA}, \texttt{DV}, and Proportional-Cost \texttt{Sharpe}]
+\label{lem:invariance}
+For any sequence $\{(y_t, \hat{y}_t)\}_{t=1}^T$ and any scalar $\epsilon > 0$, define $\tilde{y}_t := \epsilon \hat{y}_t$. Then: (i) $\mathrm{sgn}(\tilde{y}_t) = \mathrm{sgn}(\hat{y}_t)$ for all $t$; (ii) $\mathrm{DA}(\tilde{y}, y) \equiv \mathrm{DA}(\hat{y}, y)$ and $\mathrm{DV}(\tilde{y}, y) \equiv \mathrm{DV}(\hat{y}, y)$; and (iii) for sign-based returns $r_t(\hat{y}) = \mathrm{sgn}(\hat{y}_t) y_t$---or linear weights $w_t = \hat{y}_t / \sigma_t$ strictly below any clipping cap with proportional turnover cost $c|\Delta w_t|$---$\mathrm{Sharpe}(r(\tilde{y})) \equiv \mathrm{Sharpe}(r(\hat{y}))$.
+\end{lemma}
+\begin{proof}
+Because $\epsilon > 0$, $\mathbb{I}(\tilde{y}_t y_t > 0) = \mathbb{I}(\hat{y}_t y_t > 0)$ identically for every $t$, preserving \texttt{DA}, \texttt{DV}, and sign-based returns. For linear weights below any clipping cap, both gross return $w_t y_t$ and proportional turnover cost $c|w_t - w_{t-1}|$ multiply by $\epsilon$, so net return $r_t^{\mathrm{net}} = w_t y_t - c|\Delta w_t|$ scales by $\epsilon$ in numerator and denominator of the Sharpe ratio, canceling identically (explaining the flat $1.461$ net Sharpe for $\alpha \in [0.05, 1.00]$ in Table~\ref{tab:alpha_sweep}).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:oracle}]
+Because $\mu_t \sim \mathcal{N}(0, R^2 \sigma_y^2)$ and $\varepsilon_t \sim \mathcal{N}(0, (1-R^2)\sigma_y^2)$ are independent, $(\mu_t, y_t)$ is jointly zero-mean bivariate Gaussian with $\mathrm{Var}(y_t) = \sigma_y^2$ and $\mathrm{Cov}(\mu_t, y_t) = \mathrm{Var}(\mu_t) = R^2\sigma_y^2$. Gaussian conditioning gives $\mathbb{E}[\mu_t \mid y_t] = R^2 y_t$ and $\mathrm{Var}(\mu_t \mid y_t) = R^2(1 - R^2)\sigma_y^2$. Under \citet{gneiting2011making}, every strictly consistent scoring rule for the mean functional attains its unique Bayes minimum at $\hat{y}_t^* = \mathbb{E}[y_t \mid \mathcal{F}_{t-1}] = \mu_t$. Dividing $\mu_t \mid (y_t = z\sigma_y)$ by the non-zero constant $z\sigma_y$ yields $c_t^* \mid (y_t = z\sigma_y) \sim \mathcal{N}(R^2, R^2(1-R^2)/z^2)$, and standardizing $[u_{\mathrm{lo}}, u_{\mathrm{hi}}]$ by $s_z = \sqrt{R^2(1-R^2)}/|z|$ yields the stated cumulative-normal probability.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:noise}]
+Because $\hat{y}_t^{\mathrm{noise}} \sim \mathcal{N}(0, r^2\sigma_y^2)$ is independent of $y_t$, dividing by $z\sigma_y$ ($z \ne 0$) gives $c_t^{\mathrm{noise}} \mid (y_t = z\sigma_y) \sim \mathcal{N}(0, r^2/z^2)$. At $r=1, |z|=2$, $s = 0.5$, yielding $\Phi(4.0) - \Phi(0.8) = 0.21183$ ($21.18\%$) and $\Phi(0.5) - \Phi(0) = 0.19146$ ($19.15\%$).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:dv}]
+Fix any observation with $|y_t| > 0$, so $c_t = \hat{y}_t / y_t$ is finite. Partition $\mathbb{R}$ into four exhaustive cases:
+\begin{enumerate}
+  \item \emph{$c_t \le 0$:} $s_t = X_t = D_{\mathrm{tiny},t} = D_{\mathrm{over},t} = 0$, so $0 = 0 + 0 + 0$.
+  \item \emph{$0 < c_t < 1$:} $s_t = 1$, $X_t = c_t$, $D_{\mathrm{tiny},t} = 1 - c_t$, $D_{\mathrm{over},t} = 0$; sum is $1 = \mathrm{DA}_t$.
+  \item \emph{$c_t = 1$:} $s_t = 1$, $X_t = 1$, $D_{\mathrm{tiny},t} = D_{\mathrm{over},t} = 0$; sum is $1 = \mathrm{DA}_t$.
+  \item \emph{$c_t > 1$:} $s_t = 1$, $X_t = 1/c_t$, $D_{\mathrm{tiny},t} = 0$, $D_{\mathrm{over},t} = 1 - 1/c_t$; sum is $1 = \mathrm{DA}_t$.
+\end{enumerate}
+Multiplying by $|y_t| > 0$ (or $|z_t| = |y_t|/\hat{\sigma}_{t,H} > 0$) establishes the \texttt{DV} identity identically. For the Layer-Cake identity, since $X_t \in [0, 1]$ is non-negative, Tonelli's theorem gives
+\[
+  \int_0^1 C(u \mid \tau)\,du
+  = \int_0^1 \mathbb{E}\!\left[\mathbb{I}(X_t \ge u) \;\bigm|\; |z_t| \ge \tau\right] du
+  = \mathbb{E}\!\left[\int_0^1 \mathbb{I}(X_t \ge u)\,du \,\middle|\, |z_t| \ge \tau\right]
+  = \mathbb{E}\!\left[X_t \;\bigm|\; |z_t| \ge \tau\right]. \qedhere
+\]
+\end{proof}
+
+\section{Experimental Specification, Threshold Sensitivity, and Artifact Inventory}
+\label{app:specs}
+
+\paragraph{16 Causal OHLCV Features.} Computed strictly from bars $\le t$: log returns (\texttt{ret\_1d}, \texttt{ret\_5d}, \texttt{ret\_10d}, \texttt{ret\_20d}, \texttt{ret\_60d}); causal EWMA volatilities (\texttt{vol\_ewma\_5d} $\lambda=0.70$, \texttt{vol\_ewma\_20d} $\lambda=0.94$, \texttt{vol\_ratio\_5\_20}); 20d relative range (\texttt{hl\_range\_20d}); volatility-standardized returns (\texttt{z\_ret\_5d}, \texttt{z\_ret\_20d}, \texttt{z\_ret\_60d}); SMA ratios (\texttt{close\_sma20\_ratio}, \texttt{close\_sma60\_ratio}); centered Wilder RSI(14) (\texttt{rsi\_14\_centered}); and 60d drawdown (\texttt{drawdown\_60d}). Horizon volatility $\hat{\sigma}_{t,H}$ uses causal EWMA($\lambda=0.94$) scaled by $\sqrt{H}$.
+
+\paragraph{18 Cross-Asset Macro Features (Table~\ref{tab:macro_covariate_ablation}).} For each of the 5 exogenous tickers $m \ne \text{target}$ in $\{\texttt{EURUSD=X}, \texttt{TLT}, \texttt{GC=F}, \texttt{SPY}, \texttt{CL=F}, \texttt{HG=F}\}$ aligned via causal union--forward-fill strictly at $\le t$: \texttt{exo\_$m$\_ret5}, \texttt{exo\_$m$\_ret20}, and \texttt{exo\_$m$\_z20} (15 features), plus 3 cross-market 20d log-ratio changes: $\Delta_{20}\log(\mathrm{HG}/\mathrm{GC})$, $\Delta_{20}\log(\mathrm{CL}/\mathrm{TLT})$, and $\Delta_{20}\log(\mathrm{SPY}/\mathrm{TLT})$.
+
+\paragraph{Closed-Form Five-Axiom \texttt{CZAR}-Style Objective.} On volatility-standardized target $z$ and prediction $\hat{z}$ with $\beta \ge 0$, $\delta > 0$, and quadratic floor $\varepsilon_{\mathrm{div}} > 0$, let $s = \mathrm{sgn}(z)$ (symmetric Pseudo-Huber at $z=0$), $e = s(\hat{z} - z)$, and $\beta_{\mathrm{eff}}(z) = 1 / (1 + \beta |z|)$:
+\begin{equation}
+\label{eq:czar}
+  \ell_{\mathrm{CZAR}}(z, \hat{z}) =
+  \begin{cases}
+    \delta^2\!\left(\sqrt{1 + (e/\delta)^2} - 1\right) + \frac{1}{2}\varepsilon_{\mathrm{div}} e^2, & e \le 0 \;\text{(undershoot / wrong sign)}, \\
+    \frac{1}{2}\beta_{\mathrm{eff}}(z)(1 + \varepsilon_{\mathrm{div}}) e^2, & e > 0 \;\text{(correct-sign overshoot)}.
+  \end{cases}
+\end{equation}
+This objective implements the five structural axioms of \citet{pfeffer2026czar} (strict convexity $h \ge \min(\varepsilon_{\mathrm{div}}, \beta_{\mathrm{eff}}(1+\varepsilon_{\mathrm{div}})) > 0$, vanishing asymmetry at $z=0$, near-linear penalty in Region~A, quadratic divergence floor, and closed-form LightGBM gradient/Hessian) rather than claiming exact formula identity with the authors' reference parameterization.
+
+\paragraph{Threshold Sensitivity Audit ($\pm 10\%, \pm 20\%$).} Table~\ref{tab:threshold_sensitivity} perturbs all 20 continuous \texttt{P2}--\texttt{P4} margin thresholds uniformly in $\{-20\%, -10\%, 0\%, +10\%, +20\%\}$ (holding structural monotonicity, significance, sign-collapse, and zero-skill boundaries fixed). Across the full range, red-team separation remains invariant (\textbf{0/10 deceptive, 2/2 honest, \texttt{w/o P3} $= 3/10$}) and $H=20$D stays \textbf{0/56}, while total real-market admissions are sensitive to threshold stringency ($14 \to 13 \to 9 \to 7 \to 4$, declining monotonically as margins tighten and remaining concentrated in \texttt{SPY}/\texttt{BTC-USD}).
+
+\input{tables/table12_threshold_sensitivity}
+
+\paragraph{Artifact Inventory and Reproduction.} Scripts reside in \texttt{research\sbrk anti\brk tiny\brk protocol/}:
+{\raggedright
+\begin{itemize}
+  \item Tests: \texttt{py -3 -m pytest -v} ($23/23$ passing, including price-level target-peeking/rank-only leak mutants and 12-model red-team isolation).
+  \item Section~5 (synthetic \& red-team): \texttt{run\brk theorem1\brk monte\brk carlo.py}, \texttt{run\brk red\brk team\brk ablation.py}, \texttt{generate\brk paper\brk figures.py} (Tables~\ref{tab:theorem1}--\ref{tab:pillar_ablation}, Figures~\ref{fig:fig1}--\ref{fig:fig4}).
+  \item Section~6.1 (cross-asset 168-run panel): \texttt{run\brk cross\brk asset\brk benchmark.py}, \texttt{run\brk full\brk p1\brk cross\brk asset\brk audit.py}, \texttt{generate\brk phase2\brk figures.py} (Tables~\ref{tab:sigma_universality}--\ref{tab:cross_asset_markets}, Figures~\ref{fig:fig5}--\ref{fig:fig7}).
+  \item Sections~6.2--6.3 (macro \& \texttt{CZAR}): \texttt{run\brk macro\brk covariate\brk benchmark.py}, \texttt{run\brk czar\brk sensitivity.py} (Tables~\ref{tab:macro_covariate_ablation}--\ref{tab:czar_sensitivity}, Figure~\ref{fig:fig8}).
+  \item Sections~7.1--7.2 (TSFMs \& panel \texttt{MCS}): \texttt{colab\brk tsfm\brk worker.py}, \texttt{colab\brk tsfm2\brk worker.py}, \texttt{evaluate\brk tsfm2\brk cross\brk asset.py}, \texttt{run\brk bootstrap\brk ci\brk and\brk mcs.py}, \texttt{generate\brk phase3\brk figures.py}, \texttt{generate\brk phaseC\brk figures.py} (Tables~\ref{tab:tsfm_leakage}--\ref{tab:bootstrap_ci_mcs}, Figures~\ref{fig:fig9}--\ref{fig:fig11}).
+  \item Appendix~B (threshold audit): \texttt{run\brk threshold\brk sensitivity.py} (Table~\ref{tab:threshold_sensitivity}).
+\end{itemize}
+}
+
+\section*{Data and Code Availability}
+All synthetic generators, cached 7-asset OHLCV market series, zero-shot \texttt{Chronos-2}\sbrk\texttt{Chronos-3}\sbrk\texttt{TimesFM-2.5} raw prediction archives, scripts, LaTeX tables, figures, and tests supporting Tables~\ref{tab:theorem1}--\ref{tab:threshold_sensitivity} and Figures~\ref{fig:fig1}--\ref{fig:fig11} are packaged inside \texttt{anti-tiny-eval} (\texttt{research\sbrk anti\brk tiny\brk protocol/}). The \emph{CopperMind} production application note in Section~\ref{sec:copper_case} summarizes an internal 17.5-year audit whose proprietary live fundamental feeds are not redistributed here; all headline claims rest solely on the open reproducible artifact.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Research and Writing Process}
+The author originated the research problem, directed all experimental decisions and revisions, audited all derivations, scripts, statistical outputs, and references against primary sources, and bears full scholarly responsibility for this publication. During preparation, the author used Google Antigravity (powered by \textbf{Gemini 4 Neon} for structured planning, proof checking, and critical review, and \textbf{Gemini 4 Helium} for experimental code refactoring, software testing, figure/table generation, and LaTeX typesetting). No generative AI system is listed as an author or co-author.
+
+\begingroup
+\small
+\setlength{\bibsep}{2.2pt plus 0.5pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\end{document}

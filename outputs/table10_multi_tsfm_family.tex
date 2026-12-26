@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Unified Multi-Family Zero-Leakage TSFM Benchmark (\texttt{Chronos-2}, \texttt{Chronos-3}, \texttt{TimesFM-2.5-200m}) vs.\ Aligned ML Baselines across 7 Assets (1,500 OOS Days each, $H=5$D, $N_{\text{trials}}=10$, 7-asset macro means). \texttt{FZ0 (nat)} uses native/CQR left tails (\texttt{LGBM\_Pinball}: native $q\in\{0.01,0.025,0.05\}$); \texttt{FZ0 (com)} applies the identical $(q_{10}, q_{50})$ tail multiplier to all models ($\text{ES}_{0.05} < -10^{-3}$).}
+\label{tab:multi_tsfm_family}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrrcc}
+\toprule
+Model & MAE/0 & CRPS Sk & FZ0 (nat) & FZ0 (com) & PI80 & VaR5 & Cap Sh & Tiny Sh & AUC$_{\text{cap}}$ & Sh4 & Sh8 & P1 & 4P \\
+\midrule
+\texttt{Chronos2\_Safe} & 1.026 & -0.011 & -2.760 & -2.703 & 77.2\% & 5.7\% & 0.094 & 0.905 & 0.051 & -0.25 & -0.35 & 7/7 & \textbf{0/7} \\
+\texttt{Chronos3\_Small\_Safe} & 1.026 & -0.013 & -2.527 & -2.757 & 83.2\% & 3.4\% & 0.102 & 0.898 & 0.056 & -0.17 & -0.25 & 7/7 & \textbf{0/7} \\
+\texttt{Chronos3\_Small\_CQR} & 1.026 & -0.014 & -2.619 & -2.699 & 79.9\% & 6.2\% & 0.102 & 0.898 & 0.056 & -0.17 & -0.25 & 7/7 & \textbf{0/7} \\
+\texttt{Chronos3\_Base\_Safe} & 1.018 & -0.009 & -2.553 & -2.750 & 84.0\% & 3.5\% & 0.101 & 0.898 & 0.056 & -0.16 & -0.24 & 7/7 & \textbf{0/7} \\
+\texttt{TimesFM25\_Safe} & 1.031 & -0.016 & -2.757 & -2.757 & 81.1\% & 4.8\% & 0.105 & 0.895 & 0.055 & -0.34 & -0.43 & 7/7 & \textbf{0/7} \\
+\texttt{TimesFM25\_CQR} & 1.031 & -0.019 & -2.647 & -2.721 & 80.0\% & 6.3\% & 0.105 & 0.895 & 0.055 & -0.34 & -0.43 & 7/7 & \textbf{0/7} \\
+\texttt{LGBM\_MAE} & 1.005 & -0.002 & -2.717 & -2.717 & 79.0\% & 6.2\% & 0.095 & 0.905 & 0.054 & +0.14 & +0.06 & 7/7 & \textbf{0/7} \\
+\texttt{LGBM\_Pinball} & 1.003 & +0.010 & -2.773 & -2.762 & 79.4\% & 6.1\% & 0.090 & 0.910 & 0.051 & +0.20 & +0.12 & 7/7 & \textbf{0/7} \\
+\texttt{LGBM\_CZAR} & 1.012 & -0.007 & -2.704 & -2.704 & 78.7\% & 6.3\% & 0.087 & 0.913 & 0.049 & +0.05 & -0.04 & 7/7 & \textbf{1/7} \\
+\texttt{TwoPillar\_Conditional} & 1.321 & -0.007 & -2.739 & -2.739 & 78.8\% & 6.0\% & 0.516 & 0.481 & 0.296 & +0.19 & +0.13 & 7/7 & \textbf{0/7} \\
+\midrule
+\texttt{Chronos3\_Small\_DefaultLeak} & 0.435 & +0.574 & -3.928 & -3.808 & 86.3\% & 2.5\% & 0.713 & 0.268 & 0.696 & +5.33 & +5.21 & 0/7 & \textbf{0/7} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

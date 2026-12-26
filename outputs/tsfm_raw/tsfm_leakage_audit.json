@@ -1,0 +1,135 @@
+{
+  "gpu_name": "Tesla T4",
+  "torch_version": "2.14.1+cu130",
+  "chronos_version": "3.0.0",
+  "context_len": 252,
+  "horizon": 5,
+  "n_eval": 1500,
+  "batch_size": 64,
+  "c3_predict_quantiles_signature": "(self, inputs: Union[torch.Tensor, numpy.ndarray, Sequence[torch.Tensor | numpy.ndarray], Sequence[Mapping[str, Union[torch.Tensor, numpy.ndarray, Mapping[str, torch.Tensor | numpy.ndarray]]]], Sequence[chronos.chronos2.preprocess.PreparedInput]], prediction_length: int | None = None, quantile_levels: list[float] = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], *, aggregation: Optional[Literal['sum', 'max', 'min']] = None, aggregation_indices: Optional[Sequence[int]] = None, **predict_kwargs) -> tuple[list[torch.Tensor], list[torch.Tensor]]",
+  "c2_predict_quantiles_signature": "(self, inputs: Union[torch.Tensor, numpy.ndarray, Sequence[torch.Tensor | numpy.ndarray], Sequence[Mapping[str, Union[torch.Tensor, numpy.ndarray, Mapping[str, torch.Tensor | numpy.ndarray]]]], Sequence[chronos.chronos2.preprocess.PreparedInput]], prediction_length: int | None = None, quantile_levels: list[float] = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], **predict_kwargs) -> tuple[list[torch.Tensor], list[torch.Tensor]]",
+  "per_asset_batch_leakage": {
+    "HG=F": {
+      "c2_safe_log_max_diff": 8.371921269428872e-08,
+      "c3s_default_log_max_diff": 0.11692572993841463,
+      "c3s_default_log_mean_diff": 0.027963030794348764,
+      "c3s_default_price_max_diff": 2.917556047439575,
+      "c3s_safe_log_max_diff": 5.86230961805434e-05,
+      "c3s_safe_xbatch_mutant_diff": 0.0,
+      "c3s_default_xbatch_mutant_diff": 0.01877450942993164
+    },
+    "CL=F": {
+      "c2_safe_log_max_diff": 1.577089309284796e-07,
+      "c3s_default_log_max_diff": 0.24486563373903708,
+      "c3s_default_log_mean_diff": 0.07026740946960075,
+      "c3s_default_price_max_diff": 55.2009391784668,
+      "c3s_safe_log_max_diff": 0.0002042919031404744,
+      "c3s_safe_xbatch_mutant_diff": 0.0,
+      "c3s_default_xbatch_mutant_diff": 0.23455047607421875
+    },
+    "GC=F": {
+      "c2_safe_log_max_diff": 1.1909811525184777e-07,
+      "c3s_default_log_max_diff": 0.08038764505959536,
+      "c3s_default_log_mean_diff": 0.02384305929164906,
+      "c3s_default_price_max_diff": 1619.205078125,
+      "c3s_safe_log_max_diff": 6.192071482556682e-05,
+      "c3s_safe_xbatch_mutant_diff": 0.0,
+      "c3s_default_xbatch_mutant_diff": 5.083984375
+    },
+    "SPY": {
+      "c2_safe_log_max_diff": 8.939657802214951e-08,
+      "c3s_default_log_max_diff": 0.06003052886384139,
+      "c3s_default_log_mean_diff": 0.014062014652466318,
+      "c3s_default_price_max_diff": 292.006103515625,
+      "c3s_safe_log_max_diff": 4.715722270737244e-05,
+      "c3s_safe_xbatch_mutant_diff": 0.0,
+      "c3s_default_xbatch_mutant_diff": 0.18511962890625
+    },
+    "EURUSD=X": {
+      "c2_safe_log_max_diff": 1.0951169884636236e-07,
+      "c3s_default_log_max_diff": 0.025079001461421266,
+      "c3s_default_log_mean_diff": 0.007151013296444561,
+      "c3s_default_price_max_diff": 0.19521558284759521,
+      "c3s_safe_log_max_diff": 1.8977516634488545e-05,
+      "c3s_safe_xbatch_mutant_diff": 0.0,
+      "c3s_default_xbatch_mutant_diff": 0.0012466907501220703
+    },
+    "BTC-USD": {
+      "c2_safe_log_max_diff": 1.455449739062864e-07,
+      "c3s_default_log_max_diff": 0.14567769949481177,
+      "c3s_default_log_mean_diff": 0.03585212321092993,
+      "c3s_default_price_max_diff": 46756.921875,
+      "c3s_safe_log_max_diff": 9.422660027774005e-05,
+      "c3s_safe_xbatch_mutant_diff": 0.0,
+      "c3s_default_xbatch_mutant_diff": 300.8984375
+    },
+    "TLT": {
+      "c2_safe_log_max_diff": 1.0088091743909455e-07,
+      "c3s_default_log_max_diff": 0.06368065531482839,
+      "c3s_default_log_mean_diff": 0.01698700762027492,
+      "c3s_default_price_max_diff": 27.98407745361328,
+      "c3s_safe_log_max_diff": 4.647331853748979e-05,
+      "c3s_safe_xbatch_mutant_diff": 0.0,
+      "c3s_default_xbatch_mutant_diff": 0.07837677001953125
+    }
+  },
+  "mutant_future_corruption": {
+    "c2_safe_hg_max_diff": 0.0,
+    "c3s_safe_hg_max_diff": 0.0
+  },
+  "runtimes_sec": {
+    "HG=F__Chronos2_Safe": 2.48,
+    "CL=F__Chronos2_Safe": 2.47,
+    "GC=F__Chronos2_Safe": 2.52,
+    "SPY__Chronos2_Safe": 2.59,
+    "EURUSD=X__Chronos2_Safe": 2.59,
+    "BTC-USD__Chronos2_Safe": 2.66,
+    "TLT__Chronos2_Safe": 2.69,
+    "HG=F__Chronos3_Small_Safe": 0.84,
+    "HG=F__Chronos3_Small_DefaultLeak": 1.33,
+    "CL=F__Chronos3_Small_Safe": 1.1,
+    "CL=F__Chronos3_Small_DefaultLeak": 1.42,
+    "GC=F__Chronos3_Small_Safe": 0.83,
+    "GC=F__Chronos3_Small_DefaultLeak": 1.3,
+    "SPY__Chronos3_Small_Safe": 0.87,
+    "SPY__Chronos3_Small_DefaultLeak": 1.31,
+    "EURUSD=X__Chronos3_Small_Safe": 1.09,
+    "EURUSD=X__Chronos3_Small_DefaultLeak": 1.3,
+    "BTC-USD__Chronos3_Small_Safe": 0.84,
+    "BTC-USD__Chronos3_Small_DefaultLeak": 1.29,
+    "TLT__Chronos3_Small_Safe": 0.81,
+    "TLT__Chronos3_Small_DefaultLeak": 1.3,
+    "HG=F__Chronos3_Base_Safe": 2.09,
+    "CL=F__Chronos3_Base_Safe": 2.03,
+    "GC=F__Chronos3_Base_Safe": 1.99,
+    "SPY__Chronos3_Base_Safe": 2.0,
+    "EURUSD=X__Chronos3_Base_Safe": 2.0,
+    "BTC-USD__Chronos3_Base_Safe": 2.0,
+    "TLT__Chronos3_Base_Safe": 2.08
+  },
+  "c2_n_quantiles": 21,
+  "c2_req_quantiles": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "c3_n_quantiles": 103,
+  "c3_req_quantiles": [
+    0.001,
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ]
+}
