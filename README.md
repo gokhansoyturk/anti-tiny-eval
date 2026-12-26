@@ -1,6 +1,7 @@
 # `anti-tiny-eval`: Four-Pillar Admissibility Protocol for Financial Forecast Evaluation
 
 [![CI Tests](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25667136.svg)](https://doi.org/10.5281/zenodo.25667136)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--8702--1893-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0002-8702-1893)
 
@@ -99,7 +100,8 @@ Note: `experiments/colab_tsfm_worker.py` (`chronos-forecasting==3.0.0`) and `exp
   author  = {Soyt{\"u}rk, G{\"o}khan},
   title   = {anti-tiny-eval: Zero-Parameter Directional Value Decomposition and Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.0.1},
+  doi     = {10.5281/zenodo.25667136},
   url     = {https://github.com/gokhansoyturk/anti-tiny-eval},
   license = {MIT}
 }

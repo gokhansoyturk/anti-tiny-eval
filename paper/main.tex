@@ -38,7 +38,7 @@
 
 \title{\textbf{Beyond Shrinkage Illusions: Zero-Parameter Directional Value Decomposition and a Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts}}
 
-\author{G\"okhan Soyt\"urk\thanks{Independent Researcher, T\"urkiye (B.Sc.\ in Computer Engineering, Sel\c{c}uk University). Reproducible code and evaluation artifact: \texttt{anti-tiny-eval}.}}
+\author{G\"okhan Soyt\"urk\thanks{Independent Researcher, T\"urkiye (B.Sc.\ in Computer Engineering, Sel\c{c}uk University). ORCID: \href{https://orcid.org/0009-0002-8702-1893}{\texttt{0009-0002-8702-1893}}. Code: \url{https://github.com/gokhansoyturk/anti-tiny-eval}. Archive: \href{https://doi.org/10.5281/zenodo.25667136}{\texttt{doi:10.5281/zenodo.25667136}}.}}
 
 \date{December 2026\vspace{-0.9em}}
 
@@ -457,7 +457,7 @@ This objective implements the five structural axioms of \citet{pfeffer2026czar} 
 
 \input{tables/table12_threshold_sensitivity}
 
-\paragraph{Artifact Inventory and Reproduction.} Scripts reside in \texttt{research\sbrk anti\brk tiny\brk protocol/}:
+\paragraph{Artifact Inventory and Reproduction.} Scripts reside in the \texttt{anti-tiny-eval} repository (\url{https://github.com/gokhansoyturk/anti-tiny-eval}; permanent Zenodo archive: \href{https://doi.org/10.5281/zenodo.25667136}{\texttt{doi:10.5281/zenodo.25667136}}):
 {\raggedright
 \begin{itemize}
   \item Tests: \texttt{py -3 -m pytest -v} ($23/23$ passing, including price-level target-peeking/rank-only leak mutants and 12-model red-team isolation).
@@ -470,7 +470,7 @@ This objective implements the five structural axioms of \citet{pfeffer2026czar} 
 }
 
 \section*{Data and Code Availability}
-All synthetic generators, cached 7-asset OHLCV market series, zero-shot \texttt{Chronos-2}\sbrk\texttt{Chronos-3}\sbrk\texttt{TimesFM-2.5} raw prediction archives, scripts, LaTeX tables, figures, and tests supporting Tables~\ref{tab:theorem1}--\ref{tab:threshold_sensitivity} and Figures~\ref{fig:fig1}--\ref{fig:fig11} are packaged inside \texttt{anti-tiny-eval} (\texttt{research\sbrk anti\brk tiny\brk protocol/}). The \emph{CopperMind} production application note in Section~\ref{sec:copper_case} summarizes an internal 17.5-year audit whose proprietary live fundamental feeds are not redistributed here; all headline claims rest solely on the open reproducible artifact.
+All synthetic generators, cached 7-asset OHLCV market series, zero-shot \texttt{Chronos-2}\sbrk\texttt{Chronos-3}\sbrk\texttt{TimesFM-2.5} raw prediction archives, scripts, LaTeX tables, figures, and tests supporting Tables~\ref{tab:theorem1}--\ref{tab:threshold_sensitivity} and Figures~\ref{fig:fig1}--\ref{fig:fig11} are publicly released in \texttt{anti-tiny-eval} at \url{https://github.com/gokhansoyturk/anti-tiny-eval} and permanently archived on Zenodo (\href{https://doi.org/10.5281/zenodo.25667136}{\texttt{doi:10.5281/zenodo.25667136}}). The \emph{CopperMind} production application note in Section~\ref{sec:copper_case} summarizes an internal 17.5-year audit whose proprietary live fundamental feeds are not redistributed here; all headline claims rest solely on the open reproducible artifact.
 
 \section*{Declaration of Generative AI and AI-Assisted Technologies in the Research and Writing Process}
 The author originated the research problem, directed all experimental decisions and revisions, audited all derivations, scripts, statistical outputs, and references against primary sources, and bears full scholarly responsibility for this publication. During preparation, the author used Google Antigravity (powered by \textbf{Gemini 4 Neon} for structured planning, proof checking, and critical review, and \textbf{Gemini 4 Helium} for experimental code refactoring, software testing, figure/table generation, and LaTeX typesetting). No generative AI system is listed as an author or co-author.
