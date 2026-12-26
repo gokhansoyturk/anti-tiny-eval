@@ -1,0 +1,10 @@
+include LICENSE
+include README.md
+include pyproject.toml
+recursive-include src/anti_tiny_eval *.py
+prune data_cache
+prune outputs
+prune paper
+prune experiments
+prune tests
+global-exclude *.py[cod] __pycache__

@@ -1,9 +1,12 @@
 """Standalone Four-Pillar Financial Forecast Evaluation Protocol library."""
 
-from .benchmark_models import (
-    MODEL_NAMES,
-    run_purged_walk_forward,
-)
+from __future__ import annotations
+
+import importlib
+from typing import Any
+
+__version__ = "1.0.2"
+
 from .czar_loss import (
     czar_loss_and_derivatives,
     make_lgbm_czar_objective,
@@ -20,12 +23,6 @@ from .leakage_audit import (
     cross_window_perturbation_test,
     mutant_future_corruption_test,
     non_monotonic_future_corruption_test,
-)
-from .market_features import (
-    ASSET_PANEL,
-    FEATURE_COLS,
-    build_causal_features,
-    download_or_load_asset,
 )
 from .proper_scoring import (
     balanced_directional_accuracy,
@@ -73,7 +70,41 @@ from .volatility import (
     standardize_by_vol,
 )
 
+# Optional experiment/data-loading helpers depend on packages in [experiments]
+# (pandas, scikit-learn, etc.). Load lazily via PEP 562 so core numpy+scipy
+# installs can import anti_tiny_eval without extra dependencies.
+_OPTIONAL_EXPORTS: dict[str, tuple[str, str]] = {
+    "MODEL_NAMES": (".benchmark_models", "MODEL_NAMES"),
+    "run_purged_walk_forward": (".benchmark_models", "run_purged_walk_forward"),
+    "ASSET_PANEL": (".market_features", "ASSET_PANEL"),
+    "FEATURE_COLS": (".market_features", "FEATURE_COLS"),
+    "build_causal_features": (".market_features", "build_causal_features"),
+    "download_or_load_asset": (".market_features", "download_or_load_asset"),
+}
+
+
+def __getattr__(name: str) -> Any:
+    if name in _OPTIONAL_EXPORTS:
+        mod_name, attr_name = _OPTIONAL_EXPORTS[name]
+        try:
+            module = importlib.import_module(mod_name, __name__)
+        except ModuleNotFoundError as exc:
+            raise ImportError(
+                f"'{name}' requires optional experiment dependencies. "
+                'Install with: pip install "anti-tiny-eval[experiments]"'
+            ) from exc
+        value = getattr(module, attr_name)
+        globals()[name] = value
+        return value
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals()) | set(_OPTIONAL_EXPORTS))
+
+
 __all__ = [
+    "__version__",
     "ALL_PILLARS",
     "ASSET_PANEL",
     "DEFAULT_QUANTILES",

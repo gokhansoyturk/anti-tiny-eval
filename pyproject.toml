@@ -1,15 +1,41 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "anti-tiny-eval"
-version = "1.0.1"
+version = "1.0.2"
 description = "Four-pillar financial forecast evaluation protocol featuring exact zero-parameter Blaskowitz-Herwartz DV decomposition, Layer-Cake capture curves, proper probabilistic scoring, dispersion-matched DM testing, and causal leakage auditing."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Gökhan Soytürk" }]
+keywords = [
+    "financial-forecasting",
+    "forecast-evaluation",
+    "directional-value",
+    "proper-scoring-rules",
+    "shrinkage",
+    "time-series",
+    "leakage-audit",
+    "backtest-overfitting",
+    "chronos",
+    "timesfm",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
 dependencies = [
     "numpy>=1.24",
     "scipy>=1.11",
@@ -19,6 +45,8 @@ dependencies = [
 Homepage = "https://github.com/gokhansoyturk/anti-tiny-eval"
 Repository = "https://github.com/gokhansoyturk/anti-tiny-eval"
 Issues = "https://github.com/gokhansoyturk/anti-tiny-eval/issues"
+Paper = "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918"
+Archive = "https://doi.org/10.5281/zenodo.25667136"
 
 [project.optional-dependencies]
 experiments = [

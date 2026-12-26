@@ -1,11 +1,13 @@
 # `anti-tiny-eval`: Four-Pillar Admissibility Protocol for Financial Forecast Evaluation
 
+[![PyPI](https://img.shields.io/pypi/v/anti-tiny-eval.svg)](https://pypi.org/project/anti-tiny-eval/)
 [![CI Tests](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml)
+[![SSRN](https://img.shields.io/badge/SSRN-7869918-1f4e79.svg)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25667136.svg)](https://doi.org/10.5281/zenodo.25667136)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/gokhansoyturk/anti-tiny-eval/blob/main/LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--8702--1893-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0002-8702-1893)
 
-Standalone, zero-overhead (`numpy` + `scipy`) reference implementation of the **Four-Pillar Admissibility Protocol** and exact **3-Way Blaskowitz–Herwartz Directional Value (`DV`) Decomposition**, accompanying the manuscript *Beyond Shrinkage Illusions: Zero-Parameter Directional Value Decomposition and a Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts* ([`paper/main.pdf`](paper/main.pdf)).
+Standalone, zero-overhead (`numpy` + `scipy`) reference implementation of the **Four-Pillar Admissibility Protocol** and exact **3-Way Blaskowitz–Herwartz Directional Value (`DV`) Decomposition**, accompanying the manuscript *Beyond Shrinkage Illusions: Zero-Parameter Directional Value Decomposition and a Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts* ([`paper/main.pdf`](https://github.com/gokhansoyturk/anti-tiny-eval/blob/main/paper/main.pdf) · [SSRN 7869918](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918)).
 
 ## Why This Exists
 
@@ -38,11 +40,54 @@ with the Layer-Cake identity $\text{AUC}_{\text{cap}}(\tau) = \int_0^1 \mathbb{P
 ## Installation
 
 ```bash
-# Core library only (numpy + scipy)
-pip install -e .
+# Core evaluation protocol only (numpy + scipy)
+pip install anti-tiny-eval
 
-# With tests and full reproduction scripts
+# With walk-forward benchmark, feature-building, and plotting extras
+pip install "anti-tiny-eval[experiments]"
+
+# Editable source clone for full paper reproduction
+git clone https://github.com/gokhansoyturk/anti-tiny-eval.git
+cd anti-tiny-eval
 pip install -e ".[experiments,dev]"
+```
+
+## Quickstart
+
+```python
+import numpy as np
+from anti_tiny_eval import (
+    ForecastBundle,
+    dv_decomposition_metrics,
+    evaluate_four_pillar_protocol,
+)
+
+rng = np.random.default_rng(42)
+y = rng.normal(0.0, 0.02, size=500)
+yhat_tiny = 0.05 * y  # Near-zero shrunken forecast exploiting DA/DV scale invariance
+sigma = np.full_like(y, 0.02)
+
+# Zero-parameter 3-way DV decomposition on |z_t| >= 1.0 sigma shocks
+dv = dv_decomposition_metrics(y, yhat_tiny, sigma=sigma, tau=1.0)
+print(
+    f"DA={dv['da']:.3f}, "
+    f"DV_cap={dv['dv_capture_share']:.3f}, "
+    f"DV_tiny={dv['dv_tiny_illusion_share']:.3f}, "
+    f"DV_over={dv['dv_overshoot_share']:.3f}, "
+    f"AUC_cap={dv['auc_cap']:.3f}"
+)
+
+# Full Four-Pillar Admissibility Protocol evaluation
+bundle = ForecastBundle(
+    name="tiny_shrunk_example",
+    y=y,
+    yhat=yhat_tiny,
+    sigma=sigma,
+    horizon=5,
+    target_mode="unconditional",
+)
+result = evaluate_four_pillar_protocol(bundle)
+print(f"Admitted={result.passed}, pillars={result.pillar_passed}")
 ```
 
 ## Repository Structure
@@ -95,12 +140,14 @@ Note: `experiments/colab_tsfm_worker.py` (`chronos-forecasting==3.0.0`) and `exp
 
 ## Citation
 
+If you use the software or evaluation protocol, please cite the archived repository and companion preprint ([SSRN Abstract 7869918](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918)):
+
 ```bibtex
 @software{soyturk2026antitinyeval,
   author  = {Soyt{\"u}rk, G{\"o}khan},
   title   = {anti-tiny-eval: Zero-Parameter Directional Value Decomposition and Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts},
   year    = {2026},
-  version = {1.0.1},
+  version = {1.0.2},
   doi     = {10.5281/zenodo.25667136},
   url     = {https://github.com/gokhansoyturk/anti-tiny-eval},
   license = {MIT}
@@ -109,4 +156,4 @@ Note: `experiments/colab_tsfm_worker.py` (`chronos-forecasting==3.0.0`) and `exp
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](https://github.com/gokhansoyturk/anti-tiny-eval/blob/main/LICENSE).

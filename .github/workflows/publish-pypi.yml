@@ -1,0 +1,77 @@
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          python -m twine check --strict dist/*
+
+      - name: Verify archive sizes and core-only install
+        run: |
+          python - <<'PY'
+          import pathlib
+          files = sorted(pathlib.Path("dist").iterdir())
+          assert len(files) == 2, f"Expected sdist + wheel, found {files}"
+          for f in files:
+              size_kb = f.stat().st_size / 1024.0
+              print(f"{f.name}: {size_kb:.1f} KB")
+              assert size_kb < 200.0, f"Unexpectedly large artifact: {f.name} ({size_kb:.1f} KB)"
+          PY
+          python -m venv /tmp/core_venv
+          /tmp/core_venv/bin/pip install --upgrade pip
+          /tmp/core_venv/bin/pip install dist/*.whl
+          /tmp/core_venv/bin/python - <<'PY'
+          import numpy as np
+          import anti_tiny_eval as ate
+          from anti_tiny_eval import ForecastBundle, dv_decomposition_metrics, evaluate_four_pillar_protocol
+
+          rng = np.random.default_rng(42)
+          y = rng.normal(0.0, 0.02, size=200)
+          yhat = 0.05 * y
+          sigma = np.full_like(y, 0.02)
+          dv = dv_decomposition_metrics(y, yhat, sigma=sigma, tau=1.0)
+          assert dv["dv_tiny_illusion_share"] > 0.90
+          res = evaluate_four_pillar_protocol(ForecastBundle(name="tiny", y=y, yhat=yhat, sigma=sigma))
+          print("Core-only smoke test OK:", ate.__version__, res.passed)
+          PY
+
+      - name: Upload dist artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/anti-tiny-eval
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Download dist artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish package distributions to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

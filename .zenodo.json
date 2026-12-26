@@ -25,6 +25,11 @@
       "identifier": "https://github.com/gokhansoyturk/anti-tiny-eval",
       "relation": "isSupplementTo",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
     }
   ]
 }

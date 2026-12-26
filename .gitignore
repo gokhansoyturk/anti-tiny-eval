@@ -19,6 +19,8 @@ Thumbs.db
 
 # Generated archives & LaTeX build artifacts
 paper/overleaf_bundle.zip
+paper/arxiv_submission.zip
+paper/main.bbl
 *.aux
 *.bbl
 *.blg
