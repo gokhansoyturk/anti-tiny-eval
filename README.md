@@ -2,6 +2,7 @@
 
 [![CI Tests](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0002--8702--1893-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0002-8702-1893)
 
 Standalone, zero-overhead (`numpy` + `scipy`) reference implementation of the **Four-Pillar Admissibility Protocol** and exact **3-Way Blaskowitz–Herwartz Directional Value (`DV`) Decomposition**, accompanying the manuscript *Beyond Shrinkage Illusions: Zero-Parameter Directional Value Decomposition and a Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts* ([`paper/main.pdf`](paper/main.pdf)).
 
