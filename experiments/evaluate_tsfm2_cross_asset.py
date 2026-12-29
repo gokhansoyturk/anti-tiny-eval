@@ -41,6 +41,7 @@ from anti_tiny_eval import (  # noqa: E402
     ASSET_PANEL,
     FEATURE_COLS,
     ForecastBundle,
+    black_box_batch_hinge_test,
     build_causal_features,
     christoffersen_cc_test,
     crps_skill,
@@ -318,6 +319,9 @@ def main() -> int:
             _, cc_p = christoffersen_cc_test(hits80, alpha=0.20, step=HORIZON)
 
             mu_mae_ratio = float(np.mean(np.abs(b.y - b.q_mat[:, 2])) / max(float(np.mean(np.abs(b.y))), 1e-12))
+            bb_hinge = black_box_batch_hinge_test(
+                b.y, b.yhat, b.sigma, horizon=HORIZON, n_perm=500, seed=42
+            )
 
             asset_models[mname] = {
                 "four_pillar_passed": bool(fp.passed),
@@ -344,6 +348,7 @@ def main() -> int:
                 "dsr": float(fp.metrics["dsr"]),
                 "pred_pos_rate": float(fp.metrics["pred_pos_rate"]),
                 "actual_pos_rate": float(fp.metrics["actual_pos_rate"]),
+                "black_box_hinge": bb_hinge,
             }
 
             # Post-cutoff 2026-01-01+ evaluation
@@ -428,6 +433,69 @@ def main() -> int:
     xmut_vals = [float(audit2["per_asset_audit"][tk]["xbatch_mutant_diff"]) for tk in tickers]
     batch_vals = [float(audit2["per_asset_audit"][tk]["batch_log_max_diff"]) for tk in tickers]
 
+    # Pooled 7-asset within-batch position (b = 0..63, 23 full batches < 1472) cliff profile
+    clean_flagged_70 = int(
+        sum(
+            1
+            for pa in per_asset
+            for mn in CLEAN_MODELS
+            if pa["models"][mn]["black_box_hinge"]["flagged_leak"]
+        )
+    )
+    leak_flagged_7 = int(
+        sum(
+            1
+            for pa in per_asset
+            if pa["models"]["Chronos3_Small_DefaultLeak"]["black_box_hinge"]["flagged_leak"]
+        )
+    )
+    leak_t_stats = [
+        round(float(pa["models"]["Chronos3_Small_DefaultLeak"]["black_box_hinge"]["max_t_stat"]), 3)
+        for pa in per_asset
+    ]
+    leak_p_vals = [
+        round(float(pa["models"]["Chronos3_Small_DefaultLeak"]["black_box_hinge"]["p_value"]), 4)
+        for pa in per_asset
+    ]
+    leak_bs = [
+        int(pa["models"]["Chronos3_Small_DefaultLeak"]["black_box_hinge"]["detected_batch_size"])
+        for pa in per_asset
+    ]
+    bpos_corr_leak, bpos_corr_safe = [], []
+    bpos_err_leak, bpos_err_safe = [], []
+    for bp in range(64):
+        yl_l, pl_l, ps_l, el_l, es_l = [], [], [], [], []
+        for tk in tickers:
+            sk = _safe_key(tk)
+            idx = np.arange(bp, 1472, 64)
+            y_a = aligned_cache[f"{sk}__y_h"][idx]
+            s_a = np.maximum(aligned_cache[f"{sk}__sigma_h"][idx], 1e-6)
+            p_l = aligned_cache[f"{sk}__Chronos3_Small_DefaultLeak__yhat"][idx]
+            p_s = aligned_cache[f"{sk}__Chronos3_Small_Safe__yhat"][idx]
+            yl_l.append(y_a / s_a)
+            pl_l.append(p_l / s_a)
+            ps_l.append(p_s / s_a)
+            el_l.append(np.abs(y_a - p_l) / s_a)
+            es_l.append(np.abs(y_a - p_s) / s_a)
+        yz = np.concatenate(yl_l)
+        bpos_corr_leak.append(round(float(np.corrcoef(yz, np.concatenate(pl_l))[0, 1]), 5))
+        bpos_corr_safe.append(round(float(np.corrcoef(yz, np.concatenate(ps_l))[0, 1]), 5))
+        bpos_err_leak.append(round(float(np.mean(np.concatenate(el_l))), 5))
+        bpos_err_safe.append(round(float(np.mean(np.concatenate(es_l))), 5))
+
+    black_box_summary = {
+        "n_clean_pairs": len(CLEAN_MODELS) * len(tickers),
+        "clean_flagged_70": clean_flagged_70,
+        "default_leak_flagged_7": leak_flagged_7,
+        "default_leak_max_t": leak_t_stats,
+        "default_leak_p_values": leak_p_vals,
+        "default_leak_detected_B": leak_bs,
+        "bpos_0_63_corr_leak": bpos_corr_leak,
+        "bpos_0_63_corr_safe": bpos_corr_safe,
+        "bpos_0_63_err_z_leak": bpos_err_leak,
+        "bpos_0_63_err_z_safe": bpos_err_safe,
+    }
+
     payload = {
         "metadata": {
             "timesfm25_model_id": audit2["model_id"],
@@ -448,6 +516,7 @@ def main() -> int:
             "post_2026_rows_total": int(sum(pa["n_2026_plus"] for pa in per_asset)),
             "runtime_sec": round(time.perf_counter() - t0, 2),
         },
+        "black_box_hinge_audit": black_box_summary,
         "aggregate_table10": agg_rows,
         "post_2026_slice": post26_rows,
         "per_asset": per_asset,

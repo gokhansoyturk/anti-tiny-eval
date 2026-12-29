@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any, Callable, Sequence
 
 import numpy as np
@@ -295,4 +296,113 @@ def cross_window_perturbation_test(
         "n_windows": n_win,
         "target_index": tgt,
         "atol": float(atol),
+    }
+
+
+def black_box_batch_hinge_test(
+    y: np.ndarray,
+    yhat: np.ndarray,
+    sigma: np.ndarray,
+    horizon: int = 5,
+    candidate_batches: Sequence[int] = (16, 32, 64, 128, 256),
+    n_perm: int = 500,
+    alpha: float = 0.05,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Tier-0 prediction-only forensic screen for contiguous cross-window batch leakage.
+
+    Operates strictly on ``(y, yhat, sigma)`` without model access. Projects the
+    zero-benchmark-centered normalized error ``d_t = (|y_t - yhat_t| - |y_t|) / sigma_t``
+    inside each candidate batch block of length ``B`` onto:
+      - ``g_1(j) = j / (B - 1)`` (nuisance linear staleness / drift), and
+      - ``g_2(j) = max(0, j - (B - 1 - H)) / H`` (local final-``H`` boundary cliff).
+
+    Orthogonality to ``g_1`` suppresses false positives from periodic causal walk-forward
+    retraining staleness. Significance across candidate ``B`` values is calibrated by
+    a fold-wise cyclic-shift permutation max-``T`` test. This is a sufficient forensic
+    screen for contiguous chronological batching, NOT a necessary proof of causality
+    (shuffled or stride-1 sliding batches erase periodicity and require white-box P1).
+    """
+    y_arr = np.asarray(y, dtype=np.float64).reshape(-1)
+    yh_arr = np.asarray(yhat, dtype=np.float64).reshape(-1)
+    sc_arr = np.asarray(sigma, dtype=np.float64).reshape(-1)
+    mask = np.isfinite(y_arr) & np.isfinite(yh_arr) & np.isfinite(sc_arr) & (sc_arr > 0.0)
+    yf = y_arr[mask]
+    pf = yh_arr[mask]
+    sf = np.maximum(sc_arr[mask], 1e-6)
+    d = (np.abs(yf - pf) - np.abs(yf)) / sf
+
+    h = max(int(horizon), 1)
+    n = len(d)
+    valid_bs = [
+        int(b)
+        for b in candidate_batches
+        if int(b) >= 2 * h + 2 and (n // int(b)) >= 4
+    ]
+    if not valid_bs:
+        return {
+            "flagged_leak": False,
+            "detected_batch_size": 0,
+            "max_t_stat": 0.0,
+            "p_value": 1.0,
+            "hinge_cliff_z": 0.0,
+            "per_batch_t": {},
+            "alpha": float(alpha),
+            "n_perm": int(n_perm),
+        }
+
+    t_obs: dict[int, float] = {}
+    hinge_slopes: dict[int, float] = {}
+    shifted_gammas_map: dict[int, np.ndarray] = {}
+
+    for b in valid_bs:
+        n_folds = n // b
+        blocks = d[: n_folds * b].reshape(n_folds, b)
+        j = np.arange(b, dtype=np.float64)
+        g1 = j / float(b - 1)
+        g2 = np.maximum(0.0, j - float(b - 1 - h)) / float(h)
+        x_mat = np.column_stack((np.ones(b, dtype=np.float64), g1, g2))
+        proj = np.linalg.pinv(x_mat)
+        c2 = proj[2]  # shape (B,)
+
+        gamma2 = blocks @ c2
+        mean_g2 = float(np.mean(gamma2))
+        sd_g2 = float(np.std(gamma2, ddof=1)) if n_folds > 1 else 0.0
+        t_val = (mean_g2 / (sd_g2 / math.sqrt(n_folds))) if sd_g2 > 1e-12 else 0.0
+        t_obs[b] = float(t_val)
+        hinge_slopes[b] = mean_g2
+
+        # Precompute cyclic-shifted hinge estimates for fast exact max-T permutation
+        c_shifts = np.vstack([np.roll(c2, s) for s in range(b)])  # (B, B)
+        shifted_gammas_map[b] = blocks @ c_shifts.T  # (F_B, B)
+
+    best_b = max(valid_bs, key=lambda bb: t_obs[bb])
+    t_max_obs = float(t_obs[best_b])
+    best_hinge = float(hinge_slopes[best_b])
+
+    perms = max(int(n_perm), 1)
+    rng = np.random.default_rng(seed)
+    t_max_perm = np.full(perms, -np.inf, dtype=np.float64)
+    for b in valid_bs:
+        all_g = shifted_gammas_map[b]
+        n_folds = all_g.shape[0]
+        shifts = rng.integers(0, b, size=(perms, n_folds))
+        g_perm = all_g[np.arange(n_folds)[None, :], shifts]  # (perms, F_B)
+        mu_p = np.mean(g_perm, axis=1)
+        sd_p = np.std(g_perm, axis=1, ddof=1) if n_folds > 1 else np.zeros(perms)
+        se_p = sd_p / math.sqrt(n_folds)
+        t_p = np.where(se_p > 1e-12, mu_p / np.maximum(se_p, 1e-12), 0.0)
+        t_max_perm = np.maximum(t_max_perm, t_p)
+
+    p_val = float((1 + int(np.sum(t_max_perm >= t_max_obs))) / (perms + 1))
+    flagged = bool(p_val <= float(alpha) and t_max_obs > 0.0 and best_hinge > 0.0)
+    return {
+        "flagged_leak": flagged,
+        "detected_batch_size": int(best_b),
+        "max_t_stat": t_max_obs,
+        "p_value": p_val,
+        "hinge_cliff_z": best_hinge,
+        "per_batch_t": {int(b): float(t_obs[b]) for b in valid_bs},
+        "alpha": float(alpha),
+        "n_perm": perms,
     }

@@ -192,16 +192,6 @@ def run_all_asset_mutant_audit(
     }
 
 
-def _brier_skill_for_two_pillar(bundle) -> float | None:
-    if bundle.p_pos is None:
-        return None
-    y_bin = (bundle.y > 0.0).astype(np.float64)
-    br, _ = binary_brier_and_logloss(y_bin, bundle.p_pos)
-    p_base = float(np.clip(np.mean(y_bin), 1e-6, 1.0 - 1e-6))
-    br_ref, _ = binary_brier_and_logloss(y_bin, np.full_like(y_bin, p_base))
-    return float(1.0 - br / br_ref) if br_ref > 1e-12 else 0.0
-
-
 def _write_table9(rows: list[dict[str, Any]], audit: dict[str, Any]) -> None:
     md_lines = [
         "# Table 9 — Cross-Asset Macro-Covariate Ablation (`HG=F`, `CL=F`, `SPY`, `H=5D`)",

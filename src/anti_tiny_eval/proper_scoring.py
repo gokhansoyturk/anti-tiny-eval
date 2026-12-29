@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from typing import Iterable
+from typing import Iterable, Literal
 
 import numpy as np
 from scipy import stats
@@ -30,18 +30,42 @@ def crps_from_quantiles(
     y: np.ndarray,
     q_mat: np.ndarray,
     quantiles: Iterable[float] = (0.10, 0.25, 0.50, 0.75, 0.90),
+    *,
+    quadrature: Literal["equal", "trapezoidal"] = "equal",
 ) -> float:
-    """Proper CRPS approximation via ``2 * mean`` pinball loss across quantile levels."""
+    """Proper CRPS approximation via ``2 * weighted mean`` pinball loss across quantile levels.
+
+    Supports ``quadrature="equal"`` (default, strictly proper for discrete quantiles)
+    and ``quadrature="trapezoidal"`` (Laio-Tamea / Gneiting-Ranjan probability-domain
+    quadrature weights summing to ``1.0`` for non-uniform quantile grids).
+    """
     y_arr = np.asarray(y, dtype=np.float64)
     qm = np.asarray(q_mat, dtype=np.float64)
     qs = tuple(float(q) for q in quantiles)
     if len(y_arr) == 0 or qm.ndim != 2 or qm.shape[0] != len(y_arr) or qm.shape[1] != len(qs):
         return 0.0
-    losses = []
-    for idx_q, qv in enumerate(qs):
-        err = y_arr - qm[:, idx_q]
-        losses.append(float(np.mean(np.maximum(qv * err, (qv - 1.0) * err))))
-    return float(2.0 * np.mean(losses))
+    order = np.argsort(np.asarray(qs, dtype=np.float64))
+    qs_s = np.asarray(qs, dtype=np.float64)[order]
+    losses = np.empty(len(qs_s), dtype=np.float64)
+    for k, orig_idx in enumerate(order):
+        qv = float(qs_s[k])
+        err = y_arr - qm[:, int(orig_idx)]
+        losses[k] = float(np.mean(np.maximum(qv * err, (qv - 1.0) * err)))
+
+    if quadrature == "equal":
+        return float(2.0 * np.mean(losses))
+    if quadrature == "trapezoidal":
+        k_n = len(qs_s)
+        if k_n == 1:
+            weights = np.array([1.0], dtype=np.float64)
+        else:
+            weights = np.empty(k_n, dtype=np.float64)
+            weights[0] = 0.5 * (qs_s[0] + qs_s[1])
+            for k in range(1, k_n - 1):
+                weights[k] = 0.5 * (qs_s[k + 1] - qs_s[k - 1])
+            weights[-1] = 0.5 * ((1.0 - qs_s[-1]) + (1.0 - qs_s[-2]))
+        return float(2.0 * np.dot(weights, losses))
+    raise ValueError(f"Unsupported quadrature='{quadrature}'; expected 'equal' or 'trapezoidal'")
 
 
 def crps_skill(
@@ -49,11 +73,13 @@ def crps_skill(
     q_mat: np.ndarray,
     q_ref: np.ndarray,
     quantiles: Iterable[float] = (0.10, 0.25, 0.50, 0.75, 0.90),
+    *,
+    quadrature: Literal["equal", "trapezoidal"] = "equal",
 ) -> float:
     """CRPS skill score vs. reference density (``1 - CRPS / CRPS_ref``)."""
     qs = tuple(float(q) for q in quantiles)
-    c_mod = crps_from_quantiles(y, q_mat, qs)
-    c_ref = crps_from_quantiles(y, q_ref, qs)
+    c_mod = crps_from_quantiles(y, q_mat, qs, quadrature=quadrature)
+    c_ref = crps_from_quantiles(y, q_ref, qs, quadrature=quadrature)
     if c_ref <= 1e-12:
         return 0.0
     return float(1.0 - (c_mod / c_ref))
@@ -151,12 +177,14 @@ def christoffersen_cc_test(
     alpha: float = 0.20,
     *,
     step: int = 1,
+    combination: Literal["cct", "bonferroni", "mean_lr"] = "cct",
 ) -> tuple[float, float]:
     """Christoffersen (1998) joint coverage & independence LR_cc test.
 
     When ``step > 1``, evaluates phase-shifted non-overlapping sub-chains
-    ``hits[offset::step]`` so overlapping multi-step horizons do not trigger
-    spurious autocorrelation rejections.
+    ``hits[offset::step]`` and combines per-offset p-values using either
+    the Cauchy Combination Test (``"cct"``, Liu & Xie 2020; default, valid
+    under arbitrary sub-chain dependence), ``"bonferroni"``, or ``"mean_lr"``.
     """
     h = np.asarray(hits, dtype=np.int64).reshape(-1)
     step_i = max(1, int(step))
@@ -173,8 +201,18 @@ def christoffersen_cc_test(
     ]
     if not lr_vals:
         return 0.0, 1.0
-    lr_cc = float(np.mean(lr_vals))
-    return lr_cc, float(1.0 - stats.chi2.cdf(lr_cc, df=2))
+    mean_lr = float(np.mean(lr_vals))
+    if combination == "mean_lr":
+        return mean_lr, float(1.0 - stats.chi2.cdf(mean_lr, df=2))
+    p_vals = [float(1.0 - stats.chi2.cdf(lr, df=2)) for lr in lr_vals]
+    if combination == "bonferroni":
+        return mean_lr, float(min(1.0, len(p_vals) * min(p_vals)))
+    if combination == "cct":
+        p_clamped = [min(max(p, 1e-15), 1.0 - 1e-15) for p in p_vals]
+        t_cct = float(np.mean([math.tan((0.5 - p) * math.pi) for p in p_clamped]))
+        p_comb = float(np.clip(0.5 - math.atan(t_cct) / math.pi, 0.0, 1.0))
+        return mean_lr, p_comb
+    raise ValueError(f"Unsupported combination='{combination}'; expected 'cct', 'bonferroni', or 'mean_lr'")
 
 
 def diebold_mariano_hac_test(
@@ -420,11 +458,23 @@ def lins_concordance_correlation(y: np.ndarray, pred: np.ndarray) -> float:
     return float((2.0 * cov) / denom) if denom > 1e-12 else 0.0
 
 
-def binary_brier_and_logloss(y_binary: np.ndarray, p_pos: np.ndarray) -> dict[str, float]:
-    """Proper binary Brier score, LogLoss, prior baselines, and Brier Skill Score."""
+def binary_brier_and_logloss(
+    y_binary: np.ndarray,
+    p_pos: np.ndarray,
+    p_prior: np.ndarray | None = None,
+) -> dict[str, float]:
+    """Proper binary Brier score, LogLoss, prior baselines, and Brier Skill Score.
+
+    When ``p_prior`` is ``None``, benchmarks against the sample base rate
+    (preserving backward compatibility). Pass a causal expanding prior vector
+    to avoid ex-post hindsight penalty in out-of-sample auditing.
+    """
     yb = np.asarray(y_binary, dtype=np.float64).reshape(-1)
     pp = np.asarray(p_pos, dtype=np.float64).reshape(-1)
     mask = np.isfinite(yb) & np.isfinite(pp)
+    if p_prior is not None:
+        pr_in = np.asarray(p_prior, dtype=np.float64).reshape(-1)
+        mask &= np.isfinite(pr_in)
     if int(np.sum(mask)) == 0:
         return {
             "brier": 0.25,
@@ -435,19 +485,82 @@ def binary_brier_and_logloss(y_binary: np.ndarray, p_pos: np.ndarray) -> dict[st
         }
     yt = np.clip(yb[mask], 0.0, 1.0)
     pt = np.clip(pp[mask], 1e-6, 1.0 - 1e-6)
-    base_p = float(np.clip(np.mean(yt), 1e-6, 1.0 - 1e-6))
-
     brier = float(np.mean((pt - yt) ** 2))
-    brier_prior = float(np.mean((base_p - yt) ** 2))
-    brier_skill = float(1.0 - brier / brier_prior) if brier_prior > 1e-12 else 0.0
     logloss = float(-np.mean(yt * np.log(pt) + (1.0 - yt) * np.log(1.0 - pt)))
-    logloss_prior = float(
-        -np.mean(yt * math.log(base_p) + (1.0 - yt) * math.log(1.0 - base_p))
-    )
+
+    if p_prior is None:
+        base_p = float(np.clip(np.mean(yt), 1e-6, 1.0 - 1e-6))
+        brier_prior = float(np.mean((base_p - yt) ** 2))
+        logloss_prior = float(
+            -np.mean(yt * math.log(base_p) + (1.0 - yt) * math.log(1.0 - base_p))
+        )
+    else:
+        pr = np.clip(np.asarray(p_prior, dtype=np.float64).reshape(-1)[mask], 1e-6, 1.0 - 1e-6)
+        brier_prior = float(np.mean((pr - yt) ** 2))
+        logloss_prior = float(-np.mean(yt * np.log(pr) + (1.0 - yt) * np.log(1.0 - pr)))
+
+    brier_skill = float(1.0 - brier / brier_prior) if brier_prior > 1e-12 else 0.0
     return {
         "brier": brier,
         "brier_prior": brier_prior,
         "brier_skill": brier_skill,
         "logloss": logloss,
         "logloss_prior": logloss_prior,
+    }
+
+
+def hurdle_two_pillar_score(
+    y: np.ndarray,
+    p_pos: np.ndarray,
+    theta_pos: np.ndarray,
+    theta_neg: np.ndarray,
+    sigma_exog: np.ndarray,
+) -> dict[str, float]:
+    """Indicator-localized proper hurdle score for ``(p_t, theta_t+, theta_t-)``.
+
+    Follows Osband (1985), Holzmann & Klar (2017), and Taggart (2022) averaged
+    unconditionally over the full sample. ``sigma_exog`` MUST be a strictly
+    positive exogenous benchmark scale shared identically across competing models;
+    using forecaster-issued volatility breaks strict consistency via ``sigma -> inf``.
+    """
+    y_arr = np.asarray(y, dtype=np.float64).reshape(-1)
+    p_arr = np.asarray(p_pos, dtype=np.float64).reshape(-1)
+    tp_arr = np.asarray(theta_pos, dtype=np.float64).reshape(-1)
+    tn_arr = np.asarray(theta_neg, dtype=np.float64).reshape(-1)
+    sc_raw = np.asarray(sigma_exog, dtype=np.float64).reshape(-1)
+
+    if not (len(y_arr) == len(p_arr) == len(tp_arr) == len(tn_arr) == len(sc_raw)):
+        raise ValueError("All inputs to hurdle_two_pillar_score must have equal length")
+    if len(sc_raw) > 0 and (not np.all(np.isfinite(sc_raw)) or np.any(sc_raw <= 0.0)):
+        raise ValueError("sigma_exog must be strictly finite and positive everywhere")
+
+    mask = np.isfinite(y_arr) & np.isfinite(p_arr) & np.isfinite(tp_arr) & np.isfinite(tn_arr)
+    if int(np.sum(mask)) == 0:
+        return {
+            "brier": 0.25,
+            "excursion_mse_pos_z": 0.0,
+            "excursion_mse_neg_z": 0.0,
+            "excursion_mse_z": 0.0,
+            "hurdle_total": 0.25,
+        }
+
+    yf = y_arr[mask]
+    pf = np.clip(p_arr[mask], 1e-6, 1.0 - 1e-6)
+    tpf = tp_arr[mask]
+    tnf = tn_arr[mask]
+    sc = np.maximum(sc_raw[mask], 1e-6)
+
+    ind_pos = (yf > 0.0).astype(np.float64)
+    ind_neg = 1.0 - ind_pos
+
+    brier = float(np.mean((pf - ind_pos) ** 2))
+    exc_pos_z = float(np.mean(ind_pos * ((yf - tpf) / sc) ** 2))
+    exc_neg_z = float(np.mean(ind_neg * ((yf - tnf) / sc) ** 2))
+    exc_total_z = exc_pos_z + exc_neg_z
+    return {
+        "brier": brier,
+        "excursion_mse_pos_z": exc_pos_z,
+        "excursion_mse_neg_z": exc_neg_z,
+        "excursion_mse_z": exc_total_z,
+        "hurdle_total": brier + exc_total_z,
     }

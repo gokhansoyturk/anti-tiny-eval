@@ -10,7 +10,7 @@
     "global_wf_affine_max_diff": 0.0,
     "global_wf_non_mono_max_diff": 0.0,
     "all_passed": true,
-    "runtime_sec": 54.99
+    "runtime_sec": 60.79
   },
   "feature_audit": [
     {

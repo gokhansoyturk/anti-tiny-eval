@@ -1,6 +1,6 @@
 # Theorem 1, DM Divergence & Alpha-Sweep Tables
 
-## Part A — Theorem 1 & Proposition 2 Verification (|z| ≈ 2.0, n = 1,000,000)
+## Part A — Theorem 1 & Proposition 1 Verification (|z| ≈ 2.0, n = 1,000,000)
 
 | R² | n_slice | Oracle RH40 (Ana/MC) | Oracle TinyFH (Ana/MC) | Noise r=1 RH40 (Ana/MC) | Noise r=1 TinyFH (Ana/MC) | Two-Pillar RH40 | Two-Pillar TinyFH | Oracle E[X] | Two-Pillar E[X] |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

@@ -23,7 +23,7 @@
     "n_trials_per_asset": 8,
     "min_train": 750,
     "step": 125,
-    "runtime_sec": 77.98
+    "runtime_sec": 67.43
   },
   "mutant_audit": {
     "target_ticker": "HG=F",

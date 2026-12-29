@@ -95,6 +95,13 @@ def _transform_table(name: str, raw: str) -> str:
             txt,
             flags=re.S,
         )
+    elif name == "table_theorem1_and_alpha.tex" and r"\resizebox" not in txt:
+        txt = re.sub(
+            r"(\\begin\{tabular\}\{rrrrrrr\}.*?\\end\{tabular\})",
+            r"\\resizebox{\\textwidth}{!}{%\n\1%\n}",
+            txt,
+            flags=re.S,
+        )
     # Ensure trailing newline and LF line endings for TeX Live cleanliness
     txt = txt.replace("\r\n", "\n").rstrip() + "\n"
     return txt

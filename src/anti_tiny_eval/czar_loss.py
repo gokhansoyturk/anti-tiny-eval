@@ -11,9 +11,11 @@ Implements the five structural axioms of the Composite Zero-Agnostic Return
 
 from __future__ import annotations
 
+import math
 from typing import Callable
 
 import numpy as np
+from scipy import integrate, stats
 
 
 def czar_loss_and_derivatives(
@@ -102,3 +104,92 @@ def make_lgbm_czar_objective(
         return grad, np.maximum(hess, 1e-6)
 
     return _czar_obj
+
+
+def pksl_correlated_beta(alpha: float) -> float:
+    """Return PKSL (Pfeffer et al., 2026) correlated asymmetry parameter ``beta*(alpha)``."""
+    a = max(float(alpha), 1e-6)
+    return float(4.2 * (a ** 0.56) + 27.0 * (a ** 2.17))
+
+
+def pksl_czar_loss_and_derivatives(
+    z_true: np.ndarray,
+    z_pred: np.ndarray,
+    alpha: float = 1.0,
+    beta: float | None = None,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Exact original kinked (C^0) PKSL CZAR loss and derivatives (arXiv:2609.36061).
+
+    Region A (``s * z_pred <= |z_true|``, undershoot / wrong sign) includes the
+    unsmoothed linear term ``(1 - b_eff) * |z_pred - z_true|`` creating a positive
+    first-derivative jump ``1 - b_eff = beta*|z|/(1 + beta*|z|)`` at ``z_pred = z_true``.
+    """
+    z = np.asarray(z_true, dtype=np.float64)
+    zh = np.asarray(z_pred, dtype=np.float64)
+    a_par = max(float(alpha), 1e-6)
+    b_par = pksl_correlated_beta(a_par) if beta is None else max(float(beta), 0.0)
+
+    abs_z = np.abs(z)
+    dz = np.abs(zh - z)
+    s = np.where(z >= 0.0, 1.0, -1.0)
+    u = s * zh
+    b_eff = 1.0 / (1.0 + b_par * abs_z)
+
+    reg_a = u <= abs_z
+    loss = np.empty_like(z, dtype=np.float64)
+    grad = np.empty_like(z, dtype=np.float64)
+    hess = np.empty_like(z, dtype=np.float64)
+
+    if np.any(reg_a):
+        dza = dz[reg_a]
+        ba = b_eff[reg_a]
+        diff_a = zh[reg_a] - z[reg_a]
+        loss[reg_a] = (1.0 - ba) * dza + 0.5 * a_par * (dza * dza)
+        # Valid subgradient 0.0 at exact kink dz <= 1e-12
+        sgn_a = np.where(dza <= 1e-12, 0.0, np.sign(diff_a))
+        grad[reg_a] = ((1.0 - ba) + a_par * dza) * sgn_a
+        hess[reg_a] = a_par
+
+    reg_b = ~reg_a
+    if np.any(reg_b):
+        dzb = dz[reg_b]
+        bb = b_eff[reg_b]
+        diff_b = zh[reg_b] - z[reg_b]
+        cb = bb * a_par
+        loss[reg_b] = 0.5 * cb * (dzb * dzb)
+        grad[reg_b] = cb * diff_b
+        hess[reg_b] = cb
+
+    return loss, grad, hess
+
+
+def make_lgbm_pksl_czar_objective(
+    alpha: float = 1.0,
+    beta: float | None = None,
+) -> Callable[[np.ndarray, np.ndarray], tuple[np.ndarray, np.ndarray]]:
+    """Return a LightGBM 4.x custom objective for the exact kinked PKSL CZAR loss."""
+
+    def _pksl_obj(y_true: np.ndarray, y_pred: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        _, grad, hess = pksl_czar_loss_and_derivatives(
+            y_true, y_pred, alpha=alpha, beta=beta
+        )
+        return grad, np.maximum(hess, 1e-6)
+
+    return _pksl_obj
+
+
+def pksl_initial_bayes_slope(alpha: float = 1.0, beta: float | None = None) -> float:
+    """Exact local Bayes slope ``d(z_hat*)/d(mu)|_{mu=0}`` of PKSL CZAR under N(0, 1)."""
+    a_par = max(float(alpha), 1e-6)
+    b_par = pksl_correlated_beta(a_par) if beta is None else max(float(beta), 0.0)
+    if b_par <= 0.0:
+        return 1.0
+    integral, _ = integrate.quad(
+        lambda z: (b_par * z * z / (1.0 + b_par * z)) * float(stats.norm.pdf(z)),
+        0.0,
+        np.inf,
+        epsabs=1e-11,
+        epsrel=1e-9,
+        limit=200,
+    )
+    return float(1.0 + (2.0 / a_par) * integral)

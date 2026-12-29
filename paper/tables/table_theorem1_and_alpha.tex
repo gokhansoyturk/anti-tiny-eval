@@ -3,13 +3,10 @@
 \centering
 \caption{Proposition 1 (Oracle Shrinkage Trap) and Proposition 2 (Noise-Inflation Exploit) at $|z| \approx 2.0$.}
 \label{tab:theorem1}
-\small
-\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{rrrrrrr}
 \toprule
-& \multicolumn{2}{c}{Oracle (Ana / MC)} & \multicolumn{2}{c}{Noise $r=1$ (Ana / MC)} & \multicolumn{2}{c}{Two-Pillar} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-$R^2$ & RH40 & TinyFH & RH40 & TinyFH & RH40 & TinyFH \\
+$R^2$ & Oracle RH40 (Ana/MC) & Oracle TinyFH (Ana/MC) & Noise RH40 (Ana/MC) & Noise TinyFH (Ana/MC) & Two-Pillar RH40 & Two-Pillar TinyFH \\
 \midrule
 0.00 & 0.00\% / 0.00\% & 0.00\% / 0.00\% & 21.18\% / 21.40\% & 19.15\% / 19.05\% & 25.44\% & 0.00\% \\
 0.01 & 0.00\% / 0.00\% & 57.97\% / 58.44\% & 21.18\% / 20.90\% & 19.15\% / 19.31\% & 47.62\% & 0.00\% \\
@@ -17,14 +14,14 @@ $R^2$ & RH40 & TinyFH & RH40 & TinyFH & RH40 & TinyFH \\
 0.10 & 2.27\% / 2.38\% & 58.89\% / 58.64\% & 21.18\% / 21.33\% & 19.15\% / 19.12\% & 61.40\% & 0.00\% \\
 0.25 & 24.42\% / 24.25\% & 37.59\% / 37.63\% & 21.18\% / 21.64\% & 19.15\% / 18.79\% & 69.58\% & 0.00\% \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{table}[htbp]
 \centering
 \caption{Zero-skill Diebold--Mariano divergence ($r_A=0.05$ vs.\ $r_B=0.80$, 300 reps per $T$).}
 \label{tab:dm_divergence}
-\small
 \begin{tabular}{rrrrrr}
 \toprule
 $T$ & Raw DM $|t|$ & Theo. $|t|$ & Raw FP (5\%) & Matched FP (5\%) & Clark--West FP (5\%) \\
@@ -43,7 +40,6 @@ $T$ & Raw DM $|t|$ & Theo. $|t|$ & Raw FP (5\%) & Matched FP (5\%) & Clark--West
 \centering
 \caption{Scaling multiplier $\alpha$ sweep on GARCH(1,1)--Student-$t$ $H=5$ returns ($\tau = 1.0\sigma$).}
 \label{tab:alpha_sweep}
-\small
 \begin{tabular}{rrrrrrrrr}
 \toprule
 $\alpha$ & MAE/0 & DV$_{\text{tot}}$\% & Cap Sh. & Tiny Sh. & Over Sh. & AUC$_{\text{cap}}$ & MZ $\beta$ & Net Sh4 \\

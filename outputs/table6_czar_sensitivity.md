@@ -1,6 +1,6 @@
-# Table 6 — Non-Strawman CZAR Sensitivity Sweep (7 Assets, H=5D)
+# Table 6 — Smooth CZAR-Style & Exact Kinked PKSL CZAR Sensitivity Sweep (7 Assets, H=5D, N_trials=17)
 
-Sweeps `beta in {0, 1, 3, 10, 30}` × `reg_lambda in {0.1, 5.0}` (`delta=1.5, eps_div=0.05`) vs. `LGBM_MAE`, `LGBM_Pinball`, and `TwoPillar_Conditional`.
+Sweeps smooth `C^2` surrogate (`beta in {0, 1, 3, 10, 30}` x `reg_lambda in {0.1, 5.0}`, `delta=1.5, eps_div=0.05`) and exact original kinked `C^0` PKSL CZAR (`arXiv:2609.36061`, `alpha in {1.0, 0.3, 0.05, 0.005}` with correlated `beta*(alpha)`) vs. `LGBM_MAE`, `LGBM_Pinball`, and `TwoPillar_Conditional`. Homogeneous-grid CSCV PBO (PoL): Smooth-10 mean `0.361` (`0.449`), All-14 mean `0.477` (`0.463`).
 
 | Config | MAE/0 | CRPS Sk | DA_evt | Cap Sh | Tiny Sh | Over Sh | AUC_cap | Med β | Med disp | Sh4 | Sh8 | 4P (/7) | t(DV_cap) | t(MAE) |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -17,3 +17,8 @@ Sweeps `beta in {0, 1, 3, 10, 30}` × `reg_lambda in {0.1, 5.0}` (`delta=1.5, ep
 | `CZAR_b3_l5` | 1.0135 | -0.0294 | 0.510 | 0.110 | 0.890 | 0.000 | 0.062 | 0.24 | 0.203 | +0.10 | +0.02 | 0/7 | +0.11 | +1.51 |
 | `CZAR_b10_l5` | 1.0141 | -0.0298 | 0.512 | 0.111 | 0.889 | 0.000 | 0.063 | 0.24 | 0.208 | +0.10 | +0.02 | 0/7 | +0.50 | +1.60 |
 | `CZAR_b30_l5` | 1.0144 | -0.0305 | 0.513 | 0.113 | 0.887 | 0.000 | 0.064 | 0.26 | 0.213 | +0.12 | +0.04 | 0/7 | +1.01 | +1.68 |
+| *Original Kinked PKSL CZAR (arXiv:2609.36061)* | | | | | | | | | | | | | | |
+| `PKSL_a1_l5` | 1.0490 | -0.0640 | 0.515 | 0.177 | 0.822 | 0.000 | 0.101 | 0.17 | 0.348 | +0.14 | +0.06 | 0/7 | +7.72 | +5.86 |
+| `PKSL_a0.3_l0.1` | 1.1244 | -0.1351 | 0.512 | 0.262 | 0.733 | 0.005 | 0.145 | 0.11 | 0.507 | +0.14 | +0.05 | 0/7 | +10.55 | +8.78 |
+| `PKSL_a0.05_l0.1` | 1.3251 | -0.3272 | 0.508 | 0.377 | 0.602 | 0.021 | 0.207 | 0.05 | 0.852 | +0.05 | -0.05 | 0/7 | +12.53 | +14.06 |
+| `PKSL_a0.005_l0.1` | 1.8132 | -0.8051 | 0.504 | 0.497 | 0.420 | 0.083 | 0.260 | 0.01 | 1.476 | +0.02 | -0.10 | 0/7 | +14.12 | +21.82 |

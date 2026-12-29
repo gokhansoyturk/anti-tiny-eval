@@ -5,21 +5,27 @@ from __future__ import annotations
 import importlib
 from typing import Any
 
-__version__ = "1.0.2"
+__version__ = "1.1.0"
 
 from .czar_loss import (
     czar_loss_and_derivatives,
     make_lgbm_czar_objective,
+    make_lgbm_pksl_czar_objective,
+    pksl_correlated_beta,
+    pksl_czar_loss_and_derivatives,
+    pksl_initial_bayes_slope,
 )
 from .dv_decomposition import (
     capture_profile_curve,
     dv_decomposition_hac_test,
     dv_decomposition_metrics,
     pointwise_decomposition,
+    power_capture_optimal_scale,
     theorem1_gaussian_analytical,
 )
 from .leakage_audit import (
     batch_independence_test,
+    black_box_batch_hinge_test,
     cross_window_perturbation_test,
     mutant_future_corruption_test,
     non_monotonic_future_corruption_test,
@@ -34,6 +40,7 @@ from .proper_scoring import (
     diebold_mariano_hac_test,
     dispersion_matched_dm_test,
     fz0_loss,
+    hurdle_two_pillar_score,
     lins_concordance_correlation,
     mincer_zarnowitz_diagnostics,
     newey_west_variance,
@@ -116,6 +123,7 @@ __all__ = [
     "balanced_directional_accuracy",
     "batch_independence_test",
     "binary_brier_and_logloss",
+    "black_box_batch_hinge_test",
     "build_causal_features",
     "build_red_team_suite",
     "capture_profile_curve",
@@ -138,15 +146,21 @@ __all__ = [
     "evaluate_four_pillar_protocol",
     "evaluate_legacy_protocols",
     "fz0_loss",
+    "hurdle_two_pillar_score",
     "lins_concordance_correlation",
     "make_lgbm_czar_objective",
+    "make_lgbm_pksl_czar_objective",
     "mincer_zarnowitz_diagnostics",
     "multi_offset_strategy_metrics",
     "mutant_future_corruption_test",
     "newey_west_variance",
     "non_monotonic_future_corruption_test",
     "pesaran_timmermann_test",
+    "pksl_correlated_beta",
+    "pksl_czar_loss_and_derivatives",
+    "pksl_initial_bayes_slope",
     "pointwise_decomposition",
+    "power_capture_optimal_scale",
     "run_protocol_ablation",
     "run_purged_walk_forward",
     "simulate_garch_student_t_multistep_dgp",

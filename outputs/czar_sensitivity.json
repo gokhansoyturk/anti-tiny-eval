@@ -12,6 +12,28 @@
       0.1,
       5.0
     ],
+    "pksl_specs": [
+      {
+        "alpha": 1.0,
+        "reg_lambda": 5.0,
+        "beta_corr": 31.2
+      },
+      {
+        "alpha": 0.3,
+        "reg_lambda": 0.1,
+        "beta_corr": 4.12
+      },
+      {
+        "alpha": 0.05,
+        "reg_lambda": 0.1,
+        "beta_corr": 0.825
+      },
+      {
+        "alpha": 0.005,
+        "reg_lambda": 0.1,
+        "beta_corr": 0.216
+      }
+    ],
     "tickers": [
       "HG=F",
       "CL=F",
@@ -21,13 +43,91 @@
       "BTC-USD",
       "TLT"
     ],
-    "n_trials_uniform": 13,
-    "runtime_sec": 178.93
+    "n_trials_uniform": 17,
+    "mean_homogeneous_pbo_smooth10": 0.3612,
+    "mean_homogeneous_pol_smooth10": 0.449,
+    "mean_homogeneous_pbo_all14": 0.4775,
+    "mean_homogeneous_pol_all14": 0.4633,
+    "runtime_sec": 249.12
+  },
+  "homogeneous_grid_pbo": {
+    "HG=F": {
+      "smooth_10": {
+        "pbo": 0.0429,
+        "prob_oos_loss": 0.0429
+      },
+      "czar_pksl_14": {
+        "pbo": 0.3857,
+        "prob_oos_loss": 0.0714
+      }
+    },
+    "CL=F": {
+      "smooth_10": {
+        "pbo": 0.5857,
+        "prob_oos_loss": 0.7857
+      },
+      "czar_pksl_14": {
+        "pbo": 0.4571,
+        "prob_oos_loss": 0.7286
+      }
+    },
+    "GC=F": {
+      "smooth_10": {
+        "pbo": 0.2143,
+        "prob_oos_loss": 0.8
+      },
+      "czar_pksl_14": {
+        "pbo": 0.2,
+        "prob_oos_loss": 0.7
+      }
+    },
+    "SPY": {
+      "smooth_10": {
+        "pbo": 0.2857,
+        "prob_oos_loss": 0.0
+      },
+      "czar_pksl_14": {
+        "pbo": 0.4571,
+        "prob_oos_loss": 0.1
+      }
+    },
+    "EURUSD=X": {
+      "smooth_10": {
+        "pbo": 0.3714,
+        "prob_oos_loss": 1.0
+      },
+      "czar_pksl_14": {
+        "pbo": 0.5857,
+        "prob_oos_loss": 1.0
+      }
+    },
+    "BTC-USD": {
+      "smooth_10": {
+        "pbo": 0.3429,
+        "prob_oos_loss": 0.0
+      },
+      "czar_pksl_14": {
+        "pbo": 0.4143,
+        "prob_oos_loss": 0.0
+      }
+    },
+    "TLT": {
+      "smooth_10": {
+        "pbo": 0.6857,
+        "prob_oos_loss": 0.5143
+      },
+      "czar_pksl_14": {
+        "pbo": 0.8429,
+        "prob_oos_loss": 0.6429
+      }
+    }
   },
   "summary": [
     {
       "config": "LGBM_MAE",
       "is_czar": false,
+      "is_pksl": false,
+      "alpha": null,
       "beta": null,
       "reg_lambda": null,
       "mae_vs_zero": 1.0078,
@@ -51,6 +151,8 @@
     {
       "config": "LGBM_Pinball",
       "is_czar": false,
+      "is_pksl": false,
+      "alpha": null,
       "beta": null,
       "reg_lambda": null,
       "mae_vs_zero": 1.0047,
@@ -74,6 +176,8 @@
     {
       "config": "TwoPillar_Conditional",
       "is_czar": false,
+      "is_pksl": false,
+      "alpha": null,
       "beta": null,
       "reg_lambda": null,
       "mae_vs_zero": 1.3141,
@@ -97,6 +201,8 @@
     {
       "config": "CZAR_b0_l0.1",
       "is_czar": true,
+      "is_pksl": false,
+      "alpha": null,
       "beta": 0.0,
       "reg_lambda": 0.1,
       "mae_vs_zero": 1.0134,
@@ -120,6 +226,8 @@
     {
       "config": "CZAR_b1_l0.1",
       "is_czar": true,
+      "is_pksl": false,
+      "alpha": null,
       "beta": 1.0,
       "reg_lambda": 0.1,
       "mae_vs_zero": 1.0129,
@@ -143,6 +251,8 @@
     {
       "config": "CZAR_b3_l0.1",
       "is_czar": true,
+      "is_pksl": false,
+      "alpha": null,
       "beta": 3.0,
       "reg_lambda": 0.1,
       "mae_vs_zero": 1.0146,
@@ -166,6 +276,8 @@
     {
       "config": "CZAR_b10_l0.1",
       "is_czar": true,
+      "is_pksl": false,
+      "alpha": null,
       "beta": 10.0,
       "reg_lambda": 0.1,
       "mae_vs_zero": 1.0156,
@@ -189,6 +301,8 @@
     {
       "config": "CZAR_b30_l0.1",
       "is_czar": true,
+      "is_pksl": false,
+      "alpha": null,
       "beta": 30.0,
       "reg_lambda": 0.1,
       "mae_vs_zero": 1.0165,
@@ -212,6 +326,8 @@
     {
       "config": "CZAR_b0_l5",
       "is_czar": true,
+      "is_pksl": false,
+      "alpha": null,
       "beta": 0.0,
       "reg_lambda": 5.0,
       "mae_vs_zero": 1.0125,
@@ -235,6 +351,8 @@
     {
       "config": "CZAR_b1_l5",
       "is_czar": true,
+      "is_pksl": false,
+      "alpha": null,
       "beta": 1.0,
       "reg_lambda": 5.0,
       "mae_vs_zero": 1.0128,
@@ -258,6 +376,8 @@
     {
       "config": "CZAR_b3_l5",
       "is_czar": true,
+      "is_pksl": false,
+      "alpha": null,
       "beta": 3.0,
       "reg_lambda": 5.0,
       "mae_vs_zero": 1.0135,
@@ -281,6 +401,8 @@
     {
       "config": "CZAR_b10_l5",
       "is_czar": true,
+      "is_pksl": false,
+      "alpha": null,
       "beta": 10.0,
       "reg_lambda": 5.0,
       "mae_vs_zero": 1.0141,
@@ -304,6 +426,8 @@
     {
       "config": "CZAR_b30_l5",
       "is_czar": true,
+      "is_pksl": false,
+      "alpha": null,
       "beta": 30.0,
       "reg_lambda": 5.0,
       "mae_vs_zero": 1.0144,
@@ -323,6 +447,106 @@
       "dv_tiny_t_vs_mae": 0.6,
       "dv_over_t_vs_mae": 0.14,
       "mae_t_vs_mae": 1.68
+    },
+    {
+      "config": "PKSL_a1_l5",
+      "is_czar": false,
+      "is_pksl": true,
+      "alpha": 1.0,
+      "beta": 31.2,
+      "reg_lambda": 5.0,
+      "mae_vs_zero": 1.049,
+      "crps_skill": -0.064,
+      "da_evt": 0.5155,
+      "dv_cap_share": 0.1773,
+      "dv_tiny_share": 0.8223,
+      "dv_over_share": 0.0004,
+      "auc_cap": 0.1006,
+      "med_mz_beta": 0.173,
+      "med_disp_r": 0.348,
+      "net_sh4": 0.138,
+      "net_sh8": 0.059,
+      "full_pass_count": 0,
+      "n_assets": 7,
+      "dv_cap_t_vs_mae": 7.72,
+      "dv_tiny_t_vs_mae": -1.22,
+      "dv_over_t_vs_mae": 0.88,
+      "mae_t_vs_mae": 5.86
+    },
+    {
+      "config": "PKSL_a0.3_l0.1",
+      "is_czar": false,
+      "is_pksl": true,
+      "alpha": 0.3,
+      "beta": 4.12,
+      "reg_lambda": 0.1,
+      "mae_vs_zero": 1.1244,
+      "crps_skill": -0.1351,
+      "da_evt": 0.5118,
+      "dv_cap_share": 0.2621,
+      "dv_tiny_share": 0.733,
+      "dv_over_share": 0.0049,
+      "auc_cap": 0.1449,
+      "med_mz_beta": 0.114,
+      "med_disp_r": 0.507,
+      "net_sh4": 0.136,
+      "net_sh8": 0.049,
+      "full_pass_count": 0,
+      "n_assets": 7,
+      "dv_cap_t_vs_mae": 10.55,
+      "dv_tiny_t_vs_mae": -3.77,
+      "dv_over_t_vs_mae": 2.32,
+      "mae_t_vs_mae": 8.78
+    },
+    {
+      "config": "PKSL_a0.05_l0.1",
+      "is_czar": false,
+      "is_pksl": true,
+      "alpha": 0.05,
+      "beta": 0.825,
+      "reg_lambda": 0.1,
+      "mae_vs_zero": 1.3251,
+      "crps_skill": -0.3272,
+      "da_evt": 0.5085,
+      "dv_cap_share": 0.3772,
+      "dv_tiny_share": 0.6023,
+      "dv_over_share": 0.0205,
+      "auc_cap": 0.2067,
+      "med_mz_beta": 0.05,
+      "med_disp_r": 0.852,
+      "net_sh4": 0.05,
+      "net_sh8": -0.051,
+      "full_pass_count": 0,
+      "n_assets": 7,
+      "dv_cap_t_vs_mae": 12.53,
+      "dv_tiny_t_vs_mae": -6.22,
+      "dv_over_t_vs_mae": 4.9,
+      "mae_t_vs_mae": 14.06
+    },
+    {
+      "config": "PKSL_a0.005_l0.1",
+      "is_czar": false,
+      "is_pksl": true,
+      "alpha": 0.005,
+      "beta": 0.216,
+      "reg_lambda": 0.1,
+      "mae_vs_zero": 1.8132,
+      "crps_skill": -0.8051,
+      "da_evt": 0.5044,
+      "dv_cap_share": 0.497,
+      "dv_tiny_share": 0.4201,
+      "dv_over_share": 0.0828,
+      "auc_cap": 0.2602,
+      "med_mz_beta": 0.014,
+      "med_disp_r": 1.476,
+      "net_sh4": 0.016,
+      "net_sh8": -0.096,
+      "full_pass_count": 0,
+      "n_assets": 7,
+      "dv_cap_t_vs_mae": 14.12,
+      "dv_tiny_t_vs_mae": -9.23,
+      "dv_over_t_vs_mae": 9.22,
+      "mae_t_vs_mae": 21.82
     }
   ]
 }

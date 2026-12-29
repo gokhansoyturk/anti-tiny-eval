@@ -32,10 +32,12 @@ with the Layer-Cake identity $\text{AUC}_{\text{cap}}(\tau) = \int_0^1 \mathbb{P
 
 ## Four Pillars
 
-1. **P1 — Causal Leakage Invariance:** Non-monotonic future-corruption mutant (`non_monotonic_future_corruption_test`, inverting/shuffling future log-returns, `max_diff <= 1e-6`) and adjacent/distant cross-window perturbation mutant (`cross_window_perturbation_test`, perturbing `W_1` and `W_{B-1}` by `10×`, `max_diff <= 1e-5`).
-2. **P2 — Strictly Proper Probabilistic & Timing Calibration:** Quantile monotonicity (`<= 0.001`), binomial `PI80` (`[0.65, 0.93]`), `CRPS Skill >= -0.02`, phase-shifted `Christoffersen CCp >= 0.001`, `Clark–West HAC`, `Balanced DA >= 0.48` / sign-collapse guard, and `Brier Skill > 0` (in `actionable` mode), all evaluated unconditionally over the full sample.
+1. **P1 — Causal Leakage Invariance:** Non-monotonic future-corruption mutant (`non_monotonic_future_corruption_test`, inverting/shuffling future log-returns, `max_diff <= 1e-6`), adjacent/distant cross-window perturbation mutant (`cross_window_perturbation_test`, perturbing `W_1` and `W_{B-1}` by `10×`, `max_diff <= 1e-5`), and the `v1.1.0` Tier-0 model-agnostic boundary-hinge screen (`black_box_batch_hinge_test`, catching `7/7` contiguous `Chronos-3` leaks with `2/70` clean false positives).
+2. **P2 — Strictly Proper Probabilistic & Timing Calibration:** Quantile monotonicity (`<= 0.001`), binomial `PI80` (`[0.65, 0.93]`), `CRPS Skill >= -0.02` (supporting equal or probability-domain trapezoidal quadrature), phase-shifted Cauchy-combined `Christoffersen CCp >= 0.001` (`CCT`, Liu & Xie, 2020), `Clark–West HAC`, `Balanced DA >= 0.48` / sign-collapse guard, and `Brier Skill > 0` (in `actionable` mode), all evaluated unconditionally over the full sample.
 3. **P3 — Zero-Parameter `DV` Decomposition & Excess-Shrinkage Guard:** Separates Type I (rational Bayes) from Type II (pathological) shrinkage via `(corr, dispersion_ratio, mz_beta)` in `unconditional` mode, caps overshoot at `dv_overshoot_share <= 0.30`, and enforces `(dv_capture_share, dv_tiny_illusion_share, dv_overshoot_share, auc_cap)` in `actionable` mode.
-4. **P4 — Multi-Offset Post-Cost Utility & Overfitting Defense:** Non-overlapping `H`-offset net Sharpe (`4 bp` one-way cost), `2`-half IC sign consistency, `DSR` (Bailey & López de Prado, 2014), and `CSCV PBO` (Bailey et al., 2017).
+4. **P4 — Multi-Offset Post-Cost Utility & Overfitting Defense:** Non-overlapping `H`-offset net Sharpe (`4 bp` one-way cost), `2`-half IC sign consistency, `DSR` (Bailey & López de Prado, 2014; Pearson kurtosis, null trial variance `1/n_eff`), and homogeneous-grid `CSCV PBO` (Bailey et al., 2017).
+
+Key `v1.1.0` library additions include `power_capture_optimal_scale` (Proposition 4), `hurdle_two_pillar_score` (indicator-localized two-pillar Bregman score), `pksl_correlated_beta` / `pksl_czar_loss_and_derivatives` / `make_lgbm_pksl_czar_objective` / `pksl_initial_bayes_slope` (Proposition 5 exact kinked PKSL CZAR comparison), and `black_box_batch_hinge_test` (Tier-0 drift-controlled cyclic-shift permutation screen).
 
 ## Installation
 
@@ -95,7 +97,7 @@ print(f"Admitted={result.passed}, pillars={result.pillar_passed}")
 ```text
 anti-tiny-eval/
 ├── src/anti_tiny_eval/     # Core library, CZAR-style convex loss, causal features, leakage mutants & walk-forward engine
-├── tests/                  # Algebraic, derivative, price-level/rank-only leakage, cross-window & 12-model red-team tests (23/23)
+├── tests/                  # Algebraic, Prop. 4–5, PKSL, black-box hinge, leakage & 12-model red-team tests (31/31)
 ├── experiments/            # Monte Carlo, 12-model red-team, 7-asset ML/macro, CZAR, Chronos-2/3, TimesFM-2.5, panel MCS, ±20% audit & figures
 ├── data_cache/             # Cached OHLCV CSVs (HG=F, CL=F, GC=F, SPY, EURUSD=X, BTC-USD, TLT)
 ├── outputs/
@@ -104,8 +106,8 @@ anti-tiny-eval/
 │   └── *.json, table*.*    # Results & Markdown/LaTeX Tables (Prop. 1-2, red-team, cross-asset, CZAR, unified TSFM, panel MCS, ±20% sensitivity)
 └── paper/
     ├── main.tex            # Self-contained Overleaf/arXiv manuscript (Sections 1-9 + Appendices A-B)
-    ├── main.pdf            # Compiled 24-page camera-ready PDF (3.64 MB, 0 errors, 0 BibTeX/LaTeX/Overfull warnings)
-    ├── references.bib      # Live-verified BibTeX bibliography (34 entries, 0 warnings)
+    ├── main.pdf            # Compiled 28-page camera-ready PDF (3.87 MB, 0 errors, 0 BibTeX/Overfull/non-font warnings)
+    ├── references.bib      # Live-verified BibTeX bibliography (38 entries, 0 warnings)
     ├── tables/             # 12 sanitized single-column-safe LaTeX tables copied by build_overleaf_bundle.py
     ├── figures/            # 11 PNG figures (fig1..fig11) copied by build_overleaf_bundle.py
     ├── build_overleaf_bundle.py # Builds paper/overleaf_bundle.zip on demand (gitignored)
@@ -147,7 +149,7 @@ If you use the software or evaluation protocol, please cite the archived reposit
   author  = {Soyt{\"u}rk, G{\"o}khan},
   title   = {anti-tiny-eval: Zero-Parameter Directional Value Decomposition and Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts},
   year    = {2026},
-  version = {1.0.2},
+  version = {1.1.0},
   doi     = {10.5281/zenodo.25667136},
   url     = {https://github.com/gokhansoyturk/anti-tiny-eval},
   license = {MIT}

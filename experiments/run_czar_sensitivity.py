@@ -1,8 +1,12 @@
-"""Experiment 3A: Non-strawman CZAR hyperparameter & regularization Pareto sweep.
+"""Experiment 3A: Smooth five-axiom CZAR & exact kinked PKSL CZAR sensitivity sweep.
 
-Evaluates LGBM_CZAR across beta in {0, 1, 3, 10, 30} x reg_lambda in {0.1, 5.0}
-plus baselines LGBM_MAE, LGBM_Pinball, and TwoPillar_Conditional across all 7
-cached real assets at H=5D using identical double-H purged walk-forward folds.
+Evaluates smooth C^2 CZAR-style LGBM across beta in {0, 1, 3, 10, 30} x reg_lambda
+in {0.1, 5.0} AND exact original kinked C^0 PKSL CZAR (Pfeffer et al., 2026;
+arXiv:2609.36061) across alpha in {1.0, 0.3, 0.05, 0.005} (correlated beta*(alpha))
+vs. LGBM_MAE, LGBM_Pinball, and TwoPillar_Conditional across all 7 cached real
+assets at H=5D using identical double-H purged walk-forward folds and uniform
+N_trials=17. Also reports homogeneous-grid CSCV PBO and Bailey et al. (2017)
+Eq. 12 probability of OOS loss.
 
 Outputs:
   - outputs/czar_sensitivity.json
@@ -16,6 +20,7 @@ import math
 import sys
 import time
 import warnings
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -41,7 +46,9 @@ from anti_tiny_eval import (  # noqa: E402
     dv_decomposition_hac_test,
     evaluate_four_pillar_protocol,
     make_lgbm_czar_objective,
+    make_lgbm_pksl_czar_objective,
     multi_offset_strategy_metrics,
+    pksl_correlated_beta,
     run_purged_walk_forward,
 )
 from anti_tiny_eval.benchmark_models import QUANTILES, _apply_point_split_cqr  # noqa: E402
@@ -49,10 +56,44 @@ from anti_tiny_eval.proper_scoring import newey_west_variance  # noqa: E402
 
 BETAS: tuple[float, ...] = (0.0, 1.0, 3.0, 10.0, 30.0)
 REG_LAMBDAS: tuple[float, ...] = (0.1, 5.0)
+# (alpha, reg_lambda) for exact kinked PKSL CZAR (Pfeffer et al., 2026)
+PKSL_SPECS: tuple[tuple[float, float], ...] = ((1.0, 5.0), (0.3, 0.1), (0.05, 0.1), (0.005, 0.1))
 HORIZON = 5
 MIN_TRAIN = 750
 STEP = 125
 CAL_FRAC = 0.20
+
+
+def _cscv_pbo_and_loss_prob(returns_matrix: np.ndarray, n_blocks: int = 8) -> dict[str, float]:
+    """Compute CSCV PBO and Bailey et al. (2017) Eq. 12 probability of OOS loss."""
+    mat_in = np.asarray(returns_matrix, dtype=np.float64)
+    t_len, n_models = mat_in.shape
+    if n_blocks < 4 or (n_blocks % 2) != 0 or t_len < n_blocks * 4 or n_models < 3:
+        return {"pbo": float("nan"), "prob_oos_loss": float("nan")}
+    trim = (t_len // n_blocks) * n_blocks
+    blocks = np.array_split(mat_in[:trim], n_blocks, axis=0)
+    half = n_blocks // 2
+    under_med = 0
+    oos_loss = 0
+    total = 0
+    for is_idx in combinations(range(n_blocks), half):
+        oos_idx = [i for i in range(n_blocks) if i not in is_idx]
+        is_r = np.concatenate([blocks[i] for i in is_idx], axis=0)
+        oos_r = np.concatenate([blocks[i] for i in oos_idx], axis=0)
+        is_sr = np.mean(is_r, axis=0) / np.maximum(np.std(is_r, axis=0), 1e-8)
+        oos_sr = np.mean(oos_r, axis=0) / np.maximum(np.std(oos_r, axis=0), 1e-8)
+        best_m = int(np.argmax(is_sr))
+        rank = float(np.mean(oos_sr <= oos_sr[best_m]))
+        if rank < 0.5:
+            under_med += 1
+        if float(oos_sr[best_m]) < 0.0:
+            oos_loss += 1
+        total += 1
+    denom = max(total, 1)
+    return {
+        "pbo": round(float(under_med / denom), 4),
+        "prob_oos_loss": round(float(oos_loss / denom), 4),
+    }
 
 
 def _paired_mae_t(y: np.ndarray, yhat_ref: np.ndarray, yhat_alt: np.ndarray, nlags: int = 4) -> float:
@@ -67,8 +108,12 @@ def _run_czar_variant(
     df_feat,
     ticker: str,
     annual_days: float,
-    beta: float,
-    reg_lambda: float,
+    *,
+    obj_kind: str = "smooth",
+    beta: float = 3.0,
+    alpha: float = 1.0,
+    reg_lambda: float = 5.0,
+    total_trials: int = 17,
     seed: int = 42,
 ) -> ForecastBundle:
     cols = list(FEATURE_COLS)
@@ -79,7 +124,15 @@ def _run_czar_variant(
     z_all = y_all / sigma_all
     n = len(clean)
 
-    czar_obj = make_lgbm_czar_objective(beta=beta, delta=1.5, eps_div=0.05)
+    if obj_kind == "smooth":
+        custom_obj = make_lgbm_czar_objective(beta=beta, delta=1.5, eps_div=0.05)
+        label = f"CZAR_b{beta:g}_l{reg_lambda:g}"
+    elif obj_kind == "pksl":
+        custom_obj = make_lgbm_pksl_czar_objective(alpha=alpha)
+        label = f"PKSL_a{alpha:g}_l{reg_lambda:g}"
+    else:
+        raise ValueError(f"Unknown obj_kind: {obj_kind}")
+
     ys, ps, ss, qs, qrs = [], [], [], [], []
     fold_idx = 0
     with warnings.catch_warnings():
@@ -110,7 +163,7 @@ def _run_czar_variant(
             q_ref_oos = np.sort(sig_oos[:, None] * q_ref_z[None, :], axis=1)
 
             reg = lgb.LGBMRegressor(
-                objective=czar_obj,
+                objective=custom_obj,
                 n_estimators=50,
                 max_depth=3,
                 num_leaves=7,
@@ -137,7 +190,6 @@ def _run_czar_variant(
             qrs.append(q_ref_oos)
             fold_idx += 1
 
-    label = f"CZAR_b{beta:g}_l{reg_lambda:g}"
     return ForecastBundle(
         name=f"{ticker}_5D_{label}",
         y=np.concatenate(ys),
@@ -148,7 +200,7 @@ def _run_czar_variant(
         quantiles=QUANTILES,
         q_ref=np.vstack(qrs),
         target_mode="unconditional",
-        n_trials=len(BETAS) * len(REG_LAMBDAS) + 3,
+        n_trials=total_trials,
         cost_bps=4.0,
         annualisation_days=annual_days,
     )
@@ -160,10 +212,13 @@ def main() -> int:
     tickers = list(ASSET_PANEL.keys())
 
     # Map config_name -> list of per-asset summaries
-    configs: list[str] = [f"CZAR_b{b:g}_l{l:g}" for l in REG_LAMBDAS for b in BETAS]
+    smooth_configs: list[str] = [f"CZAR_b{b:g}_l{l:g}" for l in REG_LAMBDAS for b in BETAS]
+    pksl_configs: list[str] = [f"PKSL_a{a:g}_l{l:g}" for a, l in PKSL_SPECS]
     ref_models = ("LGBM_MAE", "LGBM_Pinball", "TwoPillar_Conditional")
-    all_keys = list(ref_models) + configs
+    all_keys = list(ref_models) + smooth_configs + pksl_configs
+    total_trials = len(ref_models) + len(smooth_configs) + len(pksl_configs)
     per_cfg: dict[str, list[dict[str, Any]]] = {k: [] for k in all_keys}
+    homo_grid_pbo: dict[str, dict[str, dict[str, float]]] = {}
 
     for tk in tickers:
         meta = ASSET_PANEL[tk]
@@ -185,8 +240,7 @@ def main() -> int:
         )
         mae_b = ref_bundles["LGBM_MAE"]
 
-        # Record baselines with IDENTICAL n_trials=13 as CZAR variants (fair DSR!)
-        total_trials = len(BETAS) * len(REG_LAMBDAS) + len(ref_models)
+        # Record baselines with IDENTICAL n_trials=17 as all CZAR & PKSL variants (fair DSR!)
         for m in ref_models:
             b = ref_bundles[m]
             b.n_trials = total_trials
@@ -208,15 +262,24 @@ def main() -> int:
                 }
             )
 
-        # Record all 10 CZAR variants
+        smooth_r0_cols: list[np.ndarray] = []
+        pksl_r0_cols: list[np.ndarray] = []
+
+        # Record all 10 smooth CZAR-style variants
         for lam in REG_LAMBDAS:
             for beta in BETAS:
                 ck = f"CZAR_b{beta:g}_l{lam:g}"
-                b = _run_czar_variant(df_feat, tk, ann, beta=beta, reg_lambda=lam, seed=42)
+                b = _run_czar_variant(
+                    df_feat, tk, ann, obj_kind="smooth", beta=beta, reg_lambda=lam, total_trials=total_trials, seed=42
+                )
                 fp = evaluate_four_pillar_protocol(b)
+                mo4 = multi_offset_strategy_metrics(
+                    b.y, b.yhat, b.sigma, horizon=HORIZON, cost_bps=4.0, annualisation_days=ann
+                )
                 mo8 = multi_offset_strategy_metrics(
                     b.y, b.yhat, b.sigma, horizon=HORIZON, cost_bps=8.0, annualisation_days=ann
                 )
+                smooth_r0_cols.append(mo4["offset_returns"][0])
                 hac = dv_decomposition_hac_test(mae_b.y, mae_b.yhat, b.yhat, sigma=mae_b.sigma, tau=1.0, nlags=4)
                 per_cfg[ck].append(
                     {
@@ -230,18 +293,68 @@ def main() -> int:
                         "mae_t": _paired_mae_t(mae_b.y, mae_b.yhat, b.yhat, nlags=4),
                     }
                 )
-        print(f"  Completed CZAR sweep for {tk}", flush=True)
+
+        # Record all 4 exact kinked PKSL CZAR variants
+        for alpha_v, lam_v in PKSL_SPECS:
+            pk = f"PKSL_a{alpha_v:g}_l{lam_v:g}"
+            b = _run_czar_variant(
+                df_feat, tk, ann, obj_kind="pksl", alpha=alpha_v, reg_lambda=lam_v, total_trials=total_trials, seed=42
+            )
+            fp = evaluate_four_pillar_protocol(b)
+            mo4 = multi_offset_strategy_metrics(
+                b.y, b.yhat, b.sigma, horizon=HORIZON, cost_bps=4.0, annualisation_days=ann
+            )
+            mo8 = multi_offset_strategy_metrics(
+                b.y, b.yhat, b.sigma, horizon=HORIZON, cost_bps=8.0, annualisation_days=ann
+            )
+            pksl_r0_cols.append(mo4["offset_returns"][0])
+            hac = dv_decomposition_hac_test(mae_b.y, mae_b.yhat, b.yhat, sigma=mae_b.sigma, tau=1.0, nlags=4)
+            per_cfg[pk].append(
+                {
+                    "ticker": tk,
+                    "passed": bool(fp.passed),
+                    "metrics": fp.metrics,
+                    "net_sh8": float(mo8["mean_net_sharpe"]),
+                    "dv_cap_t": float(hac["dv_cap"]["t_stat"]),
+                    "dv_tiny_t": float(hac["dv_tiny"]["t_stat"]),
+                    "dv_over_t": float(hac["dv_over"]["t_stat"]),
+                    "mae_t": _paired_mae_t(mae_b.y, mae_b.yhat, b.yhat, nlags=4),
+                }
+            )
+
+        mat_sm = np.column_stack(smooth_r0_cols)
+        mat_all14 = np.column_stack(smooth_r0_cols + pksl_r0_cols)
+        homo_grid_pbo[tk] = {
+            "smooth_10": _cscv_pbo_and_loss_prob(mat_sm, n_blocks=8),
+            "czar_pksl_14": _cscv_pbo_and_loss_prob(mat_all14, n_blocks=8),
+        }
+        print(
+            f"  Completed CZAR+PKSL sweep for {tk:8s} | "
+            f"PBO(10)={homo_grid_pbo[tk]['smooth_10']['pbo']:.3f} "
+            f"(PoL={homo_grid_pbo[tk]['smooth_10']['prob_oos_loss']:.3f}) | "
+            f"PBO(14)={homo_grid_pbo[tk]['czar_pksl_14']['pbo']:.3f} "
+            f"(PoL={homo_grid_pbo[tk]['czar_pksl_14']['prob_oos_loss']:.3f})",
+            flush=True,
+        )
 
     summary_rows: list[dict[str, Any]] = []
     for key in all_keys:
         recs = per_cfg[key]
         is_czar = key.startswith("CZAR_")
-        beta_v = float(key.split("_b")[1].split("_l")[0]) if is_czar else None
-        lam_v = float(key.split("_l")[1]) if is_czar else None
+        is_pksl = key.startswith("PKSL_")
+        beta_v = (
+            float(key.split("_b")[1].split("_l")[0])
+            if is_czar
+            else (round(pksl_correlated_beta(float(key.split("_a")[1].split("_l")[0])), 3) if is_pksl else None)
+        )
+        alpha_v = float(key.split("_a")[1].split("_l")[0]) if is_pksl else None
+        lam_v = float(key.split("_l")[1]) if (is_czar or is_pksl) else None
         summary_rows.append(
             {
                 "config": key,
                 "is_czar": is_czar,
+                "is_pksl": is_pksl,
+                "alpha": alpha_v,
                 "beta": beta_v,
                 "reg_lambda": lam_v,
                 "mae_vs_zero": round(float(np.mean([r["metrics"]["mae_vs_zero"] for r in recs])), 4),
@@ -264,23 +377,37 @@ def main() -> int:
             }
         )
 
+    pbo_10_mean = round(float(np.mean([v["smooth_10"]["pbo"] for v in homo_grid_pbo.values()])), 4)
+    pol_10_mean = round(float(np.mean([v["smooth_10"]["prob_oos_loss"] for v in homo_grid_pbo.values()])), 4)
+    pbo_14_mean = round(float(np.mean([v["czar_pksl_14"]["pbo"] for v in homo_grid_pbo.values()])), 4)
+    pol_14_mean = round(float(np.mean([v["czar_pksl_14"]["prob_oos_loss"] for v in homo_grid_pbo.values()])), 4)
+
     payload = {
         "metadata": {
             "horizon": HORIZON,
             "betas": list(BETAS),
             "reg_lambdas": list(REG_LAMBDAS),
+            "pksl_specs": [{"alpha": a, "reg_lambda": l, "beta_corr": round(pksl_correlated_beta(a), 3)} for a, l in PKSL_SPECS],
             "tickers": tickers,
-            "n_trials_uniform": len(BETAS) * len(REG_LAMBDAS) + len(ref_models),
+            "n_trials_uniform": total_trials,
+            "mean_homogeneous_pbo_smooth10": pbo_10_mean,
+            "mean_homogeneous_pol_smooth10": pol_10_mean,
+            "mean_homogeneous_pbo_all14": pbo_14_mean,
+            "mean_homogeneous_pol_all14": pol_14_mean,
             "runtime_sec": round(time.perf_counter() - t0, 2),
         },
+        "homogeneous_grid_pbo": homo_grid_pbo,
         "summary": summary_rows,
     }
     (OUT_DIR / "czar_sensitivity.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     md = [
-        "# Table 6 — Non-Strawman CZAR Sensitivity Sweep (7 Assets, H=5D)",
+        f"# Table 6 — Smooth CZAR-Style & Exact Kinked PKSL CZAR Sensitivity Sweep (7 Assets, H=5D, N_trials={total_trials})",
         "",
-        "Sweeps `beta in {0, 1, 3, 10, 30}` × `reg_lambda in {0.1, 5.0}` (`delta=1.5, eps_div=0.05`) vs. `LGBM_MAE`, `LGBM_Pinball`, and `TwoPillar_Conditional`.",
+        "Sweeps smooth `C^2` surrogate (`beta in {0, 1, 3, 10, 30}` x `reg_lambda in {0.1, 5.0}`, `delta=1.5, eps_div=0.05`) "
+        "and exact original kinked `C^0` PKSL CZAR (`arXiv:2609.36061`, `alpha in {1.0, 0.3, 0.05, 0.005}` with correlated `beta*(alpha)`) "
+        "vs. `LGBM_MAE`, `LGBM_Pinball`, and `TwoPillar_Conditional`. "
+        f"Homogeneous-grid CSCV PBO (PoL): Smooth-10 mean `{pbo_10_mean:.3f}` (`{pol_10_mean:.3f}`), All-14 mean `{pbo_14_mean:.3f}` (`{pol_14_mean:.3f}`).",
         "",
         "| Config | MAE/0 | CRPS Sk | DA_evt | Cap Sh | Tiny Sh | Over Sh | AUC_cap | Med β | Med disp | Sh4 | Sh8 | 4P (/7) | t(DV_cap) | t(MAE) |",
         "|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -289,7 +416,7 @@ def main() -> int:
         "% Auto-generated by experiments/run_czar_sensitivity.py",
         "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{CZAR hyperparameter sensitivity sweep ($\\beta \\in \\{0,1,3,10,30\\}$, $\\lambda \\in \\{0.1,5.0\\}$; $N_{\\text{trials}}=13$ uniformly across all rows) averaged across 7 assets at $H=5$D.}",
+        f"\\caption{{Smooth five-axiom \\texttt{{CZAR}}-style ($\\beta \\in \\{{0,1,3,10,30\\}}$, $\\lambda \\in \\{{0.1,5.0\\}}$) and exact original kinked \\texttt{{PKSL CZAR}} ($\\alpha \\in \\{{1.0,0.3,0.05,0.005\\}}$, correlated $\\beta^*(\\alpha)$; \\citealt{{pfeffer2026czar}}) sweep at uniform $N_{{\\text{{trials}}}}={total_trials}$ averaged across 7 assets ($H=5$D). Homogeneous-grid mean CSCV PBO (PoL): Smooth-10 $= {pbo_10_mean:.3f}$ ({pol_10_mean:.3f}), All-14 $= {pbo_14_mean:.3f}$ ({pol_14_mean:.3f}).}}",
         "\\label{tab:czar_sensitivity}",
         "\\small",
         "\\begin{tabular}{lrrrrrrrrrrr}",
@@ -297,7 +424,12 @@ def main() -> int:
         "Config & MAE/0 & CRPS Sk & Cap Sh. & Tiny Sh. & Over Sh. & AUC$_{\\text{cap}}$ & Med $\\beta$ & Sh4 & 4P & $t$(Cap) & $t$(MAE) \\\\",
         "\\midrule",
     ]
+    inserted_pksl_sep = False
     for r in summary_rows:
+        if r["is_pksl"] and not inserted_pksl_sep:
+            inserted_pksl_sep = True
+            tex.append("\\midrule")
+            md.append("| *Original Kinked PKSL CZAR (arXiv:2609.36061)* | | | | | | | | | | | | | | |")
         md.append(
             f"| `{r['config']}` | {r['mae_vs_zero']:.4f} | {r['crps_skill']:+.4f} "
             f"| {r['da_evt']:.3f} | {r['dv_cap_share']:.3f} | {r['dv_tiny_share']:.3f} "

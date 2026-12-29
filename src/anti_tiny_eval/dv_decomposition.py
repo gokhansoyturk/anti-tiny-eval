@@ -6,7 +6,7 @@ import math
 from typing import Any, Optional
 
 import numpy as np
-from scipy import integrate, stats
+from scipy import integrate, optimize, stats
 
 from .proper_scoring import newey_west_variance
 from .volatility import standardize_by_vol
@@ -181,7 +181,7 @@ def _classify_shrinkage_regime(
     mz_beta: float,
     dv_overshoot_share: float,
 ) -> str:
-    if dispersion_ratio > 2.0 or dv_overshoot_share > 0.45:
+    if dispersion_ratio > 2.0 or dv_overshoot_share > 0.30:
         return "OVER_DISPERSED"
     if corr <= 0.02 and dispersion_ratio < 0.25:
         return "ZERO_SKILL_SHRINKAGE"
@@ -495,4 +495,102 @@ def theorem1_gaussian_analytical(
         "noise_real_hit_prob": noise_rh,
         "noise_tiny_false_hit_prob": noise_tiny,
         "noise_expected_x": noise_exp_x,
+    }
+
+
+def power_capture_optimal_scale(
+    p: float = 1.0,
+    dist: str = "normal",
+    df: float = 5.0,
+    tau: float = 0.0,
+) -> dict[str, float]:
+    """Compute Bayes-optimal scale ``kappa*`` maximizing ``E[|Z|^p * X(Z, kappa) | |Z| >= tau]``.
+
+    Evaluates a symmetric unit-variance distribution (``"normal"`` or ``"student_t"``
+    with ``df > max(p, 2.0)``) over the positive open branch ``kappa > tau``,
+    alongside the generalized proportional hazard ``H_p(kappa*)`` (uniqueness
+    criterion ``H_p > 1``) and zero-SNR truncated conditional excursion
+    ``theta+ = E[Z | Z > 0]``.
+    """
+    p_val = float(p)
+    tau_val = float(tau)
+    df_val = float(df)
+    if p_val < 0.0:
+        raise ValueError(f"p must be non-negative, got {p_val}")
+    if tau_val < 0.0:
+        raise ValueError(f"tau must be non-negative, got {tau_val}")
+
+    dist_key = str(dist).lower()
+    if dist_key == "normal":
+        dist_obj = stats.norm(loc=0.0, scale=1.0)
+    elif dist_key == "student_t":
+        min_df = max(p_val, 2.0)
+        if df_val <= min_df:
+            raise ValueError(
+                f"student_t requires df > max(p, 2.0) ({min_df}) for unit-variance scaling, got {df_val}"
+            )
+        t_scale = math.sqrt((df_val - 2.0) / df_val)
+        dist_obj = stats.t(df=df_val, loc=0.0, scale=t_scale)
+    else:
+        raise ValueError(f"Unsupported distribution '{dist}'; expected 'normal' or 'student_t'")
+
+    # Denominator P(|Z| >= tau) = 2 * P(Z >= tau) for symmetric Z
+    p_event = float(2.0 * dist_obj.sf(tau_val))
+    if p_event <= 1e-15:
+        raise ValueError(f"Event probability too small for tau={tau_val}")
+
+    def _tail_integral(k: float) -> float:
+        val, _ = integrate.quad(
+            lambda z: (z ** (p_val - 1.0)) * float(dist_obj.pdf(z)),
+            k,
+            np.inf,
+            epsabs=1e-11,
+            epsrel=1e-9,
+            limit=200,
+        )
+        return float(val)
+
+    def _expected_obj(k: float) -> float:
+        if k <= 1e-12:
+            return 0.0
+        part_over, _ = integrate.quad(
+            lambda z: (z ** (p_val + 1.0)) * float(dist_obj.pdf(z)),
+            tau_val,
+            k,
+            epsabs=1e-11,
+            epsrel=1e-9,
+            limit=200,
+        )
+        part_under = _tail_integral(k)
+        return float((part_over / k + k * part_under) / p_event)
+
+    lo = max(tau_val, 1e-4)
+    hi = max(lo + 4.0, 10.0)
+    res = optimize.minimize_scalar(
+        lambda k: -_expected_obj(float(k)),
+        bounds=(lo, hi),
+        method="bounded",
+        options={"xatol": 1e-8},
+    )
+    k_star = float(res.x)
+    val_star = float(-res.fun)
+    tail_star = _tail_integral(k_star)
+    haz_star = float((k_star ** p_val) * float(dist_obj.pdf(k_star)) / max(tail_star, 1e-15))
+    theta_pos, _ = integrate.quad(
+        lambda z: z * float(dist_obj.pdf(z)),
+        0.0,
+        np.inf,
+        epsabs=1e-11,
+        epsrel=1e-9,
+        limit=200,
+    )
+    return {
+        "p": p_val,
+        "dist": dist_key,
+        "df": df_val,
+        "tau": tau_val,
+        "kappa_star": k_star,
+        "expected_power_capture": val_star,
+        "hazard_at_opt": haz_star,
+        "theta_pos_zero_snr": float(2.0 * theta_pos),
     }

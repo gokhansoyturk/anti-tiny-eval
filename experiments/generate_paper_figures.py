@@ -180,7 +180,7 @@ def plot_fig1_shrinkage_paradox(t1_data: dict) -> None:
     )
     ax2_r.set_ylabel("MAE / Naive Zero", color=OI_ORANGE)
     ax2_r.tick_params(axis="y", colors=OI_ORANGE)
-    ax2_r.set_ylim(0.92, 2.35)
+    ax2_r.set_ylim(0.92, 3.12)
     ax2.grid(True, alpha=0.6)
 
     h1, l1 = ax2.get_legend_handles_labels()
