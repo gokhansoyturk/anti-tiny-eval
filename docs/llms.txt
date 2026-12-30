@@ -1,0 +1,60 @@
+# anti-tiny-eval
+
+> Four-Pillar Admissibility Protocol and exact zero-parameter Blaskowitz-Herwartz Directional Value (DV) decomposition for low-SNR financial forecast evaluation.
+
+- Package: `anti-tiny-eval` (Python >= 3.10, core deps: `numpy>=1.24`, `scipy>=1.11`)
+- Version: `1.1.1`
+- License: MIT
+- PyPI: https://pypi.org/project/anti-tiny-eval/
+- Docs: https://gokhansoyturk.github.io/anti-tiny-eval/
+- Repo: https://github.com/gokhansoyturk/anti-tiny-eval
+- Paper (SSRN 7869918): https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918
+- Archive (Zenodo): https://doi.org/10.5281/zenodo.25667136
+
+## Installation
+
+```bash
+pip install anti-tiny-eval
+pip install "anti-tiny-eval[experiments]"  # pandas, sklearn, lightgbm, torch, matplotlib, seaborn, yfinance
+```
+
+## Guides
+
+- [Home](index.md)
+- [Quickstart](guide/quickstart.md)
+- [Four-Pillar Protocol](guide/four-pillars.md)
+- [DV Decomposition & Theory](guide/dv-decomposition.md)
+- [Leakage Auditing](guide/leakage-auditing.md)
+- [CZAR Loss & Benchmarks](guide/czar-and-benchmarks.md)
+- [Paper & Citation](paper.md)
+- [Changelog](changelog.md)
+
+## Quickstart
+
+```python
+import numpy as np
+from anti_tiny_eval import ForecastBundle, dv_decomposition_metrics, evaluate_four_pillar_protocol
+
+rng = np.random.default_rng(42)
+y = rng.normal(0.0, 0.02, size=500)
+yhat = 0.05 * y
+sigma = np.full_like(y, 0.02)
+
+dv = dv_decomposition_metrics(y, yhat, sigma=sigma, tau=1.0)
+result = evaluate_four_pillar_protocol(
+    ForecastBundle(name="example", y=y, yhat=yhat, sigma=sigma, horizon=5, target_mode="unconditional")
+)
+```
+
+## Public API Index (10 modules, 54 symbols)
+
+- `anti_tiny_eval.protocol`: `ALL_PILLARS`, `ForecastBundle`, `ProtocolConfig`, `ProtocolResult`, `evaluate_four_pillar_protocol`, `evaluate_legacy_protocols`, `run_protocol_ablation`
+- `anti_tiny_eval.dv_decomposition`: `pointwise_decomposition`, `capture_profile_curve`, `dv_decomposition_metrics`, `dv_decomposition_hac_test`, `theorem1_gaussian_analytical`, `power_capture_optimal_scale`
+- `anti_tiny_eval.proper_scoring`: `newey_west_variance`, `crps_from_quantiles`, `crps_skill`, `winkler_interval_score`, `winkler_skill`, `fz0_loss`, `christoffersen_cc_test`, `diebold_mariano_hac_test`, `dispersion_matched_dm_test`, `clark_west_hac_test`, `pesaran_timmermann_test`, `balanced_directional_accuracy`, `mincer_zarnowitz_diagnostics`, `lins_concordance_correlation`, `binary_brier_and_logloss`, `hurdle_two_pillar_score`
+- `anti_tiny_eval.leakage_audit`: `mutant_future_corruption_test`, `batch_independence_test`, `non_monotonic_future_corruption_test`, `cross_window_perturbation_test`, `black_box_batch_hinge_test`
+- `anti_tiny_eval.utility_overfit`: `certainty_equivalent_return_bps`, `multi_offset_strategy_metrics`, `deflated_sharpe_ratio`, `cscv_pbo`, `two_half_ic_consistency`
+- `anti_tiny_eval.czar_loss`: `czar_loss_and_derivatives`, `make_lgbm_czar_objective`, `pksl_correlated_beta`, `pksl_czar_loss_and_derivatives`, `make_lgbm_pksl_czar_objective`, `pksl_initial_bayes_slope`
+- `anti_tiny_eval.volatility`: `causal_ewma_horizon_vol`, `causal_settled_horizon_vol`, `standardize_by_vol`
+- `anti_tiny_eval.red_team`: `DEFAULT_QUANTILES`, `simulate_gaussian_signal_dgp`, `simulate_garch_student_t_multistep_dgp`, `simulate_red_team_dgp`, `build_red_team_suite`
+- `anti_tiny_eval.market_features` (`[experiments]`): `ASSET_PANEL`, `FEATURE_COLS`, `download_or_load_asset`, `build_causal_features`
+- `anti_tiny_eval.benchmark_models` (`[experiments]`): `MODEL_NAMES`, `run_purged_walk_forward`

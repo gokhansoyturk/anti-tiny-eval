@@ -132,7 +132,35 @@ def download_or_load_asset(
     end: str = "2026-11-30",
     refresh: bool = False,
 ) -> pd.DataFrame:
-    """Load cached OHLCV CSV or fetch via ``yfinance`` with retry and cleaning."""
+    """Load cached OHLCV CSV or fetch via ``yfinance`` with retry and cleaning.
+
+    Requires optional ``[experiments]`` dependencies (``pandas`` and, when
+    downloading, ``yfinance``).
+
+    Parameters
+    ----------
+    ticker:
+        Yahoo Finance ticker symbol (e.g., ``"HG=F"``, ``"SPY"``, ``"BTC-USD"``).
+    cache_dir:
+        Directory containing or receiving normalized CSV caches.
+    start:
+        Inclusive ISO start date passed to ``yfinance.download``.
+    end:
+        Exclusive ISO end date passed to ``yfinance.download``.
+    refresh:
+        If ``True``, bypass any existing local CSV cache and re-download.
+
+    Returns
+    -------
+    pd.DataFrame
+        Cleaned OHLCV DataFrame indexed by UTC-naive normalized dates with
+        columns ``["Open", "High", "Low", "Close", "Volume"]``.
+
+    Raises
+    ------
+    RuntimeError
+        If downloading fails across 3 retry attempts.
+    """
     meta = ASSET_PANEL.get(ticker, {"drop_weekends": True})
     drop_weekends = bool(meta.get("drop_weekends", True))
     cdir = Path(cache_dir)
@@ -175,6 +203,19 @@ def build_causal_features(df: pd.DataFrame, horizon: int = 5) -> pd.DataFrame:
     ``<= t``. Only the target column ``y_h`` references ``close[t + horizon]``, leaving
     the final ``horizon`` rows as ``NaN`` (never dropped here so callers can test
     feature causality without altering array alignment).
+
+    Parameters
+    ----------
+    df:
+        OHLCV DataFrame containing at least ``Close``, ``High``, and ``Low``.
+    horizon:
+        Forward log-return horizon ``H`` in bars.
+
+    Returns
+    -------
+    pd.DataFrame
+        DataFrame aligned with ``df.index`` containing ``Close``, the 16 feature
+        columns listed in ``FEATURE_COLS``, ``sigma_h``, and forward target ``y_h``.
     """
     h = max(int(horizon), 1)
     close = pd.to_numeric(df["Close"], errors="coerce").astype(np.float64)

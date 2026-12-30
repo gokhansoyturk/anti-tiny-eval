@@ -28,6 +28,12 @@ def causal_ewma_horizon_vol(
         Minimum number of initial observations used to seed the EWMA variance.
     floor:
         Lower bound applied to returned volatility values.
+
+    Returns
+    -------
+    np.ndarray
+        1D array of strictly positive causal horizon volatility estimates with
+        the same length as ``daily_returns``.
     """
     r = np.asarray(daily_returns, dtype=np.float64).reshape(-1)
     n = len(r)
@@ -79,6 +85,26 @@ def causal_settled_horizon_vol(
 
     Guarantees that at origin ``t`` no overlapping or unsettled return ``s > t - H``
     enters the volatility denominator.
+
+    Parameters
+    ----------
+    horizon_returns:
+        1D array of ``H``-step returns ordered chronologically.
+    horizon:
+        Forecast horizon ``H`` used as the causal settlement lag.
+    decay:
+        EWMA decay factor ``lambda in (0, 1)``.
+    min_init:
+        Minimum number of initial observations used to seed the EWMA variance.
+    floor:
+        Lower bound applied to returned volatility values (also used for the
+        first ``horizon`` entries before any return has settled).
+
+    Returns
+    -------
+    np.ndarray
+        1D array of lagged causal volatility estimates with the same length as
+        ``horizon_returns``.
     """
     rh = np.asarray(horizon_returns, dtype=np.float64).reshape(-1)
     n = len(rh)
@@ -106,7 +132,24 @@ def standardize_by_vol(
     sigma: np.ndarray,
     floor: float = 1e-6,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Convert raw realized and predicted returns into dimensionless ``sigma`` units."""
+    """Convert raw realized and predicted returns into dimensionless ``sigma`` units.
+
+    Parameters
+    ----------
+    y:
+        Realized return array.
+    yhat:
+        Predicted return array broadcast-compatible with ``y``.
+    sigma:
+        Positive volatility scale array broadcast-compatible with ``y``.
+    floor:
+        Lower bound applied to ``sigma`` to avoid division by zero.
+
+    Returns
+    -------
+    tuple[np.ndarray, np.ndarray]
+        Tuple ``(z_y, z_yhat)`` equal to ``(y / max(sigma, floor), yhat / max(sigma, floor))``.
+    """
     y_arr = np.asarray(y, dtype=np.float64)
     yh_arr = np.asarray(yhat, dtype=np.float64)
     sc = np.maximum(np.asarray(sigma, dtype=np.float64), max(float(floor), 1e-12))

@@ -15,7 +15,23 @@ def certainty_equivalent_return_bps(
     annualisation: float,
     gamma: float = 3.0,
 ) -> float:
-    """Annualized Certainty Equivalent Return in bps (``E[r] - 0.5 * gamma * Var``)."""
+    r"""Annualized Certainty Equivalent Return in bps ($E[r] - \tfrac{1}{2}\gamma\,\mathrm{Var}(r)$).
+
+    Parameters
+    ----------
+    port_returns:
+        1D array of periodic strategy returns (non-finite entries are ignored).
+    annualisation:
+        Number of return periods per year (e.g., ``252 / horizon``).
+    gamma:
+        Risk-aversion coefficient (default ``3.0``).
+
+    Returns
+    -------
+    float
+        Annualized certainty equivalent return in basis points. Returns ``0.0``
+        when fewer than 2 finite returns are available.
+    """
     pr = np.asarray(port_returns, dtype=np.float64).reshape(-1)
     pr = pr[np.isfinite(pr)]
     if len(pr) < 2:
@@ -80,6 +96,40 @@ def multi_offset_strategy_metrics(
 
     Returns per-offset diagnostics plus ``mean``, ``min``, ``max``, and ``std``
     across offsets using horizon-matched annualization ``sqrt(252 / H)``.
+
+    Parameters
+    ----------
+    y:
+        1D array of realized ``H``-step returns.
+    yhat:
+        1D array of predicted returns aligned with ``y``.
+    sigma:
+        1D array of positive causal volatility estimates (floored at ``1e-4``).
+    horizon:
+        Forecast horizon ``H`` determining the ``H`` non-overlapping schedules.
+    cost_bps:
+        One-way transaction cost in basis points per unit turnover ``|dw_t|``.
+    annualisation_days:
+        Trading days per year (e.g., ``252.0`` for equities/commodities, ``365.0``
+        for crypto).
+    sizing:
+        Position sizing rule: ``"vol_clipped"`` (``clip(yhat / sigma, -1, 1)``)
+        or ``"sign"`` (``sign(yhat)``).
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary containing ``horizon``, ``cost_bps``, ``annualisation_blocks``,
+        ``mean_net_sharpe``, ``min_offset_net_sharpe``, ``max_offset_net_sharpe``,
+        ``std_offset_net_sharpe``, ``offset0_net_sharpe``, ``mean_profit_factor``,
+        ``mean_max_drawdown``, ``mean_cum_return``, ``mean_cer_bps``,
+        ``per_offset`` (list of per-offset stat dicts), and ``offset_returns``
+        (list of per-offset return arrays).
+
+    Raises
+    ------
+    ValueError
+        If ``sizing`` is not ``"vol_clipped"`` or ``"sign"``.
     """
     y_arr = np.asarray(y, dtype=np.float64).reshape(-1)
     yh_arr = np.asarray(yhat, dtype=np.float64).reshape(-1)
@@ -149,7 +199,32 @@ def deflated_sharpe_ratio(
     annualisation: float,
     effective_n: int,
 ) -> float:
-    """Bailey & Lopez de Prado (2014) Deflated Sharpe Ratio."""
+    """Bailey & Lopez de Prado (2014) Deflated Sharpe Ratio.
+
+    Uses Pearson (non-excess) kurtosis and null expected maximum Sharpe variance
+    ``1 / effective_n``.
+
+    Parameters
+    ----------
+    sr_obs:
+        Observed annualized Sharpe ratio of the selected strategy.
+    returns:
+        1D array of periodic strategy returns (used for skewness and kurtosis).
+    n_trials:
+        Total number of independent trials/configurations searched.
+    annualisation:
+        Number of return periods per year used to convert ``sr_obs`` to a
+        per-period Sharpe ratio.
+    effective_n:
+        Effective sample size (clamped at ``>= 4``).
+
+    Returns
+    -------
+    float
+        Deflated Sharpe Ratio probability in ``[0, 1]``. Returns ``0.5`` when
+        ``n_trials <= 1``, fewer than 4 finite returns exist, or return std is
+        near zero.
+    """
     r = np.asarray(returns, dtype=np.float64).reshape(-1)
     r = r[np.isfinite(r)]
     n_eff = max(int(effective_n), 4)
@@ -169,7 +244,24 @@ def deflated_sharpe_ratio(
 
 
 def cscv_pbo(returns_matrix: np.ndarray, n_blocks: int = 8) -> float:
-    """Bailey et al. (2017) CSCV Probability of Backtest Overfitting."""
+    """Bailey et al. (2017) CSCV Probability of Backtest Overfitting.
+
+    Parameters
+    ----------
+    returns_matrix:
+        2D array of shape ``(n_periods, n_models)`` containing periodic net
+        returns on a homogeneous model/configuration grid.
+    n_blocks:
+        Even number of chronological blocks (minimum ``4``) used for
+        combinatorially symmetric cross-validation.
+
+    Returns
+    -------
+    float
+        Fraction of splits in which the in-sample best configuration ranks
+        strictly below the out-of-sample median (``[0, 1]``). Returns ``nan``
+        if input dimensions or ``n_blocks`` are insufficient.
+    """
     mat_in = np.asarray(returns_matrix, dtype=np.float64)
     if mat_in.ndim != 2:
         return float("nan")
@@ -197,7 +289,21 @@ def cscv_pbo(returns_matrix: np.ndarray, n_blocks: int = 8) -> float:
 
 
 def two_half_ic_consistency(y: np.ndarray, yhat: np.ndarray) -> dict[str, float | bool]:
-    """Split sample chronologically into two halves and verify positive Spearman IC in both."""
+    """Split sample chronologically into two halves and verify positive Spearman IC in both.
+
+    Parameters
+    ----------
+    y:
+        1D array of realized returns.
+    yhat:
+        1D array of predicted returns aligned with ``y``.
+
+    Returns
+    -------
+    dict[str, float | bool]
+        Dictionary with keys ``h1_ic``, ``h2_ic``, ``both_positive``, and
+        ``min_half_ic``.
+    """
     y_arr = np.asarray(y, dtype=np.float64).reshape(-1)
     yh_arr = np.asarray(yhat, dtype=np.float64).reshape(-1)
     mask = np.isfinite(y_arr) & np.isfinite(yh_arr)

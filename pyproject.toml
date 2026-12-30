@@ -43,8 +43,10 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/gokhansoyturk/anti-tiny-eval"
+Documentation = "https://gokhansoyturk.github.io/anti-tiny-eval/"
 Repository = "https://github.com/gokhansoyturk/anti-tiny-eval"
 Issues = "https://github.com/gokhansoyturk/anti-tiny-eval/issues"
+Changelog = "https://gokhansoyturk.github.io/anti-tiny-eval/changelog/"
 Paper = "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918"
 Archive = "https://doi.org/10.5281/zenodo.25667136"
 
@@ -61,9 +63,16 @@ experiments = [
 dev = [
     "pytest>=7.4",
 ]
+docs = [
+    "zensical>=0.1.0",
+    "mkdocstrings[python]>=0.29",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+anti_tiny_eval = ["py.typed"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

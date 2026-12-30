@@ -1,6 +1,7 @@
 # `anti-tiny-eval`: Four-Pillar Admissibility Protocol for Financial Forecast Evaluation
 
 [![PyPI](https://img.shields.io/pypi/v/anti-tiny-eval.svg)](https://pypi.org/project/anti-tiny-eval/)
+[![Docs](https://img.shields.io/badge/docs-Zensical-blue.svg)](https://gokhansoyturk.github.io/anti-tiny-eval/)
 [![CI Tests](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml)
 [![SSRN](https://img.shields.io/badge/SSRN-7869918-1f4e79.svg)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25667136.svg)](https://doi.org/10.5281/zenodo.25667136)
@@ -8,6 +9,8 @@
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--8702--1893-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0002-8702-1893)
 
 Standalone, zero-overhead (`numpy` + `scipy`) reference implementation of the **Four-Pillar Admissibility Protocol** and exact **3-Way Blaskowitz–Herwartz Directional Value (`DV`) Decomposition**, accompanying the manuscript *Beyond Shrinkage Illusions: Zero-Parameter Directional Value Decomposition and a Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts* ([`paper/main.pdf`](https://github.com/gokhansoyturk/anti-tiny-eval/blob/main/paper/main.pdf) · [SSRN 7869918](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918)).
+
+> **Full Documentation & API Reference:** Visit [gokhansoyturk.github.io/anti-tiny-eval](https://gokhansoyturk.github.io/anti-tiny-eval/) for rendered LaTeX equations, conceptual guides, leakage-audit walkthroughs, and complete auto-generated API documentation across all 10 modules (note: PyPI does not render LaTeX math inside README pages).
 
 ## Why This Exists
 

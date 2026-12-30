@@ -53,8 +53,30 @@ def mutant_future_corruption_test(
 ) -> dict[str, Any]:
     """Verify predictions at indices ``<= cutoff_idx`` are invariant to future edits.
 
-    Perturbs strictly observations ``> cutoff_idx`` and measures max/mean absolute
-    prediction discrepancy over ``0..cutoff_idx``.
+    Perturbs strictly observations ``> cutoff_idx`` using a positive affine
+    transformation and measures max/mean absolute prediction discrepancy over
+    ``0..cutoff_idx``.
+
+    Parameters
+    ----------
+    predict_fn:
+        Callable mapping an input array or DataFrame/Series to a 1D prediction array.
+    series_or_df:
+        Chronologically ordered ``np.ndarray``, pandas ``DataFrame``, or ``Series``.
+    cutoff_idx:
+        Last index whose prediction must remain invariant to edits strictly after it.
+    atol:
+        Maximum allowed absolute discrepancy for passing.
+    scale_mult:
+        Multiplicative perturbation factor applied to future values.
+    shift:
+        Additive shift applied to future values.
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary with keys ``passed``, ``max_abs_diff``, ``mean_abs_diff``,
+        ``cutoff_idx``, and ``atol``.
     """
     cut = int(cutoff_idx)
     clean_pred = np.asarray(predict_fn(series_or_df), dtype=np.float64).reshape(-1)
@@ -92,6 +114,21 @@ def batch_independence_test(
 
     Detects cross-sample batch leakage (e.g., ``cross_learning=True`` in foundation
     time-series models or batch-level normalization across evaluation dates).
+
+    Parameters
+    ----------
+    batch_predict_fn:
+        Callable accepting a list of input windows and returning stacked predictions.
+    windows:
+        Sequence of evaluation windows to test together vs. individually.
+    atol:
+        Maximum allowed absolute discrepancy for passing.
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary with keys ``passed``, ``max_abs_diff``, ``mean_abs_diff``,
+        ``n_windows``, and ``atol``.
     """
     win_list = list(windows)
     if len(win_list) == 0:
@@ -206,6 +243,25 @@ def non_monotonic_future_corruption_test(
 
     Unlike strictly monotonic positive affine shifts, inverting and shuffling
     future log-returns breaks rank-only and sign-only lookahead channels.
+
+    Parameters
+    ----------
+    predict_fn:
+        Callable mapping an input array or DataFrame/Series to a 1D prediction array.
+    series_or_df:
+        Chronologically ordered ``np.ndarray``, pandas ``DataFrame``, or ``Series``.
+    cutoff_idx:
+        Last index whose prediction must remain invariant to edits strictly after it.
+    atol:
+        Maximum allowed absolute discrepancy for passing.
+    seed:
+        Random seed governing the permutation of future returns/entries.
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary with keys ``passed``, ``max_abs_diff``, ``mean_abs_diff``,
+        ``cutoff_idx``, and ``atol``.
     """
     cut = int(cutoff_idx)
     clean_pred = np.asarray(predict_fn(series_or_df), dtype=np.float64).reshape(-1)
@@ -248,6 +304,28 @@ def cross_window_perturbation_test(
     and distant ``W_{B-1}``) inside a fixed-shape batch and measures the induced
     change on ``target_index`` (default ``W_0``). Unlike naive ``batch=1 vs N``,
     this isolates true cross-window coupling from cuDNN fp32 reduction noise.
+
+    Parameters
+    ----------
+    batch_predict_fn:
+        Callable accepting a list of windows and returning per-window predictions
+        indexed along axis 0.
+    windows:
+        Sequence of evaluation windows forming a fixed-size batch.
+    perturb_indices:
+        Indices (negative indices allowed) to scale by ``scale_mult`` one at a time.
+    target_index:
+        Index whose prediction is monitored for cross-window contamination.
+    scale_mult:
+        Multiplicative perturbation factor applied to each perturbed window.
+    atol:
+        Maximum allowed absolute discrepancy on ``target_index`` for passing.
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary with keys ``passed``, ``max_abs_diff``, ``per_index_diffs``,
+        ``n_windows``, ``target_index``, and ``atol``.
     """
     win_list = list(windows)
     n_win = len(win_list)
@@ -309,19 +387,49 @@ def black_box_batch_hinge_test(
     alpha: float = 0.05,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """Tier-0 prediction-only forensic screen for contiguous cross-window batch leakage.
+    r"""Tier-0 prediction-only forensic screen for contiguous cross-window batch leakage.
 
     Operates strictly on ``(y, yhat, sigma)`` without model access. Projects the
-    zero-benchmark-centered normalized error ``d_t = (|y_t - yhat_t| - |y_t|) / sigma_t``
-    inside each candidate batch block of length ``B`` onto:
-      - ``g_1(j) = j / (B - 1)`` (nuisance linear staleness / drift), and
-      - ``g_2(j) = max(0, j - (B - 1 - H)) / H`` (local final-``H`` boundary cliff).
+    zero-benchmark-centered normalized error
+    $d_t = (|y_t - \hat{y}_t| - |y_t|) / \sigma_t$ inside each candidate
+    batch block of length $B$ onto:
 
-    Orthogonality to ``g_1`` suppresses false positives from periodic causal walk-forward
-    retraining staleness. Significance across candidate ``B`` values is calibrated by
-    a fold-wise cyclic-shift permutation max-``T`` test. This is a sufficient forensic
-    screen for contiguous chronological batching, NOT a necessary proof of causality
-    (shuffled or stride-1 sliding batches erase periodicity and require white-box P1).
+    - $g_1(j) = j / (B - 1)$ (nuisance linear staleness / drift), and
+    - $g_2(j) = \max(0, j - (B - 1 - H)) / H$ (local final-$H$ boundary cliff).
+
+    Orthogonality to $g_1$ suppresses false positives from periodic causal
+    walk-forward retraining staleness. Significance across candidate $B$
+    values is calibrated by a fold-wise cyclic-shift permutation max-$T$
+    test. This is a sufficient forensic screen for contiguous chronological
+    batching, **not** a necessary proof of causality (shuffled or stride-1
+    sliding batches erase periodicity and require white-box P1).
+
+    Parameters
+    ----------
+    y:
+        1D array of realized returns.
+    yhat:
+        1D array of predicted returns aligned with ``y``.
+    sigma:
+        1D array of strictly positive volatility estimates aligned with ``y``.
+    horizon:
+        Forecast horizon ``H`` defining the boundary-cliff width.
+    candidate_batches:
+        Candidate contiguous batch sizes ``B`` to scan (entries requiring
+        ``B < 2*H + 2`` or fewer than 4 complete folds are skipped).
+    n_perm:
+        Number of cyclic-shift permutations for max-$T$ calibration.
+    alpha:
+        Significance level for flagging leakage.
+    seed:
+        Random seed for permutation sampling.
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary with keys ``flagged_leak``, ``detected_batch_size``,
+        ``max_t_stat``, ``p_value``, ``hinge_cliff_z``, ``per_batch_t``,
+        ``alpha``, and ``n_perm``.
     """
     y_arr = np.asarray(y, dtype=np.float64).reshape(-1)
     yh_arr = np.asarray(yhat, dtype=np.float64).reshape(-1)

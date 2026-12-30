@@ -25,14 +25,35 @@ def czar_loss_and_derivatives(
     delta: float = 1.5,
     eps_div: float = 0.05,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Compute CZAR loss, first derivative (grad), and second derivative (hess).
+    r"""Compute CZAR loss, first derivative (grad), and second derivative (hess).
 
     Inputs are volatility-standardized returns ``z_true = y / sigma`` and
     standardized predictions ``z_pred = y_hat / sigma``. Note that for
-    ``beta * |z_true| > 0`` the loss is ``C^{1,1}`` (piecewise-``C^2``): its
-    first derivative is continuous at ``e = 0`` (``grad = 0``), while the branch
-    Hessians are ``1 + eps_div`` for ``e <= 0`` vs. ``beta_eff * (1 + eps_div)``
-    for ``e > 0``.
+    ``beta * |z_true| > 0`` the loss is $C^{1,1}$ (piecewise-$C^2$):
+    its first derivative is continuous at ``e = 0`` (``grad = 0``), while the
+    branch Hessians are ``1 + eps_div`` for ``e <= 0`` vs.
+    ``beta_eff * (1 + eps_div)`` for ``e > 0``.
+
+    Parameters
+    ----------
+    z_true:
+        Realized volatility-standardized returns $z_t = y_t / \sigma_t$.
+    z_pred:
+        Predicted volatility-standardized returns $\hat{z}_t = \hat{y}_t / \sigma_t$.
+    beta:
+        Asymmetry parameter controlling overshoot attenuation via
+        $\beta_{\mathrm{eff}}(z) = 1 / (1 + \beta |z|)$. Clamped at ``>= 0``.
+    delta:
+        Pseudo-Huber transition scale for Region A (undershoot or wrong sign).
+        Clamped at ``>= 1e-4``.
+    eps_div:
+        Positive quadratic divergence floor preventing unbounded overshoot.
+        Clamped at ``>= 1e-6``.
+
+    Returns
+    -------
+    tuple[np.ndarray, np.ndarray, np.ndarray]
+        Elementwise arrays ``(loss, grad, hess)`` with the same shape as ``z_true``.
     """
     z = np.asarray(z_true, dtype=np.float64)
     zh = np.asarray(z_pred, dtype=np.float64)
@@ -99,7 +120,22 @@ def make_lgbm_czar_objective(
     delta: float = 1.5,
     eps_div: float = 0.05,
 ) -> Callable[[np.ndarray, np.ndarray], tuple[np.ndarray, np.ndarray]]:
-    """Return a LightGBM 4.x custom objective callable ``obj(y_true, y_pred) -> (grad, hess)``."""
+    """Return a LightGBM 4.x custom objective callable ``obj(y_true, y_pred) -> (grad, hess)``.
+
+    Parameters
+    ----------
+    beta:
+        Asymmetry parameter passed to ``czar_loss_and_derivatives``.
+    delta:
+        Pseudo-Huber transition scale passed to ``czar_loss_and_derivatives``.
+    eps_div:
+        Quadratic divergence floor passed to ``czar_loss_and_derivatives``.
+
+    Returns
+    -------
+    Callable[[np.ndarray, np.ndarray], tuple[np.ndarray, np.ndarray]]
+        Objective function returning ``(grad, hess)`` with ``hess`` floored at ``1e-6``.
+    """
 
     def _czar_obj(y_true: np.ndarray, y_pred: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         _, grad, hess = czar_loss_and_derivatives(
@@ -111,7 +147,20 @@ def make_lgbm_czar_objective(
 
 
 def pksl_correlated_beta(alpha: float) -> float:
-    """Return PKSL (Pfeffer et al., 2026) correlated asymmetry parameter ``beta*(alpha)``."""
+    r"""Return PKSL (Pfeffer et al., 2026) correlated asymmetry parameter ``beta*(alpha)``.
+
+    Computes $\beta^*(\alpha) = 4.2 \alpha^{0.56} + 27.0 \alpha^{2.17}$.
+
+    Parameters
+    ----------
+    alpha:
+        Positive quadratic curvature parameter (clamped at ``>= 1e-6``).
+
+    Returns
+    -------
+    float
+        Correlated asymmetry parameter ``beta*(alpha)``.
+    """
     a = max(float(alpha), 1e-6)
     return float(4.2 * (a ** 0.56) + 27.0 * (a ** 2.17))
 
@@ -122,11 +171,29 @@ def pksl_czar_loss_and_derivatives(
     alpha: float = 1.0,
     beta: float | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Exact original kinked (C^0) PKSL CZAR loss and derivatives (arXiv:2609.36061).
+    r"""Exact original kinked ($C^0$) PKSL CZAR loss and derivatives (arXiv:2609.36061).
 
     Region A (``s * z_pred <= |z_true|``, undershoot / wrong sign) includes the
     unsmoothed linear term ``(1 - b_eff) * |z_pred - z_true|`` creating a positive
-    first-derivative jump ``1 - b_eff = beta*|z|/(1 + beta*|z|)`` at ``z_pred = z_true``.
+    first-derivative jump ``1 - b_eff = beta * |z| / (1 + beta * |z|)`` at
+    ``z_pred = z_true``.
+
+    Parameters
+    ----------
+    z_true:
+        Realized volatility-standardized returns.
+    z_pred:
+        Predicted volatility-standardized returns.
+    alpha:
+        Quadratic curvature parameter (clamped at ``>= 1e-6``).
+    beta:
+        Asymmetry parameter. If ``None``, uses ``pksl_correlated_beta(alpha)``.
+
+    Returns
+    -------
+    tuple[np.ndarray, np.ndarray, np.ndarray]
+        Elementwise arrays ``(loss, grad, hess)``. Uses the valid subgradient
+        ``0.0`` at the exact kink ``|z_pred - z_true| <= 1e-12``.
     """
     z = np.asarray(z_true, dtype=np.float64)
     zh = np.asarray(z_pred, dtype=np.float64)
@@ -171,7 +238,20 @@ def make_lgbm_pksl_czar_objective(
     alpha: float = 1.0,
     beta: float | None = None,
 ) -> Callable[[np.ndarray, np.ndarray], tuple[np.ndarray, np.ndarray]]:
-    """Return a LightGBM 4.x custom objective for the exact kinked PKSL CZAR loss."""
+    """Return a LightGBM 4.x custom objective for the exact kinked PKSL CZAR loss.
+
+    Parameters
+    ----------
+    alpha:
+        Quadratic curvature parameter passed to ``pksl_czar_loss_and_derivatives``.
+    beta:
+        Asymmetry parameter; if ``None``, uses ``pksl_correlated_beta(alpha)``.
+
+    Returns
+    -------
+    Callable[[np.ndarray, np.ndarray], tuple[np.ndarray, np.ndarray]]
+        Objective function returning ``(grad, hess)`` with ``hess`` floored at ``1e-6``.
+    """
 
     def _pksl_obj(y_true: np.ndarray, y_pred: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         _, grad, hess = pksl_czar_loss_and_derivatives(
@@ -183,7 +263,28 @@ def make_lgbm_pksl_czar_objective(
 
 
 def pksl_initial_bayes_slope(alpha: float = 1.0, beta: float | None = None) -> float:
-    """Exact local Bayes slope ``d(z_hat*)/d(mu)|_{mu=0}`` of PKSL CZAR under N(0, 1)."""
+    r"""Exact local Bayes slope $d\hat{z}^*/d\mu\big|_{\mu=0}$ of PKSL CZAR under $\mathcal{N}(0, 1)$.
+
+    Evaluates Proposition 5:
+
+    $$
+    \left.\frac{d\hat{z}^*}{d\mu}\right|_{\mu=0}
+    = 1 + \frac{2}{\alpha}\int_0^\infty \frac{\beta z^2}{1 + \beta z}\phi(z)\,dz.
+    $$
+
+    Parameters
+    ----------
+    alpha:
+        Quadratic curvature parameter (clamped at ``>= 1e-6``).
+    beta:
+        Asymmetry parameter. If ``None``, uses ``pksl_correlated_beta(alpha)``.
+
+    Returns
+    -------
+    float
+        Exact local Bayes slope at zero signal ($\mu = 0$). Returns ``1.0``
+        when ``beta <= 0``.
+    """
     a_par = max(float(alpha), 1e-6)
     b_par = pksl_correlated_beta(a_par) if beta is None else max(float(beta), 0.0)
     if b_par <= 0.0:

@@ -41,6 +41,24 @@ def pointwise_decomposition(
     - ``da = x_cap + d_tiny + d_over``
     - ``dv_total = dv_cap + dv_tiny + dv_over``
     - ``dv_total_z = dv_cap_z + dv_tiny_z + dv_over_z`` (when ``sigma`` given)
+
+    Parameters
+    ----------
+    y:
+        Array of realized returns.
+    yhat:
+        Array of predicted returns aligned with ``y``.
+    sigma:
+        Optional array of positive volatility scales. When provided,
+        dimensionless ``*_z`` components are appended to the output dictionary.
+
+    Returns
+    -------
+    dict[str, np.ndarray]
+        Dictionary with keys ``same_sign``, ``x_cap``, ``d_tiny``, ``d_over``,
+        ``dv_total``, ``dv_cap``, ``dv_tiny``, ``dv_over``, ``phi_harm``,
+        ``cmdv``, plus ``dv_total_z``, ``dv_cap_z``, ``dv_tiny_z``,
+        ``dv_over_z``, and ``cmdv_z`` when ``sigma`` is not ``None``.
     """
     y_arr = np.asarray(y, dtype=np.float64)
     yh_arr = np.asarray(yhat, dtype=np.float64)
@@ -112,9 +130,30 @@ def capture_profile_curve(
     tau: float = 0.0,
     u_grid: Optional[np.ndarray] = None,
 ) -> dict[str, Any]:
-    """Compute threshold-free capture curve ``C(u | tau) = P(X_t >= u | |z_t| >= tau)``.
+    r"""Compute threshold-free capture curve $C(u \mid \tau) = \mathbb{P}(X_t \ge u \mid |z_t| \ge \tau)$.
 
-    By the Layer-Cake representation, ``int_0^1 C(u | tau) du == E[X_t | |z_t| >= tau]``.
+    By the Layer-Cake representation, $\int_0^1 C(u \mid \tau)\,du = \mathbb{E}[X_t \mid |z_t| \ge \tau]$.
+
+    Parameters
+    ----------
+    y:
+        Array of realized returns.
+    yhat:
+        Array of predicted returns aligned with ``y``.
+    sigma:
+        Optional positive volatility array used when conditioning on ``|y / sigma| >= tau``.
+    tau:
+        Shock threshold in volatility units (default ``0.0`` for unconditional).
+    u_grid:
+        Optional 1D grid of capture thresholds in ``[0, 1]`` (defaults to 101
+        evenly spaced points on ``[0, 1]``).
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary containing ``n_events``, ``tau``, ``u_grid``, ``curve``,
+        ``auc_layer_cake``, ``auc_trapezoid``, ``real_hit_sym_40``,
+        ``real_hit_sym_50``, ``legacy_real_hit_40``, and ``legacy_tiny_false_hit``.
     """
     y_arr = np.asarray(y, dtype=np.float64)
     yh_arr = np.asarray(yhat, dtype=np.float64)
@@ -287,7 +326,32 @@ def dv_decomposition_metrics(
     tau: float = 0.0,
     tau_big: float = 1.2,
 ) -> dict[str, Any]:
-    """Full unconditional + event-conditioned DV decomposition and shrinkage diagnostics."""
+    """Full unconditional + event-conditioned DV decomposition and shrinkage diagnostics.
+
+    Parameters
+    ----------
+    y:
+        Array of realized returns.
+    yhat:
+        Array of predicted returns aligned with ``y``.
+    sigma:
+        Optional positive volatility array used for shock conditioning and
+        dimensionless ``*_z`` components.
+    tau:
+        Primary event-shock threshold in volatility units (default ``0.0``).
+    tau_big:
+        Large-shock threshold used for ``big`` subset and
+        ``legacy_tiny_false_hit`` (default ``1.2``).
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary containing nested summaries ``unconditional``, ``event``, and
+        ``big``; shrinkage diagnostics ``corr``, ``dispersion_ratio``, ``mz_beta``,
+        ``shrinkage_alignment_kappa``, and ``shrinkage_regime``; plus top-level
+        convenience mirrors of key ``event`` metrics (and
+        ``legacy_tiny_false_hit`` mirrored from ``big``).
+    """
     y_arr = np.asarray(y, dtype=np.float64)
     yh_arr = np.asarray(yhat, dtype=np.float64)
     sc_arr = np.asarray(sigma, dtype=np.float64) if sigma is not None else None
@@ -354,7 +418,30 @@ def dv_decomposition_hac_test(
     tau: float = 0.0,
     nlags: int = 1,
 ) -> dict[str, dict[str, float]]:
-    """Paired Newey-West HAC test comparing Model B minus Model A on DV components."""
+    """Paired Newey-West HAC test comparing Model B minus Model A on DV components.
+
+    Parameters
+    ----------
+    y:
+        Array of realized returns.
+    yhat_a:
+        Baseline model predictions (Model A).
+    yhat_b:
+        Candidate model predictions (Model B).
+    sigma:
+        Optional positive volatility array used for ``tau`` event conditioning.
+    tau:
+        Event-shock threshold in volatility units (default ``0.0``).
+    nlags:
+        Number of Bartlett-kernel Newey-West lags (clamped at ``>= 0``).
+
+    Returns
+    -------
+    dict[str, dict[str, float]]
+        Mapping keyed by ``"dv_total"``, ``"dv_cap"``, ``"dv_tiny"``,
+        ``"dv_over"``, ``"cmdv"``, and ``"x_cap"``. Each entry contains
+        ``diff_mean``, ``se_hac``, ``t_stat``, and two-sided ``p_value``.
+    """
     y_arr = np.asarray(y, dtype=np.float64)
     ya = np.asarray(yhat_a, dtype=np.float64)
     yb = np.asarray(yhat_b, dtype=np.float64)
@@ -428,13 +515,39 @@ def theorem1_gaussian_analytical(
     tiny_cut: float = 0.25,
     noise_dispersion_r: float = 1.0,
 ) -> dict[str, float]:
-    """Closed-form Gaussian predictions for Theorem 1 (Oracle) & Proposition 2 (Noise).
+    r"""Closed-form Gaussian predictions for Theorem 1 (Oracle) & Proposition 2 (Noise).
 
-    Under ``y = mu + eps`` with ``mu perp eps``, ``Var(y) = sigma_y^2``, ``Var(mu) = R^2 sigma_y^2``,
-    conditional on ``y = z * sigma_y``:
+    Under $y = \mu + \varepsilon$ with $\mu \perp \varepsilon$, $\mathrm{Var}(y) = \sigma_y^2$,
+    and $\mathrm{Var}(\mu) = R^2 \sigma_y^2$, conditional on $y = z \sigma_y$:
 
-    - Oracle Bayes-optimal mean: ``c* = mu / y ~ N(R^2, R^2 (1 - R^2) / z^2)``.
-    - Zero-skill noise with dispersion ratio ``r``: ``c_noise ~ N(0, r^2 / z^2)``.
+    - Oracle Bayes-optimal mean: $c^* = \mu / y \sim \mathcal{N}(R^2, R^2(1 - R^2) / z^2)$.
+    - Zero-skill noise with dispersion ratio $r$: $c_{\text{noise}} \sim \mathcal{N}(0, r^2 / z^2)$.
+
+    Parameters
+    ----------
+    r2:
+        Population signal-to-noise ratio $R^2 \in [0, 1)$.
+    z_abs:
+        Absolute realized shock magnitude $|z| = |y| / \sigma_y$.
+    u_low:
+        Lower bound for legacy ``RealHit`` ratio band (default ``0.40``).
+    u_high:
+        Upper bound for legacy ``RealHit`` ratio band (default ``2.00``).
+    tiny_cut:
+        Upper bound for legacy ``TinyFalseHit`` ratio band (default ``0.25``).
+    noise_dispersion_r:
+        Dispersion ratio $r = \sigma_{\hat{y}} / \sigma_y$ for the zero-skill
+        noise comparator (default ``1.0``).
+
+    Returns
+    -------
+    dict[str, float]
+        Analytical moments and probabilities: ``r2``, ``z_abs``,
+        ``noise_dispersion_r``, ``oracle_c_mean``, ``oracle_c_sd``,
+        ``oracle_da``, ``oracle_real_hit_prob``, ``oracle_tiny_false_hit_prob``,
+        ``oracle_expected_x``, ``noise_c_sd``, ``noise_da``,
+        ``noise_real_hit_prob``, ``noise_tiny_false_hit_prob``, and
+        ``noise_expected_x``.
     """
     r2_c = float(np.clip(r2, 0.0, 1.0 - 1e-12))
     z = max(abs(float(z_abs)), 1e-6)
@@ -504,13 +617,36 @@ def power_capture_optimal_scale(
     df: float = 5.0,
     tau: float = 0.0,
 ) -> dict[str, float]:
-    """Compute Bayes-optimal scale ``kappa*`` maximizing ``E[|Z|^p * X(Z, kappa) | |Z| >= tau]``.
+    r"""Compute Bayes-optimal scale $\kappa^*$ maximizing $\mathbb{E}[|Z|^p X(Z, \kappa) \mid |Z| \ge \tau]$.
 
     Evaluates a symmetric unit-variance distribution (``"normal"`` or ``"student_t"``
-    with ``df > max(p, 2.0)``) over the positive open branch ``kappa > tau``,
-    alongside the generalized proportional hazard ``H_p(kappa*)`` (uniqueness
-    criterion ``H_p > 1``) and zero-SNR truncated conditional excursion
-    ``theta+ = E[Z | Z > 0]``.
+    with ``df > max(p, 2.0)``) over the positive open branch $\kappa > \tau$,
+    alongside the generalized proportional hazard $H_p(\kappa^*)$ (uniqueness
+    criterion $H_p > 1$) and zero-SNR truncated conditional excursion
+    $\theta^+ = \mathbb{E}[Z \mid Z > 0]$.
+
+    Parameters
+    ----------
+    p:
+        Non-negative power weight on $|Z|^p$ (default ``1.0`` corresponds to DV).
+    dist:
+        Innovation distribution family: ``"normal"`` or ``"student_t"``.
+    df:
+        Degrees of freedom for ``"student_t"`` (must satisfy ``df > max(p, 2.0)``).
+    tau:
+        Non-negative shock-conditioning threshold $|Z| \ge \tau$.
+
+    Returns
+    -------
+    dict[str, float]
+        Dictionary with keys ``p``, ``dist``, ``df``, ``tau``, ``kappa_star``,
+        ``expected_power_capture``, ``hazard_at_opt``, and ``theta_pos_zero_snr``.
+
+    Raises
+    ------
+    ValueError
+        If ``p < 0``, ``tau < 0``, ``dist`` is unsupported, ``df`` is invalid
+        for ``"student_t"``, or the event probability is numerically zero.
     """
     p_val = float(p)
     tau_val = float(tau)

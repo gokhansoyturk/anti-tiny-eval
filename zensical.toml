@@ -1,0 +1,133 @@
+[project]
+site_name = "anti-tiny-eval"
+site_url = "https://gokhansoyturk.github.io/anti-tiny-eval/"
+site_description = "Four-Pillar Admissibility Protocol and zero-parameter Blaskowitz-Herwartz DV decomposition for low-SNR financial forecast evaluation."
+site_author = "Gökhan Soytürk"
+repo_url = "https://github.com/gokhansoyturk/anti-tiny-eval"
+repo_name = "gokhansoyturk/anti-tiny-eval"
+edit_uri = "edit/main/docs/"
+copyright = "Copyright &copy; 2026 Gökhan Soytürk · MIT License"
+
+extra_javascript = [
+  "javascripts/mathjax.js",
+  "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+]
+
+nav = [
+  { "Home" = "index.md" },
+  { "Guide" = [
+    { "Quickstart" = "guide/quickstart.md" },
+    { "Four-Pillar Protocol" = "guide/four-pillars.md" },
+    { "DV Decomposition & Theory" = "guide/dv-decomposition.md" },
+    { "Leakage Auditing" = "guide/leakage-auditing.md" },
+    { "CZAR Loss & Benchmarks" = "guide/czar-and-benchmarks.md" },
+  ] },
+  { "API Reference" = [
+    { "Overview" = "api/index.md" },
+    { "protocol" = "api/protocol.md" },
+    { "dv_decomposition" = "api/dv_decomposition.md" },
+    { "proper_scoring" = "api/proper_scoring.md" },
+    { "leakage_audit" = "api/leakage_audit.md" },
+    { "utility_overfit" = "api/utility_overfit.md" },
+    { "czar_loss" = "api/czar_loss.md" },
+    { "volatility" = "api/volatility.md" },
+    { "red_team" = "api/red_team.md" },
+    { "market_features" = "api/market_features.md" },
+    { "benchmark_models" = "api/benchmark_models.md" },
+  ] },
+  { "Paper & Citation" = "paper.md" },
+  { "Changelog" = "changelog.md" },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "announce.dismiss",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/gokhansoyturk/anti-tiny-eval"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/python"
+link = "https://pypi.org/project/anti-tiny-eval/"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "numpy"
+docstring_section_style = "table"
+show_source = true
+show_root_heading = true
+show_signature_annotations = true
+separate_signature = true
+merge_init_into_class = true
+members_order = "source"

@@ -249,10 +249,54 @@ def run_purged_walk_forward(
 ) -> dict[str, ForecastBundle]:
     """Run strictly purged expanding-origin walk-forward across selected models.
 
+    Requires optional ``[experiments]`` dependencies (``pandas``,
+    ``scikit-learn``, ``lightgbm``, and ``torch`` when running
+    ``Neural_Pinball_CCC_MADL``).
+
     At fold starting at ``fold_start`` predicting ``[fold_start, fold_end)``:
-      - Purged training/calibration pool strictly ends at ``fold_start - horizon``
-        (exclusive), ensuring zero unsettled targets enter scaling, fitting, or CQR.
-      - An additional ``horizon``-bar purge gap separates inner-train and inner-cal.
+
+    - Purged training/calibration pool strictly ends at ``fold_start - horizon``
+      (exclusive), ensuring zero unsettled targets enter scaling, fitting, or CQR.
+    - An additional ``horizon``-bar purge gap separates inner-train and inner-cal.
+
+    Parameters
+    ----------
+    df_feat:
+        Feature DataFrame containing ``feature_cols``, ``sigma_h``, and ``y_h``
+        (e.g., returned by ``build_causal_features``).
+    feature_cols:
+        Names of strictly causal feature columns used as model inputs.
+    horizon:
+        Forecast horizon ``H`` in bars (used for both purging gaps).
+    model_names:
+        Subset of ``MODEL_NAMES`` to train and evaluate.
+    min_train:
+        Starting index of the first out-of-sample evaluation fold.
+    step:
+        Number of bars per out-of-sample walk-forward fold.
+    cal_frac:
+        Fraction of the purged history reserved for split conformal calibration.
+    cost_bps:
+        One-way transaction cost in basis points stored on each returned bundle.
+    annual_days:
+        Trading days per year stored on each returned bundle.
+    seed:
+        Base random seed incremented across folds.
+    asset_name:
+        Optional label prefix prepended to each ``ForecastBundle.name``.
+
+    Returns
+    -------
+    dict[str, ForecastBundle]
+        Mapping from model name to concatenated out-of-sample ``ForecastBundle``.
+
+    Raises
+    ------
+    ImportError
+        If ``lightgbm`` is not installed.
+    ValueError
+        If fewer than ``min_train + 20`` valid rows remain or an unknown model
+        name is requested.
     """
     if _lgb is None:  # pragma: no cover
         raise ImportError("lightgbm is required for run_purged_walk_forward")

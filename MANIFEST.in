@@ -1,7 +1,11 @@
 include LICENSE
 include README.md
 include pyproject.toml
+include src/anti_tiny_eval/py.typed
 recursive-include src/anti_tiny_eval *.py
+exclude zensical.toml
+prune docs
+prune site
 prune data_cache
 prune outputs
 prune paper

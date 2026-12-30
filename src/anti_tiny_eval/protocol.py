@@ -38,7 +38,50 @@ ALL_PILLARS: tuple[str, ...] = (
 
 @dataclass
 class ForecastBundle:
-    """Self-contained evaluation payload for a single forecasting model."""
+    """Self-contained evaluation payload for a single forecasting model.
+
+    Attributes
+    ----------
+    name:
+        Human-readable model identifier reported in ``ProtocolResult.name``.
+    y:
+        1D array of realized ``horizon``-step returns.
+    yhat:
+        1D array of point predictions aligned with ``y``.
+    sigma:
+        1D array of strictly positive causal horizon volatility estimates.
+    horizon:
+        Forecast horizon ``H`` in bars (default ``5``).
+    q_mat:
+        Optional 2D array of shape ``(n, len(quantiles))`` holding predictive quantiles.
+    quantiles:
+        Probability levels corresponding to columns of ``q_mat``.
+    q_ref:
+        Optional 2D reference quantile array with the same shape as ``q_mat``
+        used for ``crps_skill`` and ``winkler_skill``.
+    p_pos:
+        Optional 1D array of predicted probabilities $P(y_t > 0)$, used in
+        ``"actionable"`` mode for Brier Skill and LogLoss checks.
+    target_mode:
+        Evaluation regime: ``"unconditional"`` (Bayes conditional mean) or
+        ``"actionable"`` (Two-Pillar conditional magnitude target).
+    mutant_max_diff:
+        Maximum absolute discrepancy from a P1 future-corruption leakage audit.
+    batch_max_diff:
+        Maximum absolute discrepancy from a P1 cross-window batch independence audit.
+    n_trials:
+        Total number of configurations/trials searched (used by ``deflated_sharpe_ratio``).
+    trial_returns_matrix:
+        Optional 2D array of shape ``(n_periods, n_models)`` for ``cscv_pbo``.
+    cost_bps:
+        One-way transaction cost in basis points for P4 post-cost backtests.
+    sizing:
+        Position sizing rule passed to ``multi_offset_strategy_metrics``
+        (``"vol_clipped"`` or ``"sign"``).
+    annualisation_days:
+        Trading days per year (e.g., ``252.0`` for equities/commodities,
+        ``365.0`` for crypto).
+    """
 
     name: str
     y: np.ndarray
@@ -61,7 +104,24 @@ class ForecastBundle:
 
 @dataclass(frozen=True)
 class ProtocolConfig:
-    """Thresholds for the Four-Pillar Admissibility Protocol."""
+    """Thresholds for the Four-Pillar Admissibility Protocol.
+
+    All fields are frozen dataclass attributes grouped by pillar:
+
+    - **P1 (Leakage):** ``mutant_atol``, ``batch_atol``.
+    - **P2 (Proper scoring & timing):** ``max_q_crossing``, ``pi80_low``,
+      ``pi80_high``, ``min_crps_skill``, ``min_cc_p``, ``min_balanced_da``,
+      ``max_mae_vs_zero_uncond``, ``min_corr``, ``max_cw_p_uncond``,
+      ``max_cw_p_actionable``.
+    - **P3 (DV decomposition & shrinkage):** ``event_tau``, ``big_tau``,
+      ``actionable_min_dv_capture_share``, ``actionable_max_dv_tiny_share``,
+      ``max_dv_overshoot_share``, ``actionable_min_auc_cap``,
+      ``uncond_min_mz_beta``, ``uncond_max_mz_beta``,
+      ``uncond_min_disp_per_corr``, ``uncond_corr_floor``,
+      ``max_dispersion_ratio``.
+    - **P4 (Utility & overfitting):** ``min_mean_net_sharpe``,
+      ``min_offset_net_sharpe``, ``min_dsr``, ``max_cscv_pbo``.
+    """
 
     # P1: Causal Leakage Invariance
     mutant_atol: float = 1e-6
@@ -101,7 +161,22 @@ class ProtocolConfig:
 
 @dataclass
 class ProtocolResult:
-    """Structured pass/fail report across all four protocol pillars."""
+    """Structured pass/fail report across all four protocol pillars.
+
+    Attributes
+    ----------
+    name:
+        Model identifier copied from ``ForecastBundle.name``.
+    passed:
+        ``True`` if and only if every enabled pillar in ``pillar_passed`` is ``True``.
+    pillar_passed:
+        Mapping from pillar name (``"P1_leakage"``, ``"P2_proper"``,
+        ``"P3_capture"``, ``"P4_utility"``) to its boolean verdict.
+    pillar_reasons:
+        Mapping from pillar name to human-readable failure reasons (empty when passed).
+    metrics:
+        Dictionary of computed diagnostic metrics across all four pillars.
+    """
 
     name: str
     passed: bool
@@ -128,7 +203,24 @@ def evaluate_four_pillar_protocol(
     config: Optional[ProtocolConfig] = None,
     enabled_pillars: Sequence[str] = ALL_PILLARS,
 ) -> ProtocolResult:
-    """Evaluate a ``ForecastBundle`` under the Four-Pillar Admissibility Protocol."""
+    """Evaluate a ``ForecastBundle`` under the Four-Pillar Admissibility Protocol.
+
+    Parameters
+    ----------
+    bundle:
+        Self-contained forecast evaluation payload.
+    config:
+        Optional threshold configuration. Defaults to ``ProtocolConfig()``.
+    enabled_pillars:
+        Subset of ``ALL_PILLARS`` required to pass for ``ProtocolResult.passed``
+        (all four pillars are still computed and reported individually).
+
+    Returns
+    -------
+    ProtocolResult
+        Structured pass/fail verdict, per-pillar failure reasons, and diagnostic
+        ``metrics`` dictionary.
+    """
     cfg = config or ProtocolConfig()
     enabled = set(enabled_pillars)
 
@@ -397,7 +489,23 @@ def evaluate_four_pillar_protocol(
 
 
 def evaluate_legacy_protocols(bundle: ForecastBundle) -> dict[str, dict[str, Any]]:
-    """Evaluate 6 legacy single-axis protocols for red-team comparison."""
+    """Evaluate 6 legacy single-axis protocols for red-team comparison.
+
+    Computes pass/fail verdicts and summary statistics for ``MSE_DM``,
+    ``MAE_DA``, ``EEDF_DV``, ``DispersionMatched_DM``, ``NaiveCapture_Only``,
+    and ``SingleOffset_Sharpe``.
+
+    Parameters
+    ----------
+    bundle:
+        Forecast evaluation payload to audit.
+
+    Returns
+    -------
+    dict[str, dict[str, Any]]
+        Mapping from legacy protocol name to its result dict (each containing
+        ``"passed"`` plus protocol-specific diagnostics).
+    """
     y = np.asarray(bundle.y, dtype=np.float64).reshape(-1)
     yhat = np.asarray(bundle.yhat, dtype=np.float64).reshape(-1)
     sigma = np.maximum(np.asarray(bundle.sigma, dtype=np.float64).reshape(-1), 1e-6)
@@ -485,7 +593,21 @@ def run_protocol_ablation(
     bundle: ForecastBundle,
     config: Optional[ProtocolConfig] = None,
 ) -> dict[str, ProtocolResult]:
-    """Run Full 4-pillar protocol plus leave-one-pillar-out ablations."""
+    """Run Full 4-pillar protocol plus leave-one-pillar-out ablations.
+
+    Parameters
+    ----------
+    bundle:
+        Forecast evaluation payload to ablate.
+    config:
+        Optional threshold configuration. Defaults to ``ProtocolConfig()``.
+
+    Returns
+    -------
+    dict[str, ProtocolResult]
+        Results keyed by ``"Full"``, ``"wo_P1_leakage"``, ``"wo_P2_proper"``,
+        ``"wo_P3_capture"``, and ``"wo_P4_utility"``.
+    """
     configs: dict[str, tuple[str, ...]] = {
         "Full": ALL_PILLARS,
         "wo_P1_leakage": tuple(p for p in ALL_PILLARS if p != "P1_leakage"),

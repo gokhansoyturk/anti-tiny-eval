@@ -10,7 +10,20 @@ from scipy import stats
 
 
 def newey_west_variance(x: np.ndarray, nlags: int = 1) -> float:
-    """Bartlett-kernel HAC long-run variance estimator floored at ``1e-12``."""
+    """Bartlett-kernel HAC long-run variance estimator floored at ``1e-12``.
+
+    Parameters
+    ----------
+    x:
+        1D array of observations (non-finite entries are ignored).
+    nlags:
+        Maximum Bartlett lag truncation order.
+
+    Returns
+    -------
+    float
+        Estimated long-run variance floored at ``1e-12``.
+    """
     arr = np.asarray(x, dtype=np.float64).reshape(-1)
     arr = arr[np.isfinite(arr)]
     n = len(arr)
@@ -38,6 +51,28 @@ def crps_from_quantiles(
     Supports ``quadrature="equal"`` (default, strictly proper for discrete quantiles)
     and ``quadrature="trapezoidal"`` (Laio-Tamea / Gneiting-Ranjan probability-domain
     quadrature weights summing to ``1.0`` for non-uniform quantile grids).
+
+    Parameters
+    ----------
+    y:
+        1D array of realized outcomes.
+    q_mat:
+        2D array of shape ``(n, len(quantiles))`` containing predicted quantiles.
+    quantiles:
+        Iterable of probability levels in ``(0, 1)`` matching columns of ``q_mat``.
+    quadrature:
+        Weighting scheme: ``"equal"`` or ``"trapezoidal"`` (keyword-only).
+
+    Returns
+    -------
+    float
+        Mean approximated CRPS (lower is better). Returns ``0.0`` if shapes are
+        empty or mismatched.
+
+    Raises
+    ------
+    ValueError
+        If ``quadrature`` is not ``"equal"`` or ``"trapezoidal"``.
     """
     y_arr = np.asarray(y, dtype=np.float64)
     qm = np.asarray(q_mat, dtype=np.float64)
@@ -76,7 +111,28 @@ def crps_skill(
     *,
     quadrature: Literal["equal", "trapezoidal"] = "equal",
 ) -> float:
-    """CRPS skill score vs. reference density (``1 - CRPS / CRPS_ref``)."""
+    """CRPS skill score vs. reference density (``1 - CRPS / CRPS_ref``).
+
+    Parameters
+    ----------
+    y:
+        1D array of realized outcomes.
+    q_mat:
+        2D array of model predictive quantiles.
+    q_ref:
+        2D array of reference/benchmark predictive quantiles.
+    quantiles:
+        Iterable of probability levels matching columns of ``q_mat`` and ``q_ref``.
+    quadrature:
+        Weighting scheme passed to ``crps_from_quantiles`` (``"equal"`` or
+        ``"trapezoidal"``, keyword-only).
+
+    Returns
+    -------
+    float
+        Skill score where ``> 0`` improves upon the reference and ``0.0`` is
+        returned if ``CRPS_ref <= 1e-12``.
+    """
     qs = tuple(float(q) for q in quantiles)
     c_mod = crps_from_quantiles(y, q_mat, qs, quadrature=quadrature)
     c_ref = crps_from_quantiles(y, q_ref, qs, quadrature=quadrature)
@@ -91,7 +147,25 @@ def winkler_interval_score(
     upper: np.ndarray,
     alpha: float = 0.20,
 ) -> float:
-    """Proper central ``(1 - alpha)`` Winkler interval score (lower is better)."""
+    """Proper central ``(1 - alpha)`` Winkler interval score (lower is better).
+
+    Parameters
+    ----------
+    y:
+        1D array of realized outcomes.
+    lower:
+        1D array of lower interval endpoints.
+    upper:
+        1D array of upper interval endpoints.
+    alpha:
+        Nominal miscoverage level in ``(0, 1)`` (e.g., ``0.20`` for an 80% PI).
+
+    Returns
+    -------
+    float
+        Mean Winkler interval score. Returns ``0.0`` if empty or ``alpha`` is
+        outside ``(0, 1)``.
+    """
     y_arr = np.asarray(y, dtype=np.float64)
     lo = np.asarray(lower, dtype=np.float64)
     hi = np.asarray(upper, dtype=np.float64)
@@ -110,7 +184,28 @@ def winkler_skill(
     ref_upper: np.ndarray,
     alpha: float = 0.20,
 ) -> float:
-    """Winkler interval skill score vs. reference envelope."""
+    """Winkler interval skill score vs. reference envelope.
+
+    Parameters
+    ----------
+    y:
+        1D array of realized outcomes.
+    lower:
+        Model lower interval endpoints.
+    upper:
+        Model upper interval endpoints.
+    ref_lower:
+        Reference lower interval endpoints.
+    ref_upper:
+        Reference upper interval endpoints.
+    alpha:
+        Nominal miscoverage level in ``(0, 1)``.
+
+    Returns
+    -------
+    float
+        Skill score ``1 - W / W_ref`` (``0.0`` if ``W_ref <= 1e-12``).
+    """
     w_mod = winkler_interval_score(y, lower, upper, alpha=alpha)
     w_ref = winkler_interval_score(y, ref_lower, ref_upper, alpha=alpha)
     if w_ref <= 1e-12:
@@ -128,6 +223,22 @@ def fz0_loss(
 
     Defined in return space for the left tail (``var_alpha`` and ``es_alpha`` negative,
     with ``es_alpha`` floored away from zero at ``-1e-6``). Lower is better.
+
+    Parameters
+    ----------
+    y:
+        1D array of realized returns.
+    var_alpha:
+        Predicted left-tail Value-at-Risk at level ``alpha``.
+    es_alpha:
+        Predicted left-tail Expected Shortfall at level ``alpha`` (capped at ``<= -1e-6``).
+    alpha:
+        Tail probability level (clamped to ``[1e-4, 0.5]``).
+
+    Returns
+    -------
+    float
+        Mean FZ0 loss across observations.
     """
     y_arr = np.asarray(y, dtype=np.float64)
     v = np.asarray(var_alpha, dtype=np.float64)
@@ -185,6 +296,31 @@ def christoffersen_cc_test(
     ``hits[offset::step]`` and combines per-offset p-values using either
     the Cauchy Combination Test (``"cct"``, Liu & Xie 2020; default, valid
     under arbitrary sub-chain dependence), ``"bonferroni"``, or ``"mean_lr"``.
+
+    Parameters
+    ----------
+    hits:
+        1D binary indicator array (``1`` when realized outcome falls inside the
+        prediction interval, ``0`` otherwise).
+    alpha:
+        Nominal miscoverage level (target hit rate is ``1 - alpha``).
+    step:
+        Forecast overlap step / horizon used to form non-overlapping sub-chains
+        (keyword-only, default ``1``).
+    combination:
+        Sub-chain p-value combination rule: ``"cct"``, ``"bonferroni"``, or
+        ``"mean_lr"`` (keyword-only, default ``"cct"``).
+
+    Returns
+    -------
+    tuple[float, float]
+        Tuple ``(lr_stat, p_value)`` where ``lr_stat`` is the likelihood-ratio
+        statistic (or mean across sub-chains when ``step > 1``).
+
+    Raises
+    ------
+    ValueError
+        If ``combination`` is not ``"cct"``, ``"bonferroni"``, or ``"mean_lr"``.
     """
     h = np.asarray(hits, dtype=np.int64).reshape(-1)
     step_i = max(1, int(step))
@@ -224,6 +360,21 @@ def diebold_mariano_hac_test(
 
     Positive statistic indicates Model B achieves strictly lower loss than Model A.
     Returns ``(dm_stat, two_sided_p)``.
+
+    Parameters
+    ----------
+    loss_a:
+        1D array of pointwise losses for Model A.
+    loss_b:
+        1D array of pointwise losses for Model B.
+    nlags:
+        Number of Bartlett-kernel Newey-West lags (clamped at ``>= 0``).
+
+    Returns
+    -------
+    tuple[float, float]
+        Tuple ``(dm_stat, two_sided_p)``. Returns ``(0.0, 1.0)`` when fewer
+        than 5 finite pairs exist or standard error is near zero.
     """
     la = np.asarray(loss_a, dtype=np.float64).reshape(-1)
     lb = np.asarray(loss_b, dtype=np.float64).reshape(-1)
@@ -248,13 +399,32 @@ def dispersion_matched_dm_test(
     yhat_b: np.ndarray,
     nlags: int = 1,
 ) -> dict[str, float | bool]:
-    """Khuntia et al. (2026) Dispersion-Matched DM test removing shrinkage bias.
+    r"""Khuntia et al. (2026) Dispersion-Matched DM test removing shrinkage bias.
 
     Rescales each non-degenerate forecast to match ``(mean(y), std(y))`` so
-    MSE comparisons reduce to ``2 * Var(y) * (1 - rho)``. For degenerate constant
-    forecasts (``std < 1e-12``), assigns expected matched zero-correlation loss
-    ``2 * (y_t - mean(y))^2`` and ``corr = 0.0`` so constant zero cannot exploit
-    shrinkage.
+    MSE comparisons reduce to $2\,\mathrm{Var}(y)(1 - \rho)$. For degenerate
+    constant forecasts (``std < 1e-12``), assigns expected matched
+    zero-correlation loss $2 (y_t - \bar{y})^2$ and ``corr = 0.0`` so constant
+    zero cannot exploit shrinkage.
+
+    Parameters
+    ----------
+    y:
+        1D array of realized returns.
+    yhat_a:
+        1D array of Model A forecasts (benchmark).
+    yhat_b:
+        1D array of Model B forecasts (candidate).
+    nlags:
+        Number of Bartlett-kernel Newey-West lags.
+
+    Returns
+    -------
+    dict[str, float | bool]
+        Dictionary with keys ``dm_stat``, ``p_value``, ``raw_dm_stat``,
+        ``raw_p_value``, ``mse_matched_a``, ``mse_matched_b``, ``corr_a``,
+        ``corr_b``, ``dispersion_ratio_a``, ``dispersion_ratio_b``,
+        ``degenerate_a``, and ``degenerate_b``.
     """
     y_arr = np.asarray(y, dtype=np.float64).reshape(-1)
     ya = np.asarray(yhat_a, dtype=np.float64).reshape(-1)
@@ -347,7 +517,25 @@ def clark_west_hac_test(
     yhat_bench: np.ndarray,
     nlags: int = 1,
 ) -> tuple[float, float]:
-    """Clark-West (2007) one-sided HAC-adjusted MSPE test vs. nested benchmark."""
+    """Clark-West (2007) one-sided HAC-adjusted MSPE test vs. nested benchmark.
+
+    Parameters
+    ----------
+    y:
+        1D array of realized returns.
+    yhat_model:
+        1D array of larger/candidate model forecasts.
+    yhat_bench:
+        1D array of nested benchmark forecasts (e.g., all zeros).
+    nlags:
+        Number of Bartlett-kernel Newey-West lags (clamped at ``>= 1``).
+
+    Returns
+    -------
+    tuple[float, float]
+        Tuple ``(cw_stat, one_sided_p)``. Positive ``cw_stat`` favors
+        ``yhat_model``.
+    """
     y_arr = np.asarray(y, dtype=np.float64).reshape(-1)
     ym = np.asarray(yhat_model, dtype=np.float64).reshape(-1)
     y0 = np.asarray(yhat_bench, dtype=np.float64).reshape(-1)
@@ -368,7 +556,21 @@ def clark_west_hac_test(
 
 
 def pesaran_timmermann_test(y: np.ndarray, yhat: np.ndarray) -> tuple[float, float]:
-    """Pesaran-Timmermann (1992) non-parametric directional timing test."""
+    """Pesaran-Timmermann (1992) non-parametric directional timing test.
+
+    Parameters
+    ----------
+    y:
+        1D array of realized returns.
+    yhat:
+        1D array of predicted returns.
+
+    Returns
+    -------
+    tuple[float, float]
+        Tuple ``(pt_stat, one_sided_p)`` testing whether directional accuracy
+        exceeds chance agreement under independent signs.
+    """
     y_arr = np.asarray(y, dtype=np.float64).reshape(-1)
     yh_arr = np.asarray(yhat, dtype=np.float64).reshape(-1)
     mask = np.isfinite(y_arr) & np.isfinite(yh_arr)
@@ -397,7 +599,20 @@ def pesaran_timmermann_test(y: np.ndarray, yhat: np.ndarray) -> tuple[float, flo
 
 
 def balanced_directional_accuracy(y: np.ndarray, yhat: np.ndarray) -> float:
-    """Average of positive-regime recall and non-positive-regime recall (strict sign)."""
+    """Average of positive-regime recall and non-positive-regime recall (strict sign).
+
+    Parameters
+    ----------
+    y:
+        1D array of realized returns.
+    yhat:
+        1D array of predicted returns.
+
+    Returns
+    -------
+    float
+        Balanced directional accuracy in ``[0, 1]`` (``0.5`` if empty).
+    """
     y_arr = np.asarray(y, dtype=np.float64).reshape(-1)
     yh_arr = np.asarray(yhat, dtype=np.float64).reshape(-1)
     mask = np.isfinite(y_arr) & np.isfinite(yh_arr)
@@ -413,7 +628,21 @@ def balanced_directional_accuracy(y: np.ndarray, yhat: np.ndarray) -> float:
 
 
 def mincer_zarnowitz_diagnostics(y: np.ndarray, yhat: np.ndarray) -> dict[str, float]:
-    """OLS ``y = alpha + beta * yhat + eps`` plus correlation and dispersion ratio."""
+    """OLS ``y = alpha + beta * yhat + eps`` plus correlation and dispersion ratio.
+
+    Parameters
+    ----------
+    y:
+        1D array of realized returns.
+    yhat:
+        1D array of predicted returns.
+
+    Returns
+    -------
+    dict[str, float]
+        Dictionary with keys ``alpha``, ``beta``, ``r2``, ``corr``, and
+        ``dispersion_ratio``.
+    """
     y_arr = np.asarray(y, dtype=np.float64).reshape(-1)
     yh_arr = np.asarray(yhat, dtype=np.float64).reshape(-1)
     mask = np.isfinite(y_arr) & np.isfinite(yh_arr)
@@ -441,7 +670,21 @@ def mincer_zarnowitz_diagnostics(y: np.ndarray, yhat: np.ndarray) -> dict[str, f
 
 
 def lins_concordance_correlation(y: np.ndarray, pred: np.ndarray) -> float:
-    """Lin's Concordance Correlation Coefficient penalizing shrinkage and bias."""
+    """Lin's Concordance Correlation Coefficient penalizing shrinkage and bias.
+
+    Parameters
+    ----------
+    y:
+        1D array of realized returns.
+    pred:
+        1D array of predicted returns.
+
+    Returns
+    -------
+    float
+        Concordance correlation coefficient in ``[-1, 1]`` (``0.0`` if fewer
+        than 3 finite pairs or zero denominator).
+    """
     y_arr = np.asarray(y, dtype=np.float64).reshape(-1)
     p_arr = np.asarray(pred, dtype=np.float64).reshape(-1)
     mask = np.isfinite(y_arr) & np.isfinite(p_arr)
@@ -468,6 +711,23 @@ def binary_brier_and_logloss(
     When ``p_prior`` is ``None``, benchmarks against the sample base rate
     (preserving backward compatibility). Pass a causal expanding prior vector
     to avoid ex-post hindsight penalty in out-of-sample auditing.
+
+    Parameters
+    ----------
+    y_binary:
+        1D array of binary outcomes in ``{0, 1}``.
+    p_pos:
+        1D array of predicted probabilities $P(y = 1)$, clipped to
+        ``[1e-6, 1 - 1e-6]``.
+    p_prior:
+        Optional 1D baseline probability vector; if ``None``, uses the sample
+        base rate.
+
+    Returns
+    -------
+    dict[str, float]
+        Dictionary with keys ``brier``, ``brier_prior``, ``brier_skill``,
+        ``logloss``, and ``logloss_prior``.
     """
     yb = np.asarray(y_binary, dtype=np.float64).reshape(-1)
     pp = np.asarray(p_pos, dtype=np.float64).reshape(-1)
@@ -516,12 +776,38 @@ def hurdle_two_pillar_score(
     theta_neg: np.ndarray,
     sigma_exog: np.ndarray,
 ) -> dict[str, float]:
-    """Indicator-localized proper hurdle score for ``(p_t, theta_t+, theta_t-)``.
+    r"""Indicator-localized proper hurdle score for ``(p_t, theta_t+, theta_t-)``.
 
     Follows Osband (1985), Holzmann & Klar (2017), and Taggart (2022) averaged
     unconditionally over the full sample. ``sigma_exog`` MUST be a strictly
     positive exogenous benchmark scale shared identically across competing models;
-    using forecaster-issued volatility breaks strict consistency via ``sigma -> inf``.
+    using forecaster-issued volatility breaks strict consistency via
+    $\sigma \to \infty$.
+
+    Parameters
+    ----------
+    y:
+        1D array of realized returns.
+    p_pos:
+        1D array of predicted sign probabilities $P(y_t > 0)$.
+    theta_pos:
+        1D array of predicted conditional positive excursions $\mathbb{E}[y_t \mid y_t > 0]$.
+    theta_neg:
+        1D array of predicted conditional non-positive excursions $\mathbb{E}[y_t \mid y_t \le 0]$.
+    sigma_exog:
+        Strictly finite, strictly positive exogenous volatility scale array.
+
+    Returns
+    -------
+    dict[str, float]
+        Dictionary with keys ``brier``, ``excursion_mse_pos_z``,
+        ``excursion_mse_neg_z``, ``excursion_mse_z``, and ``hurdle_total``.
+
+    Raises
+    ------
+    ValueError
+        If input lengths mismatch or ``sigma_exog`` contains non-finite or
+        non-positive values.
     """
     y_arr = np.asarray(y, dtype=np.float64).reshape(-1)
     p_arr = np.asarray(p_pos, dtype=np.float64).reshape(-1)

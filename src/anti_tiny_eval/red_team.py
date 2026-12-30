@@ -65,7 +65,30 @@ def simulate_gaussian_signal_dgp(
     seed: int = 42,
     quantiles: tuple[float, ...] = DEFAULT_QUANTILES,
 ) -> dict[str, Any]:
-    """Exact i.i.d. Gaussian signal-plus-noise DGP for Theorem 1 verification."""
+    """Exact i.i.d. Gaussian signal-plus-noise DGP for Theorem 1 verification.
+
+    Parameters
+    ----------
+    n:
+        Number of i.i.d. observations to simulate.
+    r2:
+        Population signal-to-noise ratio $R^2$ (clipped to ``[0, 1 - 1e-12]``).
+    sigma_y:
+        Total unconditional return standard deviation.
+    drift:
+        Constant additive mean drift.
+    seed:
+        Random seed for reproducibility.
+    quantiles:
+        Probability levels used to build oracle and empirical reference quantiles.
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary containing ``y``, ``mu_oracle``, ``sigma_eps``, ``sigma_y``,
+        ``p_pos_oracle``, ``theta_pos_oracle``, ``theta_neg_oracle``,
+        ``q_mat_oracle``, ``q_ref_empirical``, ``quantiles``, and ``r2``.
+    """
     rng = np.random.default_rng(seed)
     r2_c = float(np.clip(r2, 0.0, 1.0 - 1e-12))
     sd_mu = math.sqrt(r2_c) * sigma_y
@@ -111,6 +134,34 @@ def simulate_garch_student_t_multistep_dgp(
     Produces a strictly causal latent predictor ``x_t`` scaled so the oracle
     conditional mean ``mu_oracle[t] = H * daily_drift + b * sigma_H[t] * x_t``
     achieves approximately ``target_r2`` explanatory power on ``y_H[t]``.
+
+    Parameters
+    ----------
+    n_days:
+        Number of output daily origins after burn-in.
+    horizon:
+        Forward return aggregation horizon ``H``.
+    target_r2:
+        Target single-step latent signal share (clipped to ``[0, 0.60]``).
+    df:
+        Degrees of freedom of standardized Student-t innovations.
+    daily_drift:
+        Constant daily mean drift.
+    burn_in:
+        Initial GARCH burn-in steps discarded before output.
+    seed:
+        Random seed for reproducibility.
+    quantiles:
+        Probability levels for oracle and causal reference quantile matrices.
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary containing ``y``, ``mu_oracle``, ``sigma_causal``,
+        ``sigma_true``, ``eps_sd``, ``x_latent``, ``p_pos_oracle``,
+        ``theta_pos_oracle``, ``theta_neg_oracle``, ``y_actionable``,
+        ``q_mat_oracle``, ``q_ref_empirical``, ``quantiles``, ``horizon``,
+        ``df``, and ``empirical_r2``.
     """
     rng = np.random.default_rng(seed)
     h = max(int(horizon), 1)
@@ -235,11 +286,40 @@ def simulate_red_team_dgp(
     seed: int = 2026,
     quantiles: tuple[float, ...] = DEFAULT_QUANTILES,
 ) -> dict[str, Any]:
-    """Generate a realistic heteroskedastic fat-tailed ``H``-day return series.
+    r"""Generate a realistic heteroskedastic fat-tailed ``H``-day return series.
 
     Unlike a single-step-only signal, the causal factor ``x_t`` predicts the full
-    ``H``-day cumulative return with exact weekly ``R^2 ≈ r2_weekly`` while preserving
-    authentic ``MA(H-1)`` overlap and Student-t volatility clustering.
+    ``H``-day cumulative return with exact weekly $R^2 \approx r2\_weekly$ while
+    preserving authentic $\mathrm{MA}(H-1)$ overlap and Student-t volatility
+    clustering.
+
+    Parameters
+    ----------
+    n_days:
+        Number of output daily origins after burn-in.
+    horizon:
+        Forward return aggregation horizon ``H``.
+    r2_weekly:
+        Target cumulative ``H``-day explanatory power (clipped to ``[0, 0.40]``).
+    df:
+        Degrees of freedom of standardized Student-t innovations.
+    daily_drift:
+        Constant daily mean drift.
+    burn_in:
+        Initial GARCH burn-in steps discarded before output.
+    seed:
+        Random seed for reproducibility.
+    quantiles:
+        Probability levels for oracle and causal reference quantile matrices.
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary containing ``y``, ``close_path``, ``mu_oracle``,
+        ``sigma_causal``, ``sigma_true``, ``eps_sd``, ``x_factor``,
+        ``p_pos_oracle``, ``theta_pos_oracle``, ``theta_neg_oracle``,
+        ``y_actionable``, ``q_mat_oracle``, ``q_ref_empirical``, ``quantiles``,
+        ``horizon``, ``df``, and ``empirical_r2``.
     """
     rng = np.random.default_rng(seed)
     h = max(int(horizon), 1)
@@ -397,10 +477,27 @@ def build_red_team_suite(
     seed: int = 2026,
     cost_bps: float = 4.0,
 ) -> list[ForecastBundle]:
-    """Construct the 10-model adversarial red-team suite (8 deceptive + 2 honest).
+    """Construct the 12-model adversarial red-team suite (10 deceptive + 2 honest).
 
     Each deceptive model is designed to defeat legacy evaluation protocols while
     giving every pillar (P1..P4) an exclusive, non-redundant adversarial nemesis.
+    Includes ``9_HonestOracleMean`` (unconditional),
+    ``10_HonestTwoPillarActionable`` (actionable), and actionable shrinkage /
+    overshoot gamers (``11_TinyActionable``, ``12_OvershootActionable``).
+
+    Parameters
+    ----------
+    dgp:
+        Dictionary returned by ``simulate_red_team_dgp`` (or compatible keys).
+    seed:
+        Random seed governing noise and snooped-trial generation.
+    cost_bps:
+        One-way transaction cost in basis points stored on each bundle.
+
+    Returns
+    -------
+    list[ForecastBundle]
+        List of 12 ``ForecastBundle`` instances spanning deceptive and honest models.
     """
     rng = np.random.default_rng(seed)
     y = np.asarray(dgp["y"], dtype=np.float64)
