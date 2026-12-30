@@ -1,7 +1,7 @@
 # `anti-tiny-eval`: Four-Pillar Admissibility Protocol for Financial Forecast Evaluation
 
 [![PyPI](https://img.shields.io/pypi/v/anti-tiny-eval.svg)](https://pypi.org/project/anti-tiny-eval/)
-[![Downloads](https://static.pepy.tech/badge/anti-tiny-eval)](https://pepy.tech/projects/anti-tiny-eval)
+[![Downloads](https://img.shields.io/pypi/dm/anti-tiny-eval.svg?label=downloads&color=7c6ae6)](https://pypistats.org/packages/anti-tiny-eval)
 [![Docs](https://img.shields.io/badge/docs-Zensical-blue.svg)](https://gokhansoyturk.github.io/anti-tiny-eval/)
 [![CI Tests](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml)
 [![SSRN](https://img.shields.io/badge/SSRN-7869918-1f4e79.svg)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918)
@@ -147,6 +147,16 @@ python paper/verify_latex.py
 ```
 
 Note: `experiments/colab_tsfm_worker.py` (`chronos-forecasting==3.0.0`) and `experiments/colab_tsfm2_worker.py` (`transformers==5.24.1` `TimesFm2_5ModelForPrediction`) run remotely on a Colab `Tesla T4` VM to produce `outputs/tsfm_raw/`; local evaluations, calendar-synchronized panel bootstrap CIs (`L=10`, verified at `L ∈ {5, 10, 20}`), same-scale baselines (`CoinFlip`/`sgn(Pinball)` × `κσ̂`), 4-lens `90% MCS`, `±20%` threshold sensitivity, figure rendering, and LaTeX verification run completely offline.
+
+## PyPI Download History
+
+<a href="https://pypistats.org/packages/anti-tiny-eval">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/pypi_downloads_dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/pypi_downloads_light.svg" />
+    <img alt="PyPI Download History (without mirrors)" src="assets/pypi_downloads_light.svg" width="100%" />
+  </picture>
+</a>
 
 ## Citation
 

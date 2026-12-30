@@ -1,7 +1,7 @@
 # `anti-tiny-eval`: Four-Pillar Admissibility Protocol for Financial Forecast Evaluation
 
 [![PyPI](https://img.shields.io/pypi/v/anti-tiny-eval.svg)](https://pypi.org/project/anti-tiny-eval/)
-[![Downloads](https://static.pepy.tech/badge/anti-tiny-eval)](https://pepy.tech/projects/anti-tiny-eval)
+[![Downloads](https://img.shields.io/pypi/dm/anti-tiny-eval.svg?label=downloads&color=7c6ae6)](https://pypistats.org/packages/anti-tiny-eval)
 [![Docs](https://img.shields.io/badge/docs-Zensical-blue.svg)](https://gokhansoyturk.github.io/anti-tiny-eval/)
 [![CI Tests](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml)
 [![SSRN](https://img.shields.io/badge/SSRN-7869918-1f4e79.svg)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918)

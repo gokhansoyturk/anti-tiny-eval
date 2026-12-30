@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" width="760" height="316" role="img" aria-label="PyPI Download History for anti-tiny-eval">
+  <defs>
+    <linearGradient id="pastelArea_dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.02" />
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="315" rx="14" fill="#0D1117" stroke="#30363D" />
+  <text x="28" y="36" fill="#F0F6FC" font-size="16" font-weight="700" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">PyPI Download History</text>
+  <text x="28" y="56" fill="#8B949E" font-size="12" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">anti-tiny-eval · cumulative organic installs (without mirrors)</text>
+  <rect x="540" y="20" width="192" height="30" rx="9" fill="#1E1B2E" stroke="#4C3F7A" />
+  <circle cx="558" cy="35" r="4.5" fill="#C4B5FD" />
+  <text x="570" y="39" fill="#DDD6FE" font-size="12" font-weight="600" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">anti-tiny-eval: 221</text>
+  <line x1="68.0" y1="246.0" x2="718.0" y2="246.0" stroke="#30363D" stroke-width="1" />
+  <text x="56.0" y="250.0" text-anchor="end" fill="#8B949E" font-size="12" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">0</text>
+  <line x1="68.0" y1="192.0" x2="718.0" y2="192.0" stroke="#21262D" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="56.0" y="196.0" text-anchor="end" fill="#8B949E" font-size="12" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">100</text>
+  <line x1="68.0" y1="138.0" x2="718.0" y2="138.0" stroke="#21262D" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="56.0" y="142.0" text-anchor="end" fill="#8B949E" font-size="12" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">200</text>
+  <line x1="68.0" y1="84.0" x2="718.0" y2="84.0" stroke="#21262D" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="56.0" y="88.0" text-anchor="end" fill="#8B949E" font-size="12" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">300</text>
+  <line x1="68.0" y1="84.0" x2="68.0" y2="246.0" stroke="#30363D" stroke-width="1" />
+  <line x1="68.0" y1="246.0" x2="68.0" y2="251.0" stroke="#30363D" stroke-width="1" />
+  <text x="68.0" y="268.0" text-anchor="middle" fill="#8B949E" font-size="12" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">Dec 26</text>
+  <line x1="284.7" y1="246.0" x2="284.7" y2="251.0" stroke="#30363D" stroke-width="1" />
+  <text x="284.7" y="268.0" text-anchor="middle" fill="#8B949E" font-size="12" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">Dec 27</text>
+  <line x1="501.3" y1="246.0" x2="501.3" y2="251.0" stroke="#30363D" stroke-width="1" />
+  <text x="501.3" y="268.0" text-anchor="middle" fill="#8B949E" font-size="12" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">Dec 28</text>
+  <line x1="718.0" y1="246.0" x2="718.0" y2="251.0" stroke="#30363D" stroke-width="1" />
+  <text x="718.0" y="268.0" text-anchor="middle" fill="#8B949E" font-size="12" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">Dec 29</text>
+  <path d="M 68.0 187.7 C 176.3 187.7, 176.3 174.2, 284.7 174.2 C 393.0 174.2, 393.0 172.0, 501.3 172.0 C 609.7 172.0, 609.7 126.7, 718.0 126.7 L 718.0 246.0 L 68.0 246.0 Z" fill="url(#pastelArea_dark)" />
+  <path d="M 68.0 187.7 C 176.3 187.7, 176.3 174.2, 284.7 174.2 C 393.0 174.2, 393.0 172.0, 501.3 172.0 C 609.7 172.0, 609.7 126.7, 718.0 126.7" fill="none" stroke="#C4B5FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="68.0" cy="187.7" r="3.8" fill="#0D1117" stroke="#C4B5FD" stroke-width="2.5" />
+  <text x="68.0" y="175.7" text-anchor="middle" fill="#8B949E" font-size="12" font-weight="500" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">108</text>
+  <circle cx="284.7" cy="174.2" r="3.8" fill="#0D1117" stroke="#C4B5FD" stroke-width="2.5" />
+  <text x="284.7" y="162.2" text-anchor="middle" fill="#8B949E" font-size="12" font-weight="500" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">133</text>
+  <circle cx="501.3" cy="172.0" r="3.8" fill="#0D1117" stroke="#C4B5FD" stroke-width="2.5" />
+  <text x="501.3" y="160.0" text-anchor="middle" fill="#8B949E" font-size="12" font-weight="500" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">137</text>
+  <circle cx="718.0" cy="126.7" r="5.0" fill="#0D1117" stroke="#C4B5FD" stroke-width="2.5" />
+  <text x="712.0" y="114.7" text-anchor="end" fill="#DDD6FE" font-size="12" font-weight="700" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">221</text>
+  <text x="28" y="300" fill="#8B949E" font-size="12" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">Source: pypistats.org (without mirrors)</text>
+  <text x="732" y="300" text-anchor="end" fill="#8B949E" font-size="12" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">Updated 2026-12-29</text>
+</svg>
