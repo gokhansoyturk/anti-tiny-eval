@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.3
+
+- Added auto-updating Star-History-style XKCD **PyPI Download History** chart (organic `without_mirrors`, starting from 0, embedded `xkcd` font and maintainer avatar) to GitHub `README.md` and `README_PYPI.md` via daily GitHub Actions workflow.
+- Unified `for-the-badge` styling across GitHub, PyPI, and documentation landing pages.
+- Zero algorithmic changes; core implementation and all 31 unit tests remain identical to `v1.1.1`.
+
 ## v1.1.2
 
 - Added PyPI-clean `README_PYPI.md` (Unicode/plain-text math with zero broken LaTeX rendering on PyPI) and linked live documentation prominently at the top.

@@ -5,7 +5,7 @@ from __future__ import annotations
 import importlib
 from typing import Any
 
-__version__ = "1.1.2"
+__version__ = "1.1.3"
 
 from .czar_loss import (
     czar_loss_and_derivatives,

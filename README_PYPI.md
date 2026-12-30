@@ -113,7 +113,7 @@ If you use this software or evaluation protocol, please cite the archived reposi
   author  = {Soyt{\"u}rk, G{\"o}khan},
   title   = {anti-tiny-eval: Zero-Parameter Directional Value Decomposition and Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts},
   year    = {2026},
-  version = {1.1.2},
+  version = {1.1.3},
   doi     = {10.5281/zenodo.25667136},
   url     = {https://github.com/gokhansoyturk/anti-tiny-eval},
   license = {MIT}
