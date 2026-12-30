@@ -1,6 +1,6 @@
 # Table 6 — Smooth CZAR-Style & Exact Kinked PKSL CZAR Sensitivity Sweep (7 Assets, H=5D, N_trials=17)
 
-Sweeps smooth `C^2` surrogate (`beta in {0, 1, 3, 10, 30}` x `reg_lambda in {0.1, 5.0}`, `delta=1.5, eps_div=0.05`) and exact original kinked `C^0` PKSL CZAR (`arXiv:2609.36061`, `alpha in {1.0, 0.3, 0.05, 0.005}` with correlated `beta*(alpha)`) vs. `LGBM_MAE`, `LGBM_Pinball`, and `TwoPillar_Conditional`. Homogeneous-grid CSCV PBO (PoL): Smooth-10 mean `0.361` (`0.449`), All-14 mean `0.477` (`0.463`).
+Sweeps smooth `C^{1,1}` (piecewise-`C^2`) surrogate (`beta in {0, 1, 3, 10, 30}` x LightGBM leaf `L_2` `reg_lambda in {0.1, 5.0}`, `delta=1.5, eps_div=0.05`) and exact original kinked `C^0` PKSL CZAR (`arXiv:2609.36061`, `alpha in {1.0, 0.3, 0.05, 0.005}` with correlated `beta*(alpha)`) vs. `LGBM_MAE`, `LGBM_Pinball`, and `TwoPillar_Conditional`. Homogeneous-grid CSCV PBO (PoL): Smooth-10 mean `0.361` (`0.449`), All-14 mean `0.477` (`0.463`).
 
 | Config | MAE/0 | CRPS Sk | DA_evt | Cap Sh | Tiny Sh | Over Sh | AUC_cap | Med β | Med disp | Sh4 | Sh8 | 4P (/7) | t(DV_cap) | t(MAE) |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

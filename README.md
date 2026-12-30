@@ -106,7 +106,7 @@ anti-tiny-eval/
 │   └── *.json, table*.*    # Results & Markdown/LaTeX Tables (Prop. 1-2, red-team, cross-asset, CZAR, unified TSFM, panel MCS, ±20% sensitivity)
 └── paper/
     ├── main.tex            # Self-contained Overleaf/arXiv manuscript (Sections 1-9 + Appendices A-B)
-    ├── main.pdf            # Compiled 28-page camera-ready PDF (3.87 MB, 0 errors, 0 BibTeX/Overfull/non-font warnings)
+    ├── main.pdf            # Compiled 29-page camera-ready PDF (3.87 MB, 0 errors, 0 BibTeX/Overfull/non-font warnings)
     ├── references.bib      # Live-verified BibTeX bibliography (38 entries, 0 warnings)
     ├── tables/             # 12 sanitized single-column-safe LaTeX tables copied by build_overleaf_bundle.py
     ├── figures/            # 11 PNG figures (fig1..fig11) copied by build_overleaf_bundle.py

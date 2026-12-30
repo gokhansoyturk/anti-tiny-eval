@@ -28,7 +28,11 @@ def czar_loss_and_derivatives(
     """Compute CZAR loss, first derivative (grad), and second derivative (hess).
 
     Inputs are volatility-standardized returns ``z_true = y / sigma`` and
-    standardized predictions ``z_pred = y_hat / sigma``.
+    standardized predictions ``z_pred = y_hat / sigma``. Note that for
+    ``beta * |z_true| > 0`` the loss is ``C^{1,1}`` (piecewise-``C^2``): its
+    first derivative is continuous at ``e = 0`` (``grad = 0``), while the branch
+    Hessians are ``1 + eps_div`` for ``e <= 0`` vs. ``beta_eff * (1 + eps_div)``
+    for ``e > 0``.
     """
     z = np.asarray(z_true, dtype=np.float64)
     zh = np.asarray(z_pred, dtype=np.float64)

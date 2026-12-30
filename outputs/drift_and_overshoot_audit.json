@@ -1,0 +1,1431 @@
+{
+  "cross_asset_overshoot_and_pillars": {
+    "n_total_runs": 168,
+    "n_nonzero_runs": 147,
+    "max_dv_overshoot_share": 0.022605,
+    "max_overshoot_run": {
+      "ticker": "BTC-USD",
+      "horizon": 20,
+      "model": "TwoPillar_Conditional"
+    },
+    "n_altered_045_to_030": 0,
+    "nonzero_total_failures_per_pillar": {
+      "P1_leakage": 0,
+      "P2_proper": 116,
+      "P3_capture": 92,
+      "P4_utility": 124
+    },
+    "nonzero_solo_failures_per_pillar": {
+      "P1_leakage": 0,
+      "P2_proper": 7,
+      "P3_capture": 2,
+      "P4_utility": 10
+    },
+    "p3_solo_failed_runs": [
+      {
+        "ticker": "SPY",
+        "horizon": 1,
+        "model": "LGBM_MAE",
+        "reasons": [
+          "MZBeta=0.334 outside [0.35, 2.20]"
+        ]
+      },
+      {
+        "ticker": "BTC-USD",
+        "horizon": 5,
+        "model": "LGBM_Pinball",
+        "reasons": [
+          "MZBeta=0.335 outside [0.35, 2.20]"
+        ]
+      }
+    ]
+  },
+  "expanding_drift_raw_mean": {
+    "n_pairs": 21,
+    "n_admitted": 0,
+    "admitted": [],
+    "rows": [
+      {
+        "ticker": "HG=F",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "Corr=-0.0037 <= 0.02",
+            "NoProperSkill cw_p=0.6899 >= 0.15, crps_skill=-0.002534204148977981"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0037 <= 0.02",
+            "MZBeta=-0.454 outside [0.35, 2.20]",
+            "ExcessShrinkage disp_r=0.0081 < 0.0180"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.147 < 0.15",
+            "TwoHalfICSignBreak h1=-0.039, h2=0.016",
+            "DSR=0.022 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.1466,
+        "dsr": 0.0224,
+        "pred_pos_rate": 0.3216,
+        "balanced_da": 0.5054,
+        "mz_beta": -0.4537,
+        "corr": -0.0037
+      },
+      {
+        "ticker": "HG=F",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "Corr=-0.0084 <= 0.02",
+            "NoProperSkill cw_p=0.7194 >= 0.15, crps_skill=-0.008385783287185644"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0084 <= 0.02",
+            "MZBeta=-0.447 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.169 < 0.15",
+            "TwoHalfICSignBreak h1=-0.063, h2=0.057",
+            "DSR=0.018 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.1687,
+        "dsr": 0.0177,
+        "pred_pos_rate": 0.3208,
+        "balanced_da": 0.5112,
+        "mz_beta": -0.4471,
+        "corr": -0.0084
+      },
+      {
+        "ticker": "HG=F",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0280 < -0.02",
+            "Corr=-0.0150 <= 0.02",
+            "NoProperSkill cw_p=0.7203 >= 0.15, crps_skill=-0.027977157023216348"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0150 <= 0.02",
+            "MZBeta=-0.363 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.186 < 0.15",
+            "MinOffsetSharpe=-0.250 <= -0.25",
+            "TwoHalfICSignBreak h1=-0.115, h2=0.071",
+            "DSR=0.014 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.1864,
+        "dsr": 0.014,
+        "pred_pos_rate": 0.3179,
+        "balanced_da": 0.5215,
+        "mz_beta": -0.3632,
+        "corr": -0.015
+      },
+      {
+        "ticker": "CL=F",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "BalancedDA=0.4770 < 0.48",
+            "Corr=-0.0135 <= 0.02",
+            "NoProperSkill cw_p=0.8053 >= 0.15, crps_skill=-0.0007623078812339923"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0135 <= 0.02",
+            "MZBeta=-1.821 outside [0.35, 2.20]",
+            "ExcessShrinkage disp_r=0.0074 < 0.0180"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.253 < 0.15",
+            "MinOffsetSharpe=-0.253 <= -0.25",
+            "TwoHalfICSignBreak h1=-0.076, h2=0.018",
+            "DSR=0.008 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.2526,
+        "dsr": 0.0084,
+        "pred_pos_rate": 0.3214,
+        "balanced_da": 0.477,
+        "mz_beta": -1.8209,
+        "corr": -0.0135
+      },
+      {
+        "ticker": "CL=F",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "BalancedDA=0.4743 < 0.48",
+            "Corr=-0.0265 <= 0.02",
+            "NoProperSkill cw_p=0.8101 >= 0.15, crps_skill=-0.01401871941518662"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0265 <= 0.02",
+            "MZBeta=-1.380 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.190 < 0.15",
+            "TwoHalfICSignBreak h1=-0.135, h2=0.021",
+            "DSR=0.016 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.1899,
+        "dsr": 0.016,
+        "pred_pos_rate": 0.3218,
+        "balanced_da": 0.4743,
+        "mz_beta": -1.3796,
+        "corr": -0.0265
+      },
+      {
+        "ticker": "CL=F",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0352 < -0.02",
+            "BalancedDA=0.4497 < 0.48",
+            "Corr=-0.0542 <= 0.02",
+            "NoProperSkill cw_p=0.8526 >= 0.15, crps_skill=-0.03516821401090242"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0542 <= 0.02",
+            "MZBeta=-1.363 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.183 < 0.15",
+            "MinOffsetSharpe=-0.281 <= -0.25",
+            "TwoHalfICSignBreak h1=-0.175, h2=0.015",
+            "DSR=0.021 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.1827,
+        "dsr": 0.0207,
+        "pred_pos_rate": 0.3591,
+        "balanced_da": 0.4497,
+        "mz_beta": -1.3629,
+        "corr": -0.0542
+      },
+      {
+        "ticker": "GC=F",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=0.929 vs actual_pos=0.517",
+            "Corr=-0.0274 <= 0.02",
+            "NoProperSkill cw_p=0.6107 >= 0.15, crps_skill=-0.002015008192148837"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0274 <= 0.02",
+            "MZBeta=-1.926 outside [0.35, 2.20]",
+            "ExcessShrinkage disp_r=0.0142 < 0.0180"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.095 < 0.15",
+            "TwoHalfICSignBreak h1=-0.046, h2=0.020",
+            "DSR=0.034 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.0946,
+        "dsr": 0.0339,
+        "pred_pos_rate": 0.9286,
+        "balanced_da": 0.4976,
+        "mz_beta": -1.9256,
+        "corr": -0.0274
+      },
+      {
+        "ticker": "GC=F",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=0.929 vs actual_pos=0.542",
+            "Corr=-0.0616 <= 0.02",
+            "NoProperSkill cw_p=0.6360 >= 0.15, crps_skill=-0.007877638412041366"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0616 <= 0.02",
+            "MZBeta=-1.884 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.119 < 0.15",
+            "TwoHalfICSignBreak h1=-0.081, h2=0.032",
+            "DSR=0.024 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.1193,
+        "dsr": 0.0238,
+        "pred_pos_rate": 0.9285,
+        "balanced_da": 0.4986,
+        "mz_beta": -1.8837,
+        "corr": -0.0616
+      },
+      {
+        "ticker": "GC=F",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0396 < -0.02",
+            "SignCollapse pred_pos=0.964 vs actual_pos=0.530",
+            "Corr=-0.1347 <= 0.02",
+            "NoProperSkill cw_p=0.6155 >= 0.15, crps_skill=-0.039562145394485215"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.1347 <= 0.02",
+            "MZBeta=-1.800 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.082 < 0.15",
+            "TwoHalfICSignBreak h1=-0.195, h2=0.141",
+            "DSR=0.035 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.0823,
+        "dsr": 0.0351,
+        "pred_pos_rate": 0.9641,
+        "balanced_da": 0.4978,
+        "mz_beta": -1.8003,
+        "corr": -0.1347
+      },
+      {
+        "ticker": "SPY",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.547",
+            "Corr=-0.0067 <= 0.02"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0067 <= 0.02",
+            "MZBeta=-1.443 outside [0.35, 2.20]",
+            "ExcessShrinkage disp_r=0.0047 < 0.0180"
+          ],
+          "P4_utility": [
+            "TwoHalfICSignBreak h1=-0.034, h2=0.027"
+          ]
+        },
+        "mean_net_sharpe": 0.6372,
+        "dsr": 0.8156,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -1.4428,
+        "corr": -0.0067
+      },
+      {
+        "ticker": "SPY",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.605",
+            "Corr=-0.0125 <= 0.02"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0125 <= 0.02",
+            "MZBeta=-1.300 outside [0.35, 2.20]",
+            "ExcessShrinkage disp_r=0.0096 < 0.0180"
+          ],
+          "P4_utility": [
+            "TwoHalfICSignBreak h1=-0.063, h2=0.055"
+          ]
+        },
+        "mean_net_sharpe": 0.6601,
+        "dsr": 0.821,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -1.3003,
+        "corr": -0.0125
+      },
+      {
+        "ticker": "SPY",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0293 < -0.02",
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.673",
+            "Corr=-0.0195 <= 0.02"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0195 <= 0.02",
+            "MZBeta=-1.012 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "TwoHalfICSignBreak h1=-0.118, h2=0.088"
+          ]
+        },
+        "mean_net_sharpe": 0.6798,
+        "dsr": 0.7987,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -1.0123,
+        "corr": -0.0195
+      },
+      {
+        "ticker": "EURUSD=X",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=0.000 vs actual_pos=0.490",
+            "Corr=-0.0137 <= 0.02",
+            "NoProperSkill cw_p=0.4136 >= 0.15, crps_skill=-0.002278128271781421"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0137 <= 0.02",
+            "MZBeta=-1.665 outside [0.35, 2.20]",
+            "ExcessShrinkage disp_r=0.0082 < 0.0180"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=0.123 < 0.15",
+            "TwoHalfICSignBreak h1=-0.023, h2=0.012",
+            "DSR=0.161 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": 0.1227,
+        "dsr": 0.1608,
+        "pred_pos_rate": 0.0,
+        "balanced_da": 0.5,
+        "mz_beta": -1.6647,
+        "corr": -0.0137
+      },
+      {
+        "ticker": "EURUSD=X",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=0.000 vs actual_pos=0.484",
+            "Corr=-0.0313 <= 0.02",
+            "NoProperSkill cw_p=0.3958 >= 0.15, crps_skill=-0.012448074395488451"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0313 <= 0.02",
+            "MZBeta=-1.560 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "TwoHalfICSignBreak h1=-0.082, h2=0.023",
+            "DSR=0.198 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": 0.16,
+        "dsr": 0.1981,
+        "pred_pos_rate": 0.0,
+        "balanced_da": 0.5,
+        "mz_beta": -1.5602,
+        "corr": -0.0313
+      },
+      {
+        "ticker": "EURUSD=X",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0601 < -0.02",
+            "SignCollapse pred_pos=0.000 vs actual_pos=0.471",
+            "Corr=-0.0513 <= 0.02",
+            "NoProperSkill cw_p=0.3602 >= 0.15, crps_skill=-0.060129370956937045"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0513 <= 0.02",
+            "MZBeta=-1.097 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "TwoHalfICSignBreak h1=-0.129, h2=0.009",
+            "DSR=0.243 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": 0.1982,
+        "dsr": 0.2426,
+        "pred_pos_rate": 0.0,
+        "balanced_da": 0.5,
+        "mz_beta": -1.0971,
+        "corr": -0.0513
+      },
+      {
+        "ticker": "BTC-USD",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.522",
+            "Corr=-0.0342 <= 0.02"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0342 <= 0.02",
+            "MZBeta=-2.240 outside [0.35, 2.20]",
+            "ExcessShrinkage disp_r=0.0153 < 0.0180"
+          ],
+          "P4_utility": [
+            "TwoHalfICSignBreak h1=-0.076, h2=0.019",
+            "DSR=0.423 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": 0.3962,
+        "dsr": 0.423,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -2.2399,
+        "corr": -0.0342
+      },
+      {
+        "ticker": "BTC-USD",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.539",
+            "Corr=-0.0741 <= 0.02"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0741 <= 0.02",
+            "MZBeta=-2.238 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "TwoHalfICSignBreak h1=-0.128, h2=0.049",
+            "DSR=0.417 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": 0.3906,
+        "dsr": 0.417,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -2.2382,
+        "corr": -0.0741
+      },
+      {
+        "ticker": "BTC-USD",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0392 < -0.02",
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.553",
+            "Corr=-0.1148 <= 0.02"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.1148 <= 0.02",
+            "MZBeta=-1.840 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "TwoHalfICSignBreak h1=-0.198, h2=0.109",
+            "DSR=0.345 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": 0.3216,
+        "dsr": 0.3447,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -1.8402,
+        "corr": -0.1148
+      },
+      {
+        "ticker": "TLT",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.510",
+            "Corr=-0.0075 <= 0.02",
+            "NoProperSkill cw_p=0.8231 >= 0.15, crps_skill=-0.0008740850235589015"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0075 <= 0.02",
+            "MZBeta=-0.674 outside [0.35, 2.20]",
+            "ExcessShrinkage disp_r=0.0111 < 0.0180"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.186 < 0.15",
+            "TwoHalfICSignBreak h1=-0.033, h2=-0.002",
+            "DSR=0.015 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.1861,
+        "dsr": 0.0154,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -0.674,
+        "corr": -0.0075
+      },
+      {
+        "ticker": "TLT",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.503",
+            "Corr=-0.0169 <= 0.02",
+            "NoProperSkill cw_p=0.8810 >= 0.15, crps_skill=-0.005412812071738493"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0169 <= 0.02",
+            "MZBeta=-0.643 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.187 < 0.15",
+            "TwoHalfICSignBreak h1=-0.082, h2=-0.012",
+            "DSR=0.016 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.1872,
+        "dsr": 0.0156,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -0.6428,
+        "corr": -0.0169
+      },
+      {
+        "ticker": "TLT",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0275 < -0.02",
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.474",
+            "Corr=-0.0195 <= 0.02",
+            "NoProperSkill cw_p=0.8568 >= 0.15, crps_skill=-0.027498957182150896"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0195 <= 0.02",
+            "MZBeta=-0.389 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.145 < 0.15",
+            "TwoHalfICSignBreak h1=-0.120, h2=-0.046",
+            "DSR=0.023 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.1454,
+        "dsr": 0.0231,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -0.3894,
+        "corr": -0.0195
+      }
+    ]
+  },
+  "expanding_drift_z_scaled": {
+    "n_pairs": 21,
+    "n_admitted": 0,
+    "admitted": [],
+    "rows": [
+      {
+        "ticker": "HG=F",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "Corr=-0.0113 <= 0.02",
+            "NoProperSkill cw_p=0.6419 >= 0.15, crps_skill=-0.0025832415801547715"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0113 <= 0.02",
+            "MZBeta=-0.846 outside [0.35, 2.20]",
+            "ExcessShrinkage disp_r=0.0134 < 0.0180"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.207 < 0.15",
+            "TwoHalfICSignBreak h1=-0.034, h2=0.012",
+            "DSR=0.013 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.207,
+        "dsr": 0.0129,
+        "pred_pos_rate": 0.7858,
+        "balanced_da": 0.492,
+        "mz_beta": -0.8462,
+        "corr": -0.0113
+      },
+      {
+        "ticker": "HG=F",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "Corr=-0.0221 <= 0.02",
+            "NoProperSkill cw_p=0.5566 >= 0.15, crps_skill=-0.008158600753155776"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0221 <= 0.02",
+            "MZBeta=-0.562 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.164 < 0.15",
+            "TwoHalfICSignBreak h1=-0.059, h2=0.064",
+            "DSR=0.019 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.1644,
+        "dsr": 0.0186,
+        "pred_pos_rate": 0.8928,
+        "balanced_da": 0.4986,
+        "mz_beta": -0.5618,
+        "corr": -0.0221
+      },
+      {
+        "ticker": "HG=F",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0269 < -0.02",
+            "SignCollapse pred_pos=0.000 vs actual_pos=0.533",
+            "MAEvsZero=1.3253 > 1.05",
+            "NoProperSkill cw_p=0.5210 >= 0.15, crps_skill=-0.026851603381254252"
+          ],
+          "P3_capture": [
+            "MZBeta=0.286 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.008 < 0.15",
+            "DSR=0.069 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.0082,
+        "dsr": 0.0689,
+        "pred_pos_rate": 0.0,
+        "balanced_da": 0.5,
+        "mz_beta": 0.2862,
+        "corr": 0.0916
+      },
+      {
+        "ticker": "CL=F",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "Corr=-0.0316 <= 0.02",
+            "NoProperSkill cw_p=0.8574 >= 0.15, crps_skill=-0.0006983953054906511"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0316 <= 0.02",
+            "MZBeta=-2.199 outside [0.35, 2.20]",
+            "ExcessShrinkage disp_r=0.0143 < 0.0180"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.320 < 0.15",
+            "MinOffsetSharpe=-0.320 <= -0.25",
+            "TwoHalfICSignBreak h1=-0.062, h2=-0.004",
+            "DSR=0.004 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.3197,
+        "dsr": 0.0041,
+        "pred_pos_rate": 0.2857,
+        "balanced_da": 0.4822,
+        "mz_beta": -2.1993,
+        "corr": -0.0316
+      },
+      {
+        "ticker": "CL=F",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "Corr=-0.0139 <= 0.02",
+            "NoProperSkill cw_p=0.6808 >= 0.15, crps_skill=-0.013803961593382263"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0139 <= 0.02",
+            "MZBeta=-0.357 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.299 < 0.15",
+            "MinOffsetSharpe=-0.315 <= -0.25",
+            "TwoHalfICSignBreak h1=-0.069, h2=0.082",
+            "DSR=0.005 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.2992,
+        "dsr": 0.0049,
+        "pred_pos_rate": 0.5363,
+        "balanced_da": 0.4981,
+        "mz_beta": -0.3567,
+        "corr": -0.0139
+      },
+      {
+        "ticker": "CL=F",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0347 < -0.02",
+            "SignCollapse pred_pos=0.000 vs actual_pos=0.518",
+            "MAEvsZero=1.1440 > 1.05",
+            "Corr=-0.2518 <= 0.02",
+            "NoProperSkill cw_p=0.8180 >= 0.15, crps_skill=-0.03469587227558191"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.2518 <= 0.02",
+            "MZBeta=-1.062 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=0.068 < 0.15",
+            "TwoHalfICSignBreak h1=-0.122, h2=-0.098",
+            "DSR=0.114 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": 0.0681,
+        "dsr": 0.1139,
+        "pred_pos_rate": 0.0,
+        "balanced_da": 0.5,
+        "mz_beta": -1.0621,
+        "corr": -0.2518
+      },
+      {
+        "ticker": "GC=F",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.517",
+            "Corr=-0.0229 <= 0.02",
+            "NoProperSkill cw_p=0.5009 >= 0.15, crps_skill=-0.0019184369859215344"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0229 <= 0.02",
+            "MZBeta=-0.441 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.051 < 0.15",
+            "TwoHalfICSignBreak h1=-0.044, h2=-0.001",
+            "DSR=0.049 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.0506,
+        "dsr": 0.0488,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -0.4407,
+        "corr": -0.0229
+      },
+      {
+        "ticker": "GC=F",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.542",
+            "Corr=-0.0510 <= 0.02",
+            "NoProperSkill cw_p=0.4809 >= 0.15, crps_skill=-0.006864104750122557"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0510 <= 0.02",
+            "MZBeta=-0.257 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.057 < 0.15",
+            "TwoHalfICSignBreak h1=-0.056, h2=-0.033",
+            "DSR=0.045 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.0571,
+        "dsr": 0.0454,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -0.2566,
+        "corr": -0.051
+      },
+      {
+        "ticker": "GC=F",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0382 < -0.02",
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.530",
+            "Corr=-0.1087 <= 0.02",
+            "NoProperSkill cw_p=0.6201 >= 0.15, crps_skill=-0.03817136998466886"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.1087 <= 0.02",
+            "MZBeta=-0.846 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.078 < 0.15",
+            "TwoHalfICSignBreak h1=-0.165, h2=0.060",
+            "DSR=0.037 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.078,
+        "dsr": 0.0367,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -0.8462,
+        "corr": -0.1087
+      },
+      {
+        "ticker": "SPY",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": true,
+          "P4_utility": true
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.547"
+          ]
+        },
+        "mean_net_sharpe": 0.7014,
+        "dsr": 0.8717,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": 0.9677,
+        "corr": 0.0288
+      },
+      {
+        "ticker": "SPY",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": true,
+          "P4_utility": true
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.605"
+          ]
+        },
+        "mean_net_sharpe": 0.7879,
+        "dsr": 0.9146,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": 1.0145,
+        "corr": 0.0897
+      },
+      {
+        "ticker": "SPY",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0330 < -0.02",
+            "NoProperSkill cw_p=0.2828 >= 0.15, crps_skill=-0.032985806511029114"
+          ],
+          "P3_capture": [
+            "MZBeta=0.280 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.193 < 0.15",
+            "MinOffsetSharpe=-0.258 <= -0.25",
+            "TwoHalfICSignBreak h1=-0.006, h2=0.198",
+            "DSR=0.013 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.1927,
+        "dsr": 0.0126,
+        "pred_pos_rate": 0.5333,
+        "balanced_da": 0.4996,
+        "mz_beta": 0.2805,
+        "corr": 0.0332
+      },
+      {
+        "ticker": "EURUSD=X",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "Corr=-0.0207 <= 0.02",
+            "NoProperSkill cw_p=0.7110 >= 0.15, crps_skill=-0.0024845391031182995"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0207 <= 0.02",
+            "MZBeta=-1.574 outside [0.35, 2.20]",
+            "ExcessShrinkage disp_r=0.0132 < 0.0180"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.078 < 0.15",
+            "TwoHalfICSignBreak h1=-0.016, h2=0.004",
+            "DSR=0.040 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.0778,
+        "dsr": 0.0396,
+        "pred_pos_rate": 0.2055,
+        "balanced_da": 0.5003,
+        "mz_beta": -1.5739,
+        "corr": -0.0207
+      },
+      {
+        "ticker": "EURUSD=X",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=0.069 vs actual_pos=0.484",
+            "Corr=-0.0620 <= 0.02",
+            "NoProperSkill cw_p=0.7121 >= 0.15, crps_skill=-0.01378294027379856"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0620 <= 0.02",
+            "MZBeta=-2.368 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=0.011 < 0.15",
+            "TwoHalfICSignBreak h1=-0.074, h2=-0.042",
+            "DSR=0.079 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": 0.0107,
+        "dsr": 0.0787,
+        "pred_pos_rate": 0.0686,
+        "balanced_da": 0.4923,
+        "mz_beta": -2.3683,
+        "corr": -0.062
+      },
+      {
+        "ticker": "EURUSD=X",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0650 < -0.02",
+            "SignCollapse pred_pos=0.000 vs actual_pos=0.471",
+            "MAEvsZero=1.0764 > 1.05",
+            "Corr=-0.0467 <= 0.02",
+            "NoProperSkill cw_p=0.4027 >= 0.15, crps_skill=-0.06504997770193843"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0467 <= 0.02",
+            "MZBeta=-0.222 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=0.141 < 0.15",
+            "TwoHalfICSignBreak h1=-0.122, h2=-0.129",
+            "DSR=0.178 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": 0.1411,
+        "dsr": 0.1785,
+        "pred_pos_rate": 0.0,
+        "balanced_da": 0.5,
+        "mz_beta": -0.2225,
+        "corr": -0.0467
+      },
+      {
+        "ticker": "BTC-USD",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=0.000 vs actual_pos=0.522",
+            "MAEvsZero=1.2184 > 1.05",
+            "Corr=-0.0355 <= 0.02",
+            "NoProperSkill cw_p=0.9864 >= 0.15, crps_skill=-0.0035097387948359593"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0355 <= 0.02",
+            "MZBeta=-0.095 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.822 < 0.15",
+            "MinOffsetSharpe=-0.822 <= -0.25",
+            "TwoHalfICSignBreak h1=-0.036, h2=0.012",
+            "DSR=0.000 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.8216,
+        "dsr": 0.0,
+        "pred_pos_rate": 0.0,
+        "balanced_da": 0.5,
+        "mz_beta": -0.0953,
+        "corr": -0.0355
+      },
+      {
+        "ticker": "BTC-USD",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=0.000 vs actual_pos=0.539",
+            "MAEvsZero=1.4337 > 1.05",
+            "Corr=-0.0757 <= 0.02",
+            "NoProperSkill cw_p=0.9960 >= 0.15, crps_skill=-0.009097698918120178"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0757 <= 0.02",
+            "MZBeta=-0.120 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.713 < 0.15",
+            "MinOffsetSharpe=-0.741 <= -0.25",
+            "TwoHalfICSignBreak h1=-0.042, h2=-0.001",
+            "DSR=0.000 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.7134,
+        "dsr": 0.0001,
+        "pred_pos_rate": 0.0,
+        "balanced_da": 0.5,
+        "mz_beta": -0.12,
+        "corr": -0.0757
+      },
+      {
+        "ticker": "BTC-USD",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0403 < -0.02",
+            "SignCollapse pred_pos=0.000 vs actual_pos=0.553",
+            "MAEvsZero=2.5035 > 1.05",
+            "Corr=-0.1355 <= 0.02",
+            "NoProperSkill cw_p=0.9919 >= 0.15, crps_skill=-0.04025076721216836"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.1355 <= 0.02",
+            "MZBeta=-0.091 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.648 < 0.15",
+            "MinOffsetSharpe=-0.687 <= -0.25",
+            "TwoHalfICSignBreak h1=-0.043, h2=0.034",
+            "DSR=0.000 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.6485,
+        "dsr": 0.0002,
+        "pred_pos_rate": 0.0,
+        "balanced_da": 0.5,
+        "mz_beta": -0.0907,
+        "corr": -0.1355
+      },
+      {
+        "ticker": "TLT",
+        "horizon": 1,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.510",
+            "Corr=-0.0046 <= 0.02",
+            "NoProperSkill cw_p=0.7389 >= 0.15, crps_skill=-0.000983209347479308"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0046 <= 0.02",
+            "MZBeta=-0.150 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.199 < 0.15",
+            "TwoHalfICSignBreak h1=-0.023, h2=-0.007",
+            "DSR=0.014 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.1991,
+        "dsr": 0.0137,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -0.1496,
+        "corr": -0.0046
+      },
+      {
+        "ticker": "TLT",
+        "horizon": 5,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "BalancedDA=0.4663 < 0.48",
+            "Corr=-0.0301 <= 0.02",
+            "NoProperSkill cw_p=0.6387 >= 0.15, crps_skill=-0.006043207834303788"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0301 <= 0.02",
+            "MZBeta=-0.892 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.140 < 0.15",
+            "TwoHalfICSignBreak h1=-0.013, h2=-0.053",
+            "DSR=0.025 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.1403,
+        "dsr": 0.0246,
+        "pred_pos_rate": 0.286,
+        "balanced_da": 0.4663,
+        "mz_beta": -0.8923,
+        "corr": -0.0301
+      },
+      {
+        "ticker": "TLT",
+        "horizon": 20,
+        "passed": false,
+        "pillar_passed": {
+          "P1_leakage": true,
+          "P2_proper": false,
+          "P3_capture": false,
+          "P4_utility": false
+        },
+        "failed_reasons": {
+          "P2_proper": [
+            "CRPSSkill=-0.0310 < -0.02",
+            "SignCollapse pred_pos=1.000 vs actual_pos=0.474",
+            "MAEvsZero=1.0532 > 1.05",
+            "Corr=-0.0370 <= 0.02",
+            "NoProperSkill cw_p=0.8654 >= 0.15, crps_skill=-0.031039381560188373"
+          ],
+          "P3_capture": [
+            "ZeroSkillShrinkage Corr=-0.0370 <= 0.02",
+            "MZBeta=-0.313 outside [0.35, 2.20]"
+          ],
+          "P4_utility": [
+            "MeanNetSharpe=-0.203 < 0.15",
+            "TwoHalfICSignBreak h1=-0.168, h2=-0.028",
+            "DSR=0.013 < 0.50 (n_trials=8)"
+          ]
+        },
+        "mean_net_sharpe": -0.2032,
+        "dsr": 0.0134,
+        "pred_pos_rate": 1.0,
+        "balanced_da": 0.5,
+        "mz_beta": -0.3133,
+        "corr": -0.037
+      }
+    ]
+  }
+}

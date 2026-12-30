@@ -141,7 +141,29 @@ def _bayes_opt_z(mu: float, sd: float, loss_fn) -> float:
 
 def test_proposition5_smooth_2mu_ceiling_vs_pksl_slope() -> None:
     mu_small = 1e-4
-    # Smooth C^2 surrogate: unit local slope at mu -> 0 and strictly below 2*mu across (delta, beta)
+    # Smooth C^{1,1} (piecewise-C^2) surrogate: continuous zero gradient and branch Hessians at e -> 0-/+
+    _, g_lr, h_lr = czar_loss_and_derivatives(
+        np.array([1.5, 1.5]),
+        np.array([1.5 - 1e-9, 1.5 + 1e-9]),
+        beta=10.0,
+        delta=1.5,
+        eps_div=0.05,
+    )
+    assert abs(g_lr[0]) < 1e-8 and abs(g_lr[1]) < 1e-8
+    assert abs(h_lr[0] - 1.05) < 1e-9
+    assert abs(h_lr[1] - (1.05 / (1.0 + 10.0 * 1.5))) < 1e-9
+    # Symmetric strictly positive Pseudo-Huber + quadratic floor at z = 0
+    l0, g0, h0 = czar_loss_and_derivatives(
+        np.array([0.0, 0.0, 0.0]),
+        np.array([-2.0, 0.0, 2.0]),
+        beta=10.0,
+        delta=1.5,
+        eps_div=0.05,
+    )
+    assert l0[0] > 0.0 and l0[1] == 0.0 and abs(l0[0] - l0[2]) < 1e-12
+    assert abs(g0[0] + g0[2]) < 1e-12 and g0[2] > 0.0 and abs(g0[1]) < 1e-12
+    assert h0[0] > 0.05 and h0[1] == 1.05 and abs(h0[0] - h0[2]) < 1e-12
+    # Unit local slope at mu -> 0 and strictly below 2*mu across (delta, beta)
     for delta, beta in ((1.5, 3.0), (1.5, 30.0), (0.1, 30.0)):
         zh_small = _bayes_opt_z(
             mu_small,

@@ -17,7 +17,7 @@
     "n_events_pooled": 3118,
     "n_fz0_com_valid_pooled": 10500,
     "n_fz0_nat_valid_pooled": 10492,
-    "runtime_sec": 15.19
+    "runtime_sec": 14.0
   },
   "summary_rows": [
     {
@@ -638,28 +638,28 @@
   "kappa_sweep": [
     {
       "kappa": 0.5,
-      "CoinFlip_cap_sh": 0.3075,
-      "CoinFlip_dv_cap_z_evt": 0.2505,
+      "CoinFlip_cap_sh": 0.3062,
+      "CoinFlip_dv_cap_z_evt": 0.2503,
       "sgnPinball_cap_sh": 0.306,
       "sgnPinball_dv_cap_z_evt": 0.2606
     },
     {
       "kappa": 0.8,
-      "CoinFlip_cap_sh": 0.492,
-      "CoinFlip_dv_cap_z_evt": 0.4008,
+      "CoinFlip_cap_sh": 0.4899,
+      "CoinFlip_dv_cap_z_evt": 0.4005,
       "sgnPinball_cap_sh": 0.4896,
       "sgnPinball_dv_cap_z_evt": 0.4169
     },
     {
       "kappa": 1.0,
-      "CoinFlip_cap_sh": 0.6149,
-      "CoinFlip_dv_cap_z_evt": 0.501,
+      "CoinFlip_cap_sh": 0.6124,
+      "CoinFlip_dv_cap_z_evt": 0.5007,
       "sgnPinball_cap_sh": 0.612,
       "sgnPinball_dv_cap_z_evt": 0.5212
     },
     {
       "kappa": 1.2,
-      "CoinFlip_cap_sh": 0.704,
+      "CoinFlip_cap_sh": 0.7003,
       "CoinFlip_dv_cap_z_evt": 0.5739,
       "sgnPinball_cap_sh": 0.6991,
       "sgnPinball_dv_cap_z_evt": 0.5972

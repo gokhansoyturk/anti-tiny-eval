@@ -430,12 +430,29 @@ def main() -> int:
 
     kappa_sweep_summary = []
     for k in KAPPA_GRID:
-        row_k: dict[str, Any] = {"kappa": k}
-        for fam in ("CoinFlip", "sgnPinball"):
-            key = f"{fam}_{k:g}"
-            row_k[f"{fam}_cap_sh"] = round(sum(kappa_cap_sh[key]) / max(sum(kappa_tot_evt[key]), 1e-12), 4)
-            row_k[f"{fam}_dv_cap_z_evt"] = round(sum(kappa_dv_cap_z_evt[key]) / max(kappa_n_evt, 1), 4)
-        kappa_sweep_summary.append(row_k)
+        sh_cf = np.empty(n_coin_seeds, dtype=np.float64)
+        cz_cf = np.empty(n_coin_seeds, dtype=np.float64)
+        for sd_i in range(n_coin_seeds):
+            rc = np.random.default_rng(1000 + sd_i)
+            ce = te = cze = 0.0
+            for y_a, s_a, em_a in asset_y_sig_evt:
+                sgn_a = rc.choice([-1.0, 1.0], size=len(y_a))
+                pw_a = pointwise_decomposition(y_a, sgn_a * k * s_a, sigma=s_a)
+                ce += float(np.sum(pw_a["dv_cap"][em_a]))
+                te += float(np.sum(pw_a["dv_total"][em_a]))
+                cze += float(np.sum(pw_a["dv_cap_z"][em_a]))
+            sh_cf[sd_i] = ce / max(te, 1e-12)
+            cz_cf[sd_i] = cze / max(kappa_n_evt, 1)
+        key_pb = f"sgnPinball_{k:g}"
+        kappa_sweep_summary.append(
+            {
+                "kappa": k,
+                "CoinFlip_cap_sh": round(float(np.mean(sh_cf)), 4),
+                "CoinFlip_dv_cap_z_evt": round(float(np.mean(cz_cf)), 4),
+                "sgnPinball_cap_sh": round(sum(kappa_cap_sh[key_pb]) / max(sum(kappa_tot_evt[key_pb]), 1e-12), 4),
+                "sgnPinball_dv_cap_z_evt": round(sum(kappa_dv_cap_z_evt[key_pb]) / max(kappa_n_evt, 1), 4),
+            }
+        )
 
     summary_rows: list[dict[str, Any]] = []
     for j, mn in enumerate(m_list):
