@@ -9,6 +9,16 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-e29a5f?style=for-the-badge)](https://github.com/gokhansoyturk/anti-tiny-eval/blob/main/LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--8702--1893-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0002-8702-1893)
 
+<p align="center">
+  <a href="https://pypistats.org/packages/anti-tiny-eval">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/pypi_downloads_dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/pypi_downloads_light.svg" />
+      <img alt="PyPI Download History" src="assets/pypi_downloads_light.svg" width="600" />
+    </picture>
+  </a>
+</p>
+
 Standalone, zero-overhead (`numpy` + `scipy`) reference implementation of the **Four-Pillar Admissibility Protocol** and exact **3-Way Blaskowitz–Herwartz Directional Value (`DV`) Decomposition**, accompanying the manuscript *Beyond Shrinkage Illusions: Zero-Parameter Directional Value Decomposition and a Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts* ([`paper/main.pdf`](https://github.com/gokhansoyturk/anti-tiny-eval/blob/main/paper/main.pdf) · [SSRN 7869918](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918)).
 
 **Documentation & API Reference:** [gokhansoyturk.github.io/anti-tiny-eval](https://gokhansoyturk.github.io/anti-tiny-eval/)
@@ -147,16 +157,6 @@ python paper/verify_latex.py
 ```
 
 Note: `experiments/colab_tsfm_worker.py` (`chronos-forecasting==3.0.0`) and `experiments/colab_tsfm2_worker.py` (`transformers==5.24.1` `TimesFm2_5ModelForPrediction`) run remotely on a Colab `Tesla T4` VM to produce `outputs/tsfm_raw/`; local evaluations, calendar-synchronized panel bootstrap CIs (`L=10`, verified at `L ∈ {5, 10, 20}`), same-scale baselines (`CoinFlip`/`sgn(Pinball)` × `κσ̂`), 4-lens `90% MCS`, `±20%` threshold sensitivity, figure rendering, and LaTeX verification run completely offline.
-
-## PyPI Download History
-
-<a href="https://pypistats.org/packages/anti-tiny-eval">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/pypi_downloads_dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/pypi_downloads_light.svg" />
-    <img alt="PyPI Download History (without mirrors)" src="assets/pypi_downloads_light.svg" width="100%" />
-  </picture>
-</a>
 
 ## Citation
 
