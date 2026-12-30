@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import json
 import math
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -33,20 +35,28 @@ LIGHT_SVG_PATH = ASSETS_DIR / "pypi_downloads_light.svg"
 DARK_SVG_PATH = ASSETS_DIR / "pypi_downloads_dark.svg"
 
 
-def fetch_without_mirrors() -> dict[str, int]:
+def fetch_without_mirrors(retries: int = 3) -> dict[str, int]:
     req = urllib.request.Request(
         API_URL,
         headers={
             "User-Agent": f"{PACKAGE}-chart-action/1.0 (+https://github.com/gokhansoyturk/{PACKAGE})"
         },
     )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
-    out: dict[str, int] = {}
-    for row in payload.get("data", []):
-        if row.get("category") == "without_mirrors" and row.get("date"):
-            out[str(row["date"])] = int(row["downloads"])
-    return out
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            out: dict[str, int] = {}
+            for row in payload.get("data", []):
+                if row.get("category") == "without_mirrors" and row.get("date"):
+                    out[str(row["date"])] = int(row["downloads"])
+            return out
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            last_err = exc
+            if attempt + 1 < retries:
+                time.sleep(5 * (attempt + 1))
+    raise RuntimeError(f"Failed to fetch pypistats.org after {retries} attempts: {last_err}") from last_err
 
 
 def load_and_merge_history(fresh: dict[str, int]) -> dict[str, int]:
@@ -160,11 +170,20 @@ def _d3_ticks(stop: float, count: int = 5) -> list[float]:
 
 
 def _format_date_label(dt: datetime, span_days: int) -> str:
-    if span_days > 365:
-        return dt.strftime("%Y") if dt.month == 1 else dt.strftime("%b %y")
-    if span_days > 60:
-        return dt.strftime("%b %Y") if dt.month == 1 else dt.strftime("%b")
+    if span_days > 540:
+        return dt.strftime("%Y") if dt.month == 1 else dt.strftime("%b '%y")
+    if span_days > 120:
+        return dt.strftime("%b '%y")
     return dt.strftime("%b %d").replace(" 0", " ")
+
+
+def _downsample_for_xkcd(pts: list[tuple[float, float]], max_points: int = 36) -> list[tuple[float, float]]:
+    """Keep hand-drawn curve smooth over multi-year histories (matching star-history density)."""
+    n = len(pts)
+    if n <= max_points:
+        return pts
+    idxs = sorted({int(round(k * (n - 1) / (max_points - 1))) for k in range(max_points)})
+    return [pts[i] for i in idxs]
 
 
 def render_svg(daily: dict[str, int], theme: str, font_woff_uri: str, avatar_uri: str) -> str:
@@ -215,7 +234,7 @@ def render_svg(daily: dict[str, int], theme: str, font_woff_uri: str, avatar_uri
         return chart_h - (val / max_y) * chart_h
 
     pts = [(x_scale(ts), y_scale(val)) for ts, val in zip(timestamps, cum_vals)]
-    line_path = curve_monotone_x(pts)
+    line_path = curve_monotone_x(_downsample_for_xkcd(pts))
 
     # Y-axis ticks (exact star-history drawAxis.tsx: skip 0, format via getFormatNumber)
     y_ticks = _d3_ticks(float(max_y), count=5)
