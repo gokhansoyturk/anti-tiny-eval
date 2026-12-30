@@ -1,9 +1,16 @@
-"""Generate Star-History-style pastel PyPI download SVGs (light & dark themes).
+"""Generate pixel-faithful Star-History (XKCD hand-drawn) PyPI download SVGs.
 
-Fetches organic (`without_mirrors`) daily downloads from pypistats.org, merges
-them into a persistent JSON archive (`assets/pypi_downloads_history.json`) so
-cumulative history is preserved beyond pypistats' 180-day window, and renders
-crisp, zero-dependency vector SVGs for GitHub Light and Dark modes.
+Reproduces the exact visual architecture of star-history/star-history (MIT):
+  - Embedded `xkcd` hand-drawn WOFF font (`scripts/xkcd_font_woff.txt`)
+  - `#xkcdify` SVG filter (`feTurbulence baseFrequency=0.05` + `feDisplacementMap scale=5`)
+  - Exact `d3.curveMonotoneX` (Steffen monotonic cubic Hermite spline) line interpolation
+  - Exact `600x400` canvas, `margin={top:60, right:30, bottom:50, left:70}`, stroke-width 3
+  - Exact light (`#dd4528` on `white`) and dark (`#ff6b6b` on `#0d1117`) palettes
+  - Clean sketchy legend box (top-left), gridless hand-drawn axes, and watermark
+
+Data source: organic (`without_mirrors`) daily installs from pypistats.org,
+persisted in `assets/pypi_downloads_history.json` to preserve history beyond
+pypistats.org's rolling 180-day window.
 """
 
 from __future__ import annotations
@@ -11,12 +18,14 @@ from __future__ import annotations
 import json
 import math
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 PACKAGE = "anti-tiny-eval"
 API_URL = f"https://pypistats.org/api/packages/{PACKAGE}/overall?mirrors=false"
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+FONT_DATA_PATH = SCRIPTS_DIR / "xkcd_font_woff.txt"
 ASSETS_DIR = ROOT / "assets"
 HISTORY_PATH = ASSETS_DIR / "pypi_downloads_history.json"
 LIGHT_SVG_PATH = ASSETS_DIR / "pypi_downloads_light.svg"
@@ -26,7 +35,9 @@ DARK_SVG_PATH = ASSETS_DIR / "pypi_downloads_dark.svg"
 def fetch_without_mirrors() -> dict[str, int]:
     req = urllib.request.Request(
         API_URL,
-        headers={"User-Agent": f"{PACKAGE}-chart-action/1.0 (+https://github.com/gokhansoyturk/{PACKAGE})"},
+        headers={
+            "User-Agent": f"{PACKAGE}-chart-action/1.0 (+https://github.com/gokhansoyturk/{PACKAGE})"
+        },
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
@@ -47,217 +58,291 @@ def load_and_merge_history(fresh: dict[str, int]) -> dict[str, int]:
     return dict(sorted(merged.items()))
 
 
-def _nice_ceiling(max_val: int) -> tuple[int, list[int]]:
-    if max_val <= 10:
-        return 10, [0, 5, 10]
-    mag = 10 ** math.floor(math.log10(max_val))
-    norm = max_val / mag
-    if norm <= 1.2:
-        step = 0.3 * mag
-        ceil = 1.2 * mag
-    elif norm <= 1.5:
-        step = 0.5 * mag
-        ceil = 1.5 * mag
-    elif norm <= 2.0:
-        step = 0.5 * mag
-        ceil = 2.0 * mag
-    elif norm <= 3.0:
-        step = 1.0 * mag
-        ceil = 3.0 * mag
-    elif norm <= 4.0:
-        step = 1.0 * mag
-        ceil = 4.0 * mag
-    elif norm <= 6.0:
-        step = 2.0 * mag
-        ceil = 6.0 * mag
-    elif norm <= 8.0:
-        step = 2.0 * mag
-        ceil = 8.0 * mag
-    else:
-        step = 2.5 * mag
-        ceil = 10.0 * mag
-    ceil_i = int(round(ceil))
-    step_i = max(1, int(round(step)))
-    ticks = list(range(0, ceil_i + 1, step_i))
-    if ticks[-1] < ceil_i:
-        ticks.append(ceil_i)
-    return ceil_i, ticks
+# --- Exact d3-shape curveMonotoneX (Steffen 1990) ---
+
+def _sign(x: float) -> float:
+    return -1.0 if x < 0.0 else 1.0
 
 
-def _fmt_num(n: int) -> str:
+def _slope3(x0: float, y0: float, x1: float, y1: float, x2: float, y2: float) -> float:
+    h0 = x1 - x0
+    h1 = x2 - x1
+    s0 = (y1 - y0) / (h0 if h0 != 0.0 else (-1e-12 if h1 < 0.0 else 1e-12))
+    s1 = (y2 - y1) / (h1 if h1 != 0.0 else (-1e-12 if h0 < 0.0 else 1e-12))
+    p = (s0 * h1 + s1 * h0) / (h0 + h1)
+    return (_sign(s0) + _sign(s1)) * min(abs(s0), abs(s1), 0.5 * abs(p))
+
+
+def _slope2(x0: float, y0: float, x1: float, y1: float, t: float) -> float:
+    h = x1 - x0
+    return (3.0 * (y1 - y0) / h - t) / 2.0 if h != 0.0 else t
+
+
+def curve_monotone_x(pts: list[tuple[float, float]]) -> str:
+    """Port of d3-shape's exact curveMonotoneX path generator."""
+    n = len(pts)
+    if n == 0:
+        return ""
+    if n == 1:
+        x, y = pts[0]
+        return f"M{x:.2f},{y:.2f}"
+    if n == 2:
+        (x0, y0), (x1, y1) = pts
+        return f"M{x0:.2f},{y0:.2f}L{x1:.2f},{y1:.2f}"
+
+    slopes = [0.0] * n
+    for i in range(1, n - 1):
+        slopes[i] = _slope3(
+            pts[i - 1][0], pts[i - 1][1],
+            pts[i][0], pts[i][1],
+            pts[i + 1][0], pts[i + 1][1],
+        )
+    slopes[0] = _slope2(pts[0][0], pts[0][1], pts[1][0], pts[1][1], slopes[1])
+    slopes[n - 1] = _slope2(pts[n - 2][0], pts[n - 2][1], pts[n - 1][0], pts[n - 1][1], slopes[n - 2])
+
+    cmds = [f"M{pts[0][0]:.2f},{pts[0][1]:.2f}"]
+    for i in range(n - 1):
+        x0, y0 = pts[i]
+        x1, y1 = pts[i + 1]
+        dx = (x1 - x0) / 3.0
+        cx1 = x0 + dx
+        cy1 = y0 + dx * slopes[i]
+        cx2 = x1 - dx
+        cy2 = y1 - dx * slopes[i + 1]
+        cmds.append(f"C{cx1:.2f},{cy1:.2f},{cx2:.2f},{cy2:.2f},{x1:.2f},{y1:.2f}")
+    return "".join(cmds)
+
+
+# --- Exact star-history number & tick formatting ---
+
+def _get_number_format_unit(n: float) -> int:
     if n >= 1_000_000:
+        return 1_000_000
+    if n >= 300:
+        return 1_000
+    return 1
+
+
+def _format_number(n: float, unit: int) -> str:
+    if unit == 1:
+        return f"{int(round(n))}"
+    if unit == 1_000_000:
+        if n >= 1_000_000 and int(round(n)) % 1_000_000 == 0:
+            return f"{int(round(n)) // 1_000_000}M"
         return f"{n / 1_000_000:.1f}M"
-    if n >= 10_000:
-        return f"{n / 1_000:.1f}k"
-    return f"{n:,}"
+    if n >= 1_000 and int(round(n)) % 1_000 == 0:
+        return f"{int(round(n)) // 1_000}K"
+    return f"{n / 1_000:.1f}K"
 
 
-def _fmt_date(iso: str) -> str:
-    dt = datetime.strptime(iso, "%Y-%m-%d")
+def _d3_ticks(stop: float, count: int = 5) -> list[float]:
+    """D3-style nice linear ticks on [0, stop] with ~count intervals."""
+    if stop <= 0:
+        return [0.0]
+    raw_step = stop / max(1, count)
+    power = math.floor(math.log10(raw_step))
+    err = raw_step / (10 ** power)
+    if err >= math.sqrt(50):
+        step = 10.0 * (10 ** power)
+    elif err >= math.sqrt(10):
+        step = 5.0 * (10 ** power)
+    elif err >= math.sqrt(2):
+        step = 2.0 * (10 ** power)
+    else:
+        step = 1.0 * (10 ** power)
+    ticks: list[float] = []
+    v = 0.0
+    while v <= stop + 1e-9:
+        ticks.append(v)
+        v += step
+    return ticks
+
+
+def _format_date_label(dt: datetime, span_days: int) -> str:
+    if span_days > 365:
+        return dt.strftime("%Y") if dt.month == 1 else dt.strftime("%b %y")
+    if span_days > 60:
+        return dt.strftime("%b %Y") if dt.month == 1 else dt.strftime("%b")
     return dt.strftime("%b %d").replace(" 0", " ")
 
 
-def _smooth_path(pts: list[tuple[float, float]]) -> str:
-    if len(pts) == 1:
-        x, y = pts[0]
-        return f"M {x:.1f} {y:.1f}"
-    d = [f"M {pts[0][0]:.1f} {pts[0][1]:.1f}"]
-    for i in range(len(pts) - 1):
-        x0, y0 = pts[i]
-        x1, y1 = pts[i + 1]
-        # Monotonic-safe horizontal midpoint Bezier (never overshoots cumulative data)
-        mx = (x0 + x1) / 2.0
-        d.append(f"C {mx:.1f} {y0:.1f}, {mx:.1f} {y1:.1f}, {x1:.1f} {y1:.1f}")
-    return " ".join(d)
+def render_svg(daily: dict[str, int], theme: str, font_woff_uri: str) -> str:
+    # Exact star-history/star-history dimensions & margins (600x400, 3:2)
+    width = 600
+    height = 400
+    margin_top = 60
+    margin_right = 30
+    margin_bottom = 50
+    margin_left = 70
+    chart_w = width - margin_left - margin_right   # 500
+    chart_h = height - margin_top - margin_bottom  # 290
 
+    if theme == "dark":
+        bg = "#0d1117"
+        stroke_color = "white"
+        line_color = "#ff6b6b"   # darkColors[0] from star-history
+        watermark_fill = "#8b949e"
+    else:
+        bg = "white"
+        stroke_color = "black"
+        line_color = "#dd4528"   # colors[0] from star-history
+        watermark_fill = "#666666"
 
-def render_svg(daily: dict[str, int], theme: str) -> str:
-    dates = list(daily.keys())
-    cum: list[int] = []
+    dates = [datetime.strptime(d, "%Y-%m-%d") for d in daily.keys()]
+    cum_vals: list[int] = []
     running = 0
-    for d in dates:
-        running += daily[d]
-        cum.append(running)
+    for v in daily.values():
+        running += v
+        cum_vals.append(running)
 
-    total = cum[-1] if cum else 0
-    latest_date = dates[-1] if dates else datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    max_y = max(cum_vals) if cum_vals else 1
+    timestamps = [dt.timestamp() for dt in dates]
+    min_t, max_t = min(timestamps), max(timestamps)
+    span_t = max(max_t - min_t, 1.0)
+    span_days = int((dates[-1] - dates[0]).days) if len(dates) > 1 else 0
 
-    if theme == "light":
-        bg = "#FFFFFF"
-        border = "#E5E7EB"
-        title = "#111827"
-        sub = "#6B7280"
-        grid = "#EEF2F7"
-        axis = "#CBD5E1"
-        stroke = "#7C6AE6"      # Soft pastel indigo-lavender
-        fill_top = "#A78BFA"
-        pill_bg = "#F5F3FF"
-        pill_border = "#DDD6FE"
-        pill_text = "#5B21B6"
-        dot_fill = "#FFFFFF"
-    else:
-        bg = "#0D1117"
-        border = "#30363D"
-        title = "#F0F6FC"
-        sub = "#8B949E"
-        grid = "#21262D"
-        axis = "#30363D"
-        stroke = "#C4B5FD"      # Soft pastel lavender on dark
-        fill_top = "#A78BFA"
-        pill_bg = "#1E1B2E"
-        pill_border = "#4C3F7A"
-        pill_text = "#DDD6FE"
-        dot_fill = "#0D1117"
+    def x_scale(ts: float) -> float:
+        if len(dates) == 1:
+            return chart_w / 2.0
+        return ((ts - min_t) / span_t) * chart_w
 
-    W, H = 760, 316
-    x0, x1 = 68.0, 718.0
-    y0, y1 = 84.0, 246.0
+    def y_scale(val: float) -> float:
+        return chart_h - (val / max_y) * chart_h
 
-    ceil_y, y_ticks = _nice_ceiling(max(total, 10))
-    n = len(dates)
+    pts = [(x_scale(ts), y_scale(val)) for ts, val in zip(timestamps, cum_vals)]
+    line_path = curve_monotone_x(pts)
 
-    def x_pos(i: int) -> float:
-        if n <= 1:
-            return (x0 + x1) / 2.0
-        return x0 + (i / (n - 1)) * (x1 - x0)
-
-    def y_pos(v: int) -> float:
-        return y1 - (v / ceil_y) * (y1 - y0)
-
-    pts = [(x_pos(i), y_pos(v)) for i, v in enumerate(cum)]
-    line_d = _smooth_path(pts)
-    area_d = f"{line_d} L {pts[-1][0]:.1f} {y1:.1f} L {pts[0][0]:.1f} {y1:.1f} Z" if pts else ""
-
-    # Y-axis gridlines & labels
-    grid_lines: list[str] = []
+    # Y-axis ticks (exact star-history drawAxis.tsx: skip 0, format via getFormatNumber)
+    y_ticks = _d3_ticks(float(max_y), count=5)
+    non_zero_y = [t for t in y_ticks if t > 0]
+    y_unit = _get_number_format_unit(non_zero_y[0]) if non_zero_y else 1
+    y_tick_elems: list[str] = []
     for t in y_ticks:
-        yy = y_pos(t)
-        dash = ' stroke-dasharray="4 4"' if t > 0 else ""
-        col = grid if t > 0 else axis
-        grid_lines.append(
-            f'  <line x1="{x0:.1f}" y1="{yy:.1f}" x2="{x1:.1f}" y2="{yy:.1f}" stroke="{col}" stroke-width="1"{dash} />'
-        )
-        grid_lines.append(
-            f'  <text x="{x0 - 12:.1f}" y="{yy + 4:.1f}" text-anchor="end" fill="{sub}" font-size="12" '
-            f'font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">{_fmt_num(t)}</text>'
+        yy = y_scale(t)
+        label = " " if t == 0 else _format_number(t, y_unit)
+        y_tick_elems.append(
+            f'      <g class="tick" opacity="1" transform="translate(0,{yy:.2f})">'
+            f'<line stroke="{stroke_color}" x2="-1" />'
+            f'<text fill="{stroke_color}" x="-7" dy="0.32em" text-anchor="end" '
+            f'style="font-family: xkcd; font-size: 16px;">{label}</text></g>'
         )
 
-    # X-axis labels (up to 6 evenly spaced dates, always including first and last)
-    if n <= 6:
-        x_indices = list(range(n))
+    # X-axis ticks (up to 5 evenly spaced dates)
+    n = len(dates)
+    if n <= 5:
+        x_idxs = list(range(n))
     else:
-        x_indices = sorted({int(round(k * (n - 1) / 5)) for k in range(6)})
-    x_labels: list[str] = []
-    for idx in x_indices:
-        xx = x_pos(idx)
-        x_labels.append(
-            f'  <line x1="{xx:.1f}" y1="{y1:.1f}" x2="{xx:.1f}" y2="{y1 + 5:.1f}" stroke="{axis}" stroke-width="1" />'
-        )
-        x_labels.append(
-            f'  <text x="{xx:.1f}" y="{y1 + 22:.1f}" text-anchor="middle" fill="{sub}" font-size="12" '
-            f'font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">{_fmt_date(dates[idx])}</text>'
+        x_idxs = sorted({int(round(k * (n - 1) / 4)) for k in range(5)})
+    x_tick_elems: list[str] = []
+    for idx in x_idxs:
+        xx = x_scale(timestamps[idx])
+        lbl = _format_date_label(dates[idx], span_days)
+        x_tick_elems.append(
+            f'      <g class="tick" opacity="1" transform="translate({xx:.2f},0)">'
+            f'<text fill="{stroke_color}" y="6" dy="0.71em" text-anchor="middle" '
+            f'style="font-family: xkcd; font-size: 16px;">{lbl}</text></g>'
         )
 
-    # Data point markers (all points when <= 14 days, otherwise key points + latest)
-    marker_indices = list(range(n)) if n <= 14 else x_indices
-    markers: list[str] = []
-    for idx in marker_indices:
-        xx, yy = pts[idx]
-        is_last = idx == n - 1
-        r = 5.0 if is_last else 3.8
-        markers.append(
-            f'  <circle cx="{xx:.1f}" cy="{yy:.1f}" r="{r:.1f}" fill="{dot_fill}" stroke="{stroke}" stroke-width="2.5" />'
-        )
-        if n <= 10 or is_last:
-            anchor = "end" if (is_last and n > 1) else "middle"
-            tx = xx - 6 if (is_last and n > 1) else xx
-            ty = yy - 12
-            fw = "700" if is_last else "500"
-            col = pill_text if is_last else sub
-            markers.append(
-                f'  <text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}" fill="{col}" font-size="12" font-weight="{fw}" '
-                f'font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">{_fmt_num(cum[idx])}</text>'
-            )
+    # Exact star-history Y-label offsetY rule (xy-chart.tsx lines 134-144)
+    offset_y = 24
+    if max_y > 100_000:
+        offset_y = 2
+    elif max_y > 10_000:
+        offset_y = 8
+    elif max_y > 1_000:
+        offset_y = 12
+    elif max_y > 100:
+        offset_y = 20
 
-    grad_id = f"pastelArea_{theme}"
+    # Exact star-history legend geometry (drawLegend.tsx)
+    legend_text = f"gokhansoyturk/{PACKAGE}"
+    legend_x_pad = 7
+    legend_y_pad = 6
+    xkcd_char_w = 7.4
+    xkcd_char_h = 20
+    color_block_w = 8
+    bg_w = max(
+        len(legend_text) * (xkcd_char_w + 0.5) + color_block_w + legend_x_pad * 3,
+        len(legend_text) * xkcd_char_w + color_block_w + legend_x_pad * 2 + 10,
+    )
+    bg_h = xkcd_char_h + legend_y_pad * 2
+    legend_x = 8
+    legend_y = 5
+
+    # Exact star-history title positioning (icon circle left of centered bold xkcd title)
+    title_text = "PyPI Download History"
+    # Centered title at x=308; circle icon to its left matching star-history layout
+    title_x = 308
+    icon_cx = 186
+    icon_cy = 23
+
+    # Sketchy green star watermark icon (matching star-history's hand-drawn green star at bottom-right)
+    wm_star_x = chart_w - 122
+    wm_star_y = chart_h + 26
+
     return "\n".join([
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="PyPI Download History for {PACKAGE}">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+        f'preserveAspectRatio="xMidYMid meet" style="stroke-width: 3; font-family: xkcd; background: {bg};">',
         "  <defs>",
-        f'    <linearGradient id="{grad_id}" x1="0" y1="0" x2="0" y2="1">',
-        f'      <stop offset="0%" stop-color="{fill_top}" stop-opacity="0.34" />',
-        f'      <stop offset="100%" stop-color="{fill_top}" stop-opacity="0.02" />',
-        "    </linearGradient>",
+        '    <style type="text/css">',
+        "      @font-face {",
+        '        font-family: "xkcd";',
+        f"        src: url({font_woff_uri}) format('woff');",
+        "      }",
+        "    </style>",
+        f'    <filter id="xkcdify" filterUnits="userSpaceOnUse" x="-5" y="-5" width="{width + 10}" height="{height + 10}">',
+        '      <feTurbulence type="fractalNoise" baseFrequency="0.05" result="noise" />',
+        '      <feDisplacementMap scale="5" xChannelSelector="R" yChannelSelector="G" in="SourceGraphic" in2="noise" />',
+        "    </filter>",
         "  </defs>",
-        f'  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="{bg}" stroke="{border}" />',
-        # Header
-        f'  <text x="28" y="36" fill="{title}" font-size="16" font-weight="700" '
-        f'font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">PyPI Download History</text>',
-        f'  <text x="28" y="56" fill="{sub}" font-size="12" '
-        f'font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">{PACKAGE} · cumulative organic installs (without mirrors)</text>',
-        # Star-History style legend pill top-right
-        f'  <rect x="540" y="20" width="192" height="30" rx="9" fill="{pill_bg}" stroke="{pill_border}" />',
-        f'  <circle cx="558" cy="35" r="4.5" fill="{stroke}" />',
-        f'  <text x="570" y="39" fill="{pill_text}" font-size="12" font-weight="600" '
-        f'font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">{PACKAGE}: {_fmt_num(total)}</text>',
-        # Axes & Grid
-        *grid_lines,
-        f'  <line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x0:.1f}" y2="{y1:.1f}" stroke="{axis}" stroke-width="1" />',
-        *x_labels,
-        # Area + Pastel Curve
-        f'  <path d="{area_d}" fill="url(#{grad_id})" />',
-        f'  <path d="{line_d}" fill="none" stroke="{stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />',
-        *markers,
-        # Footer
-        f'  <text x="28" y="{H - 16}" fill="{sub}" font-size="12" '
-        f'font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">Source: pypistats.org (without mirrors)</text>',
-        f'  <text x="{W - 28}" y="{H - 16}" text-anchor="end" fill="{sub}" font-size="12" '
-        f'font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">Updated {latest_date}</text>',
+        f'  <rect width="{width}" height="{height}" fill="{bg}" />',
+        # Title & circular icon (exact drawTitle style)
+        f'  <circle cx="{icon_cx}" cy="{icon_cy}" r="11" fill="{stroke_color}" filter="url(#xkcdify)" />',
+        f'  <text x="{title_x}" y="30" text-anchor="middle" style="font-size: 20px; font-weight: bold; fill: {stroke_color}; font-family: xkcd;">{title_text}</text>',
+        # X-Axis Label (exact drawXLabel)
+        f'  <text x="50%" y="{height - 10}" text-anchor="middle" style="font-size: 17px; fill: {stroke_color}; font-family: xkcd;">Date</text>',
+        # Y-Axis Label (exact drawYLabel)
+        f'  <text text-anchor="middle" dy=".75em" transform="rotate(-90)" x="{-height // 2}" y="{offset_y}" style="font-size: 17px; fill: {stroke_color}; font-family: xkcd;">PyPI Downloads</text>',
+        # Main chart group
+        f'  <g transform="translate({margin_left},{margin_top})" pointer-events="all">',
+        # Watermark bottom-right (exact drawWatermark style)
+        f'    <g transform="translate({wm_star_x},{wm_star_y})">',
+        '      <polygon points="9,1 11.4,6.4 17.2,6.9 12.8,10.8 14.1,16.5 9,13.4 3.9,16.5 5.2,10.8 0.8,6.9 6.6,6.4" '
+        'fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linejoin="round" filter="url(#xkcdify)" />',
+        "    </g>",
+        f'    <text transform="translate({chart_w - 48},{chart_h + 40})" text-anchor="middle" style="font-size: 16px; fill: {watermark_fill}; font-family: xkcd;">pypistats.org</text>',
+        # X Axis (exact drawXAxis)
+        f'    <g class="xaxis" transform="translate(0,{chart_h})" fill="none" font-size="10" text-anchor="middle">',
+        f'      <path class="domain" stroke="{stroke_color}" stroke-width="3" fill="none" filter="url(#xkcdify)" d="M0.5,0H{chart_w}.5" />',
+        *x_tick_elems,
+        "    </g>",
+        # Y Axis (exact drawYAxis)
+        '    <g class="yaxis" fill="none" font-size="10" text-anchor="end">',
+        f'      <path class="domain" stroke="{stroke_color}" stroke-width="3" fill="none" filter="url(#xkcdify)" d="M0.5,{chart_h}.5V0.5" />',
+        *y_tick_elems,
+        "    </g>",
+        # Data Line (exact d3.curveMonotoneX + #xkcdify, stroke-width 3, fill none)
+        f'    <path class="xkcd-chart-xyline" d="{line_path}" fill="none" stroke="{line_color}" stroke-width="3" filter="url(#xkcdify)" />',
+        # Legend Box (exact drawLegend.tsx)
+        "    <g>",
+        f'      <rect x="{legend_x}" y="{legend_y}" width="{bg_w:.1f}" height="{bg_h}" rx="5" ry="5" '
+        f'fill="{bg}" fill-opacity="0.85" stroke="{stroke_color}" stroke-width="2" filter="url(#xkcdify)" />',
+        f'      <rect x="{legend_x + legend_x_pad}" y="{legend_y + 12}" width="{color_block_w}" height="{color_block_w}" '
+        f'rx="2" ry="2" fill="{line_color}" filter="url(#xkcdify)" />',
+        f'      <text x="{legend_x + legend_x_pad + color_block_w + 6}" y="{legend_y + 20}" '
+        f'style="font-size: 15px; fill: {stroke_color}; font-family: xkcd;">{legend_text}</text>',
+        "    </g>",
+        "  </g>",
         "</svg>",
         "",
     ])
 
 
 def main() -> int:
+    if not FONT_DATA_PATH.exists():
+        raise FileNotFoundError(f"Missing embedded xkcd font data: {FONT_DATA_PATH}")
+    font_woff_uri = FONT_DATA_PATH.read_text(encoding="utf-8").strip()
+
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     fresh = fetch_without_mirrors()
     merged = load_and_merge_history(fresh)
@@ -278,11 +363,11 @@ def main() -> int:
         encoding="utf-8",
         newline="\n",
     )
-    LIGHT_SVG_PATH.write_text(render_svg(merged, "light"), encoding="utf-8", newline="\n")
-    DARK_SVG_PATH.write_text(render_svg(merged, "dark"), encoding="utf-8", newline="\n")
+    LIGHT_SVG_PATH.write_text(render_svg(merged, "light", font_woff_uri), encoding="utf-8", newline="\n")
+    DARK_SVG_PATH.write_text(render_svg(merged, "dark", font_woff_uri), encoding="utf-8", newline="\n")
     print(
-        f"Generated {LIGHT_SVG_PATH.name} & {DARK_SVG_PATH.name}: "
-        f"{len(merged)} days, cumulative without_mirrors = {sum(merged.values())}"
+        f"Generated exact XKCD Star-History SVGs: {len(merged)} days, "
+        f"cumulative without_mirrors = {sum(merged.values())}"
     )
     return 0
 
