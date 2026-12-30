@@ -1,5 +1,6 @@
 include LICENSE
 include README.md
+include README_PYPI.md
 include pyproject.toml
 include src/anti_tiny_eval/py.typed
 recursive-include src/anti_tiny_eval *.py

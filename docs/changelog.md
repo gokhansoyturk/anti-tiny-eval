@@ -1,7 +1,8 @@
 # Changelog
 
-## Documentation & Packaging Update (unreleased)
+## v1.1.2
 
+- Added PyPI-clean `README_PYPI.md` (Unicode/plain-text math with zero broken LaTeX rendering on PyPI) and linked live documentation prominently at the top.
 - Added **Zensical + `mkdocstrings[python]` + MathJax** documentation site published to GitHub Pages via `.github/workflows/docs.yml`.
 - Standardized NumPy-style docstrings (`Parameters`, `Returns`, `Attributes`, `Raises`) across all 54 public functions and classes in `src/anti_tiny_eval/`.
 - Added PEP 561 `src/anti_tiny_eval/py.typed` marker and updated `pyproject.toml` with `Documentation`, `Changelog`, and `[docs]` extra.

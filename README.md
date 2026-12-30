@@ -10,7 +10,7 @@
 
 Standalone, zero-overhead (`numpy` + `scipy`) reference implementation of the **Four-Pillar Admissibility Protocol** and exact **3-Way Blaskowitz–Herwartz Directional Value (`DV`) Decomposition**, accompanying the manuscript *Beyond Shrinkage Illusions: Zero-Parameter Directional Value Decomposition and a Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts* ([`paper/main.pdf`](https://github.com/gokhansoyturk/anti-tiny-eval/blob/main/paper/main.pdf) · [SSRN 7869918](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918)).
 
-> **Full Documentation & API Reference:** Visit [gokhansoyturk.github.io/anti-tiny-eval](https://gokhansoyturk.github.io/anti-tiny-eval/) for rendered LaTeX equations, conceptual guides, leakage-audit walkthroughs, and complete auto-generated API documentation across all 10 modules (note: PyPI does not render LaTeX math inside README pages).
+**Documentation & API Reference:** [gokhansoyturk.github.io/anti-tiny-eval](https://gokhansoyturk.github.io/anti-tiny-eval/)
 
 ## Why This Exists
 
@@ -128,6 +128,7 @@ python experiments/run_red_team_ablation.py
 python experiments/generate_paper_figures.py
 python experiments/run_cross_asset_benchmark.py
 python experiments/run_full_p1_cross_asset_audit.py
+python experiments/run_drift_and_overshoot_audit.py
 python experiments/generate_phase2_figures.py
 python experiments/run_czar_sensitivity.py
 python experiments/evaluate_tsfm_cross_asset.py
