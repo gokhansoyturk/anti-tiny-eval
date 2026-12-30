@@ -19,7 +19,8 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Generated archives & LaTeX build artifacts
+# Generated archives, journal submissions & LaTeX build artifacts
+paper/ijf_submission/
 paper/overleaf_bundle.zip
 paper/arxiv_submission.zip
 paper/main.bbl
