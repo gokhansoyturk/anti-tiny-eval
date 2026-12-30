@@ -99,22 +99,25 @@ print(f"Admitted={result.passed}, pillars={result.pillar_passed}")
 
 ```text
 anti-tiny-eval/
-├── src/anti_tiny_eval/     # Core library, CZAR-style convex loss, causal features, leakage mutants & walk-forward engine
+├── src/anti_tiny_eval/     # Core library (PEP 561 py.typed), CZAR/PKSL losses, causal features, leakage mutants & walk-forward engine
 ├── tests/                  # Algebraic, Prop. 4–5, PKSL, black-box hinge, leakage & 12-model red-team tests (31/31)
+├── docs/                   # Zensical + mkdocstrings + MathJax documentation site source, changelog & llms.txt
 ├── experiments/            # Monte Carlo, 12-model red-team, 7-asset ML/macro, CZAR, Chronos-2/3, TimesFM-2.5, panel MCS, ±20% audit & figures
 ├── data_cache/             # Cached OHLCV CSVs (HG=F, CL=F, GC=F, SPY, EURUSD=X, BTC-USD, TLT)
 ├── outputs/
 │   ├── tsfm_raw/           # Colab T4 Chronos-2/3 & TimesFM-2.5 audits, raw quantiles & aligned multi-model cache
 │   ├── figures/            # Figures 1-11 (300 DPI, Okabe-Ito palette)
 │   └── *.json, table*.*    # Results & Markdown/LaTeX Tables (Prop. 1-2, red-team, cross-asset, CZAR, unified TSFM, panel MCS, ±20% sensitivity)
-└── paper/
-    ├── main.tex            # Self-contained Overleaf/arXiv manuscript (Sections 1-9 + Appendices A-B)
-    ├── main.pdf            # Compiled 29-page camera-ready PDF (3.87 MB, 0 errors, 0 BibTeX/Overfull/non-font warnings)
-    ├── references.bib      # Live-verified BibTeX bibliography (38 entries, 0 warnings)
-    ├── tables/             # 12 sanitized single-column-safe LaTeX tables copied by build_overleaf_bundle.py
-    ├── figures/            # 11 PNG figures (fig1..fig11) copied by build_overleaf_bundle.py
-    ├── build_overleaf_bundle.py # Builds paper/overleaf_bundle.zip on demand (gitignored)
-    └── verify_latex.py     # Automated syntax, ASCII, path, label, citation, graphic & placeholder verifier
+├── paper/
+│   ├── main.tex            # Self-contained Overleaf/arXiv manuscript (Sections 1-9 + Appendices A-B)
+│   ├── main.pdf            # Compiled 29-page camera-ready PDF (3.87 MB, 0 errors, 0 BibTeX/Overfull/non-font warnings)
+│   ├── references.bib      # Live-verified BibTeX bibliography (38 entries, 0 warnings)
+│   ├── tables/             # 12 sanitized single-column-safe LaTeX tables copied by build_overleaf_bundle.py
+│   ├── figures/            # 11 PNG figures (fig1..fig11) copied by build_overleaf_bundle.py
+│   ├── build_overleaf_bundle.py # Builds paper/overleaf_bundle.zip on demand (gitignored)
+│   └── verify_latex.py     # Automated syntax, ASCII, path, label, citation, graphic & placeholder verifier
+├── README_PYPI.md          # PyPI-safe long description (Unicode/plain-text equations, zero raw LaTeX)
+└── zensical.toml           # Documentation site build configuration
 ```
 
 ## Reproducing Results
@@ -153,7 +156,7 @@ If you use the software or evaluation protocol, please cite the archived reposit
   author  = {Soyt{\"u}rk, G{\"o}khan},
   title   = {anti-tiny-eval: Zero-Parameter Directional Value Decomposition and Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts},
   year    = {2026},
-  version = {1.1.1},
+  version = {1.1.2},
   doi     = {10.5281/zenodo.25667136},
   url     = {https://github.com/gokhansoyturk/anti-tiny-eval},
   license = {MIT}
