@@ -2,10 +2,10 @@
 
 **Four-Pillar Admissibility Protocol and exact zero-parameter Blaskowitz–Herwartz Directional Value (`DV`) decomposition for low-SNR financial forecast evaluation.**
 
-[![PyPI](https://img.shields.io/pypi/v/anti-tiny-eval.svg)](https://pypi.org/project/anti-tiny-eval/)
-[![SSRN](https://img.shields.io/badge/SSRN-7869918-1f4e79.svg)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25667136.svg)](https://doi.org/10.5281/zenodo.25667136)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/gokhansoyturk/anti-tiny-eval/blob/main/LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/anti-tiny-eval?style=for-the-badge&logo=pypi&logoColor=white&color=3775a9)](https://pypi.org/project/anti-tiny-eval/)
+[![SSRN](https://img.shields.io/badge/SSRN-7869918-1f4e79?style=for-the-badge)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25667136-007ec6?style=for-the-badge)](https://doi.org/10.5281/zenodo.25667136)
+[![License: MIT](https://img.shields.io/badge/License-MIT-e29a5f?style=for-the-badge)](https://github.com/gokhansoyturk/anti-tiny-eval/blob/main/LICENSE)
 
 `anti-tiny-eval` is a lightweight (`numpy` + `scipy`) reference library accompanying the manuscript *Beyond Shrinkage Illusions: Zero-Parameter Directional Value Decomposition and a Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts*.
 

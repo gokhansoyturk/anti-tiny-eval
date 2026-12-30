@@ -1,13 +1,15 @@
 # `anti-tiny-eval`: Four-Pillar Admissibility Protocol for Financial Forecast Evaluation
 
-[![PyPI](https://img.shields.io/pypi/v/anti-tiny-eval.svg)](https://pypi.org/project/anti-tiny-eval/)
-[![Downloads](https://img.shields.io/pypi/dm/anti-tiny-eval.svg?label=downloads&color=7c6ae6)](https://pypistats.org/packages/anti-tiny-eval)
-[![Docs](https://img.shields.io/badge/docs-Zensical-blue.svg)](https://gokhansoyturk.github.io/anti-tiny-eval/)
-[![CI Tests](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml)
-[![SSRN](https://img.shields.io/badge/SSRN-7869918-1f4e79.svg)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25667136.svg)](https://doi.org/10.5281/zenodo.25667136)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/gokhansoyturk/anti-tiny-eval/blob/main/LICENSE)
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0002--8702--1893-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0002-8702-1893)
+[![PyPI](https://img.shields.io/pypi/v/anti-tiny-eval?style=for-the-badge&logo=pypi&logoColor=white&color=3775a9)](https://pypi.org/project/anti-tiny-eval/)
+[![Downloads](https://img.shields.io/pypi/dm/anti-tiny-eval?style=for-the-badge&label=downloads&color=7c6ae6)](https://pypistats.org/packages/anti-tiny-eval)
+[![Docs](https://img.shields.io/badge/Docs-Zensical-0969da?style=for-the-badge&logo=zensical&logoColor=white)](https://gokhansoyturk.github.io/anti-tiny-eval/)
+[![CI Tests](https://img.shields.io/github/actions/workflow/status/gokhansoyturk/anti-tiny-eval/tests.yml?branch=main&style=for-the-badge&label=CI%20Tests)](https://github.com/gokhansoyturk/anti-tiny-eval/actions/workflows/tests.yml)<br>
+[![SSRN](https://img.shields.io/badge/SSRN-7869918-1f4e79?style=for-the-badge)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25667136-007ec6?style=for-the-badge)](https://doi.org/10.5281/zenodo.25667136)
+[![License: MIT](https://img.shields.io/badge/License-MIT-e29a5f?style=for-the-badge)](https://github.com/gokhansoyturk/anti-tiny-eval/blob/main/LICENSE)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0002--8702--1893-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0002-8702-1893)
+
+[![PyPI Download History](https://raw.githubusercontent.com/gokhansoyturk/anti-tiny-eval/main/assets/pypi_downloads_light.svg)](https://pypistats.org/packages/anti-tiny-eval)
 
 Standalone, zero-overhead (`numpy` + `scipy`) reference implementation of the **Four-Pillar Admissibility Protocol** and exact **3-Way Blaskowitz–Herwartz Directional Value (`DV`) Decomposition**, accompanying the manuscript *Beyond Shrinkage Illusions: Zero-Parameter Directional Value Decomposition and a Four-Pillar Admissibility Protocol for Low-SNR Financial Forecasts* ([SSRN 7869918](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7869918) · [GitHub PDF](https://github.com/gokhansoyturk/anti-tiny-eval/blob/main/paper/main.pdf)).
 

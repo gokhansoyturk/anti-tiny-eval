@@ -18,7 +18,7 @@ from __future__ import annotations
 import json
 import math
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 PACKAGE = "anti-tiny-eval"
@@ -26,6 +26,7 @@ API_URL = f"https://pypistats.org/api/packages/{PACKAGE}/overall?mirrors=false"
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = ROOT / "scripts"
 FONT_DATA_PATH = SCRIPTS_DIR / "xkcd_font_woff.txt"
+AVATAR_DATA_PATH = SCRIPTS_DIR / "pypi_avatar_b64.txt"
 ASSETS_DIR = ROOT / "assets"
 HISTORY_PATH = ASSETS_DIR / "pypi_downloads_history.json"
 LIGHT_SVG_PATH = ASSETS_DIR / "pypi_downloads_light.svg"
@@ -166,7 +167,7 @@ def _format_date_label(dt: datetime, span_days: int) -> str:
     return dt.strftime("%b %d").replace(" 0", " ")
 
 
-def render_svg(daily: dict[str, int], theme: str, font_woff_uri: str) -> str:
+def render_svg(daily: dict[str, int], theme: str, font_woff_uri: str, avatar_uri: str) -> str:
     # Exact star-history/star-history dimensions & margins (600x400, 3:2)
     width = 600
     height = 400
@@ -188,11 +189,15 @@ def render_svg(daily: dict[str, int], theme: str, font_woff_uri: str) -> str:
         line_color = "#dd4528"   # colors[0] from star-history
         watermark_fill = "#666666"
 
-    dates = [datetime.strptime(d, "%Y-%m-%d") for d in daily.keys()]
-    cum_vals: list[int] = []
+    # Start cumulative curve cleanly at 0 on launch day 00:00 (exact star-history behavior),
+    # with each day's cumulative count plotted at the end of that day (next midnight).
+    raw_dates = [datetime.strptime(d, "%Y-%m-%d") for d in daily.keys()]
+    dates: list[datetime] = [raw_dates[0]]
+    cum_vals: list[int] = [0]
     running = 0
-    for v in daily.values():
+    for dt, v in zip(raw_dates, daily.values()):
         running += v
+        dates.append(dt + timedelta(days=1))
         cum_vals.append(running)
 
     max_y = max(cum_vals) if cum_vals else 1
@@ -254,27 +259,26 @@ def render_svg(daily: dict[str, int], theme: str, font_woff_uri: str) -> str:
     elif max_y > 100:
         offset_y = 20
 
-    # Exact star-history legend geometry (drawLegend.tsx)
+    # Exact star-history legend geometry (drawLegend.tsx, tight padding around xkcd text)
     legend_text = f"gokhansoyturk/{PACKAGE}"
     legend_x_pad = 7
     legend_y_pad = 6
-    xkcd_char_w = 7.4
+    xkcd_char_w = 6.7
     xkcd_char_h = 20
     color_block_w = 8
-    bg_w = max(
-        len(legend_text) * (xkcd_char_w + 0.5) + color_block_w + legend_x_pad * 3,
-        len(legend_text) * xkcd_char_w + color_block_w + legend_x_pad * 2 + 10,
-    )
+    bg_w = len(legend_text) * xkcd_char_w + color_block_w + legend_x_pad * 2 + 10
     bg_h = xkcd_char_h + legend_y_pad * 2
     legend_x = 8
     legend_y = 5
 
-    # Exact star-history title positioning (icon circle left of centered bold xkcd title)
+    # Exact star-history title positioning (22x22 circular clipped avatar left of centered bold xkcd title)
     title_text = "PyPI Download History"
-    # Centered title at x=308; circle icon to its left matching star-history layout
-    title_x = 308
-    icon_cx = 186
-    icon_cy = 23
+    title_x = 310
+    icon_x = 175
+    icon_y = 12
+    icon_size = 22
+    icon_cx = icon_x + icon_size // 2
+    icon_cy = icon_y + icon_size // 2
 
     # Sketchy green star watermark icon (matching star-history's hand-drawn green star at bottom-right)
     wm_star_x = chart_w - 122
@@ -294,10 +298,13 @@ def render_svg(daily: dict[str, int], theme: str, font_woff_uri: str) -> str:
         '      <feTurbulence type="fractalNoise" baseFrequency="0.05" result="noise" />',
         '      <feDisplacementMap scale="5" xChannelSelector="R" yChannelSelector="G" in="SourceGraphic" in2="noise" />',
         "    </filter>",
+        '    <clipPath id="clip-circle-title">',
+        f'      <circle r="{icon_size // 2}" cx="{icon_cx}" cy="{icon_cy}" />',
+        "    </clipPath>",
         "  </defs>",
         f'  <rect width="{width}" height="{height}" fill="{bg}" />',
-        # Title & circular icon (exact drawTitle style)
-        f'  <circle cx="{icon_cx}" cy="{icon_cy}" r="11" fill="{stroke_color}" filter="url(#xkcdify)" />',
+        # Title & circular PyPI profile avatar (exact drawTitle style from star-history)
+        f'  <image x="{icon_x}" y="{icon_y}" height="{icon_size}" width="{icon_size}" href="{avatar_uri}" clip-path="url(#clip-circle-title)" />',
         f'  <text x="{title_x}" y="30" text-anchor="middle" style="font-size: 20px; font-weight: bold; fill: {stroke_color}; font-family: xkcd;">{title_text}</text>',
         # X-Axis Label (exact drawXLabel)
         f'  <text x="50%" y="{height - 10}" text-anchor="middle" style="font-size: 17px; fill: {stroke_color}; font-family: xkcd;">Date</text>',
@@ -341,7 +348,10 @@ def render_svg(daily: dict[str, int], theme: str, font_woff_uri: str) -> str:
 def main() -> int:
     if not FONT_DATA_PATH.exists():
         raise FileNotFoundError(f"Missing embedded xkcd font data: {FONT_DATA_PATH}")
+    if not AVATAR_DATA_PATH.exists():
+        raise FileNotFoundError(f"Missing embedded PyPI avatar data: {AVATAR_DATA_PATH}")
     font_woff_uri = FONT_DATA_PATH.read_text(encoding="utf-8").strip()
+    avatar_uri = AVATAR_DATA_PATH.read_text(encoding="utf-8").strip()
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     fresh = fetch_without_mirrors()
@@ -363,8 +373,12 @@ def main() -> int:
         encoding="utf-8",
         newline="\n",
     )
-    LIGHT_SVG_PATH.write_text(render_svg(merged, "light", font_woff_uri), encoding="utf-8", newline="\n")
-    DARK_SVG_PATH.write_text(render_svg(merged, "dark", font_woff_uri), encoding="utf-8", newline="\n")
+    LIGHT_SVG_PATH.write_text(
+        render_svg(merged, "light", font_woff_uri, avatar_uri), encoding="utf-8", newline="\n"
+    )
+    DARK_SVG_PATH.write_text(
+        render_svg(merged, "dark", font_woff_uri, avatar_uri), encoding="utf-8", newline="\n"
+    )
     print(
         f"Generated exact XKCD Star-History SVGs: {len(merged)} days, "
         f"cumulative without_mirrors = {sum(merged.values())}"
