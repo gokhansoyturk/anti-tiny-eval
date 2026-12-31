@@ -1,11 +1,12 @@
 {
   "package": "anti-tiny-eval",
   "metric": "without_mirrors",
-  "total_cumulative": 221,
+  "total_cumulative": 441,
   "daily_without_mirrors": {
     "2026-12-26": 108,
     "2026-12-27": 25,
     "2026-12-28": 4,
-    "2026-12-29": 84
+    "2026-12-29": 84,
+    "2026-12-30": 220
   }
 }

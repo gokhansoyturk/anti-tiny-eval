@@ -27,20 +27,20 @@
     <g class="xaxis" transform="translate(0,290)" fill="none" font-size="10" text-anchor="middle">
       <path class="domain" stroke="black" stroke-width="3" fill="none" filter="url(#xkcdify)" d="M0.5,0H500.5" />
       <g class="tick" opacity="1" transform="translate(0.00,0)"><text fill="black" y="6" dy="0.71em" text-anchor="middle" style="font-family: xkcd; font-size: 16px;">Dec 26</text></g>
-      <g class="tick" opacity="1" transform="translate(125.00,0)"><text fill="black" y="6" dy="0.71em" text-anchor="middle" style="font-family: xkcd; font-size: 16px;">Dec 27</text></g>
-      <g class="tick" opacity="1" transform="translate(250.00,0)"><text fill="black" y="6" dy="0.71em" text-anchor="middle" style="font-family: xkcd; font-size: 16px;">Dec 28</text></g>
-      <g class="tick" opacity="1" transform="translate(375.00,0)"><text fill="black" y="6" dy="0.71em" text-anchor="middle" style="font-family: xkcd; font-size: 16px;">Dec 29</text></g>
-      <g class="tick" opacity="1" transform="translate(500.00,0)"><text fill="black" y="6" dy="0.71em" text-anchor="middle" style="font-family: xkcd; font-size: 16px;">Dec 30</text></g>
+      <g class="tick" opacity="1" transform="translate(100.00,0)"><text fill="black" y="6" dy="0.71em" text-anchor="middle" style="font-family: xkcd; font-size: 16px;">Dec 27</text></g>
+      <g class="tick" opacity="1" transform="translate(200.00,0)"><text fill="black" y="6" dy="0.71em" text-anchor="middle" style="font-family: xkcd; font-size: 16px;">Dec 28</text></g>
+      <g class="tick" opacity="1" transform="translate(400.00,0)"><text fill="black" y="6" dy="0.71em" text-anchor="middle" style="font-family: xkcd; font-size: 16px;">Dec 30</text></g>
+      <g class="tick" opacity="1" transform="translate(500.00,0)"><text fill="black" y="6" dy="0.71em" text-anchor="middle" style="font-family: xkcd; font-size: 16px;">Dec 31</text></g>
     </g>
     <g class="yaxis" fill="none" font-size="10" text-anchor="end">
       <path class="domain" stroke="black" stroke-width="3" fill="none" filter="url(#xkcdify)" d="M0.5,290.5V0.5" />
       <g class="tick" opacity="1" transform="translate(0,290.00)"><line stroke="black" x2="-1" /><text fill="black" x="-7" dy="0.32em" text-anchor="end" style="font-family: xkcd; font-size: 16px;"> </text></g>
-      <g class="tick" opacity="1" transform="translate(0,224.39)"><line stroke="black" x2="-1" /><text fill="black" x="-7" dy="0.32em" text-anchor="end" style="font-family: xkcd; font-size: 16px;">50</text></g>
-      <g class="tick" opacity="1" transform="translate(0,158.78)"><line stroke="black" x2="-1" /><text fill="black" x="-7" dy="0.32em" text-anchor="end" style="font-family: xkcd; font-size: 16px;">100</text></g>
-      <g class="tick" opacity="1" transform="translate(0,93.17)"><line stroke="black" x2="-1" /><text fill="black" x="-7" dy="0.32em" text-anchor="end" style="font-family: xkcd; font-size: 16px;">150</text></g>
-      <g class="tick" opacity="1" transform="translate(0,27.56)"><line stroke="black" x2="-1" /><text fill="black" x="-7" dy="0.32em" text-anchor="end" style="font-family: xkcd; font-size: 16px;">200</text></g>
+      <g class="tick" opacity="1" transform="translate(0,224.24)"><line stroke="black" x2="-1" /><text fill="black" x="-7" dy="0.32em" text-anchor="end" style="font-family: xkcd; font-size: 16px;">100</text></g>
+      <g class="tick" opacity="1" transform="translate(0,158.48)"><line stroke="black" x2="-1" /><text fill="black" x="-7" dy="0.32em" text-anchor="end" style="font-family: xkcd; font-size: 16px;">200</text></g>
+      <g class="tick" opacity="1" transform="translate(0,92.72)"><line stroke="black" x2="-1" /><text fill="black" x="-7" dy="0.32em" text-anchor="end" style="font-family: xkcd; font-size: 16px;">300</text></g>
+      <g class="tick" opacity="1" transform="translate(0,26.96)"><line stroke="black" x2="-1" /><text fill="black" x="-7" dy="0.32em" text-anchor="end" style="font-family: xkcd; font-size: 16px;">400</text></g>
     </g>
-    <path class="xkcd-chart-xyline" d="M0.00,290.00C41.67,230.08,83.33,170.15,125.00,148.28C166.67,126.41,208.33,118.97,250.00,115.48C291.67,111.98,333.33,113.73,375.00,110.23C416.67,106.73,458.33,53.36,500.00,0.00" fill="none" stroke="#dd4528" stroke-width="3" filter="url(#xkcdify)" />
+    <path class="xkcd-chart-xyline" d="M0.00,290.00C33.33,259.97,66.67,229.94,100.00,218.98C133.33,208.02,166.67,204.29,200.00,202.54C233.33,200.79,266.67,201.66,300.00,199.91C333.33,198.16,366.67,177.99,400.00,144.67C433.33,111.35,466.67,55.68,500.00,0.00" fill="none" stroke="#dd4528" stroke-width="3" filter="url(#xkcdify)" />
     <g>
       <rect x="8" y="5" width="219.6" height="32" rx="5" ry="5" fill="white" fill-opacity="0.85" stroke="black" stroke-width="2" filter="url(#xkcdify)" />
       <rect x="15" y="17" width="8" height="8" rx="2" ry="2" fill="#dd4528" filter="url(#xkcdify)" />
